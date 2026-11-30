@@ -6,7 +6,8 @@ lar|la|lr|laa	လာ	650
 lel|ll|le|lae|lal	လဲ	800
 bu|boo|buu|bh	ဘူး	850
 naw|nor|no|nawr	နော်	600
-par|pr|pa|bar|br|ba	ပါ	850
+par|pr|pa	ပါ	850
+bar|br|ba	ပါ	600
 bar|br|ba|baa	ဘာ	800
 pi|pee|pyi|p	ပြီ	800
 pi|pee|pyi|p	ပြီး	700
@@ -268,7 +269,7 @@ nhar|hnar	နှာ	200
 nar|naa	နာ	400
 nar|naa	နား	450
 say|sae|sei	ဆေး	550
-say yone|say yon|sayone	ဆေးရုံ	500
+say yone|say yon|sayone	ဆေးရုံ	850
 saya|sayar|sa yar	ဆရာ	550
 saya ma|sayama|sayar ma	ဆရာမ	500
 saya won|sayawon|saya wun	ဆရာဝန်	500
@@ -331,3 +332,450 @@ yout kyar lay|youkyarlay	ယောက်ျားလေး	500
 ko ko|koko	ကိုကို	450
 ma ma|mama	မမ	450
 nyi lay|nyilay	ညီလေး	400
+tar lel|tl|tar lal|dar lel|tr ll	တာလဲ	750
+nay tar lel|nay tl|ny tl|nay tar lal	နေတာလဲ	800
+ma lel|ml ll|ma lal|ma lae|ma le|mal lal|mal lel	မလဲ	850
+mhar lel|hmar lel|mhar lal	မှာလဲ	650
+lar ma lel|lar ma lal|la ma lel	လာမလဲ	850
+thwar ma lel|thwar ma lal	သွားမလဲ	850
+sar ma lel|sar ma lal	စားမလဲ	850
+lote ma lel|lote ma lal|lok ma lel	လုပ်မလဲ	850
+pi lar|pyi lar|bi lar|pee lar	ပြီလား	800
+pi pi lar|pi bi lar|pyi pyi lar|pee bi lar	ပြီးပြီလား	850
+thu ko|thuko|thu go	သူ့ကို	800
+nin ko|ninko|nin go	နင့်ကို	800
+nga ko|ngako|nga go	ငါ့ကို	800
+min ko|minko|min go	မင်းကို	750
+a may ko|amay ko|a may go	အမေ့ကို	800
+a pay ko|apay ko|a phay ko	အဖေ့ကို	750
+nga yae|nga ye|nga yal	ငါ့ရဲ့	700
+thu yae|thu ye	သူ့ရဲ့	700
+mat|met|mat t	မက်	500
+ate mat|eik mat|ate met|ain mat	အိပ်မက်	650
+lwan|lwann|lwam|luan	လွမ်း	700
+lwan tal|lwan dl	လွမ်းတယ်	750
+sat|set|hset|sat t	ဆက်	600
+phone sat|phone set	ဖုန်းဆက်	850
+po|poh|pote|pot	ပို့	600
+po lite|po laik|pot lite	ပို့လိုက်	750
+lite|laik|like|lait|lyte	လိုက်	700
+lite tar|laik tar|lite dar	လိုက်တာ	750
+ar|arr|aa	အား	650
+ma ar|marr|ma arr	မအား	750
+ma ar bu|ma arr bu	မအားဘူး	850
+ar lar|arr lar	အားလား	800
+myar|myr|mya	များ	650
+a myar kyi|amyarkyi|a myar gyi|amyar gyi	အများကြီး	800
+myar nay|myar ny	များနေ	650
+kyet|kyat|kyett	ကျက်	500
+sar kyet|sar kyat|sarkyet	စာကျက်	800
+oo|u|ooo	ဦး	600
+par oo|pr oo|par u	ပါဦး	750
+kyar|kya	ကြာ	600
+kyar lar|kya lar	ကြာလား	750
+ma kyar bu|ma kya bu	မကြာဘူး	800
+kyar pi|kya pi	ကြာပြီ	700
+phyay|phyae|pyay	ဖြည်း	550
+phyay phyay|pyay pyay|phyae phyae	ဖြည်းဖြည်း	800
+pate|peik|pait	ပိတ်	550
+lan pate|lan peik	လမ်းပိတ်	800
+kya|kyar|gya	ကျ	600
+kya yin|kyar yin	ကျရင်	800
+yin|yinn|yin	ရင်	650
+bae|pae|bal|be	ပဲ	650
+kyay zu bae|kyay zu pae|kyayzu bae	ကျေးဇူးပဲ	850
+a pyit|apyit|a pyitt	အပြစ်	600
+bar mha|br mha|bar hma|ba mha	ဘာမှ	800
+mha|hma|mhar	မှ	600
+nout mha|nauk mha|nout ma	နောက်မှ	800
+taw|tor|daw	တော်	600
+pyay|pyae|pye	ပြည့်	550
+bite pyay|baik pyay	ဗိုက်ပြည့်	850
+aung|aug|g	အောင်	600
+nay kaung aung|ny kg aung	နေကောင်းအောင်	800
+ya aung|ya aug	ရအောင်	800
+say|sae|sei|zay	စေ	550
+par say|pr say|par zay	ပါစေ	800
+mway|mwe|mwei	မွေး	600
+mway nay|mwe nay|mwaynay	မွေးနေ့	800
+khu|ku|khuu	ခု	600
+a khu|akhu	အခု	300
+ta khu|tit khu|takhu	တစ်ခု	750
+ta khu khu|tit khu khu	တစ်ခုခု	800
+yout|yauk|yoke	ယောက်	600
+ta yout|tit yout|tayout	တစ်ယောက်	750
+ta yout yout|tit yout yout	တစ်ယောက်ယောက်	800
+ngat|ngat t|nget	ငတ်	500
+yay ngat|ye ngat	ရေငတ်	800
+nya kya|nyar kya|nya kyar	ညကျ	700
+shin|shinn	ရှင်	500
+pyit|pyitt	ပစ်	300
+lote ya|lok ya	လုပ်ရ	450
+tat|tet	တတ်	450
+ma tat bu|ma tet bu	မတတ်ဘူး	650
+ya mal|ya ml	ရမယ်	650
+phyay|phyae|phye	ဖြေ	550
+phyay ya mal|phyay ya ml	ဖြေရမယ်	750
+mo|moe	မိုး	400
+kya ml|kyar ml|kya mal	ကြမယ်	700
+kya|kyar	ကြ	500
+gazar|ka zar|ga zar|kasar	ကစား	700
+game gazar|game kasar	ဂိမ်းကစား	800
+kyi nay|kyee nay	ကြည့်နေ	700
+tv kyi|tv kyee	တီဗွီကြည့်	800
+yote shin|yoke shin|yote shinn	ရုပ်ရှင်	700
+sar lo kg|sar lo kaung	စားလို့ကောင်း	850
+lo kg|lo kaung	လို့ကောင်း	650
+hla lite tar|hla laik tar	လှလိုက်တာ	800
+taw lite tar|taw laik tar	တော်လိုက်တာ	800
+pin pan lite tar|pinpan lite tar	ပင်ပန်းလိုက်တာ	800
+pyaw lite|pyaw laik|pyo lite	ပြောလိုက်	750
+lan|lann	လမ်း	300
+pyan pyaw|pyn pyaw	ပြန်ပြော	750
+myan myan|myn myn	မြန်မြန်	800
+kar nae|kar ne	ကားနဲ့	800
+say thout|say thauk	ဆေးသောက်	800
+khaung kite|gaung kite	ခေါင်းကိုက်	800
+a sin|asin|a sinn	အဆင်	600
+a sin pyay|asinpyay	အဆင်ပြေ	850
+ma shi par nae|ma shi pr nae	မရှိပါနဲ့	750
+sate ma shi par nae|sate mashi par nae	စိတ်မရှိပါနဲ့	850
+sate ma kg|sate ma kaung	စိတ်မကောင်း	800
+sate kg|sate kaung	စိတ်ကောင်း	600
+hote par tal|hote pr dl	ဟုတ်ပါတယ်	800
+ma hote par bu|ma hote pr bu	မဟုတ်ပါဘူး	800
+thi pi|thi pyi|ti pi	သိပြီ	750
+nar lal pi|nar le pi	နားလည်ပြီ	750
+nar lal|nar le|nar lae	နားလည်	650
+nyi ma lay|nyima lay|nyimalay	ညီမလေး	800
+lay|lae|lei	လေး	650
+twy nae|tway nae|dway nae	တွေနဲ့	700
+twy ml|tway ml|twy mal	တွေ့မယ်	750
+twy ya tar|tway ya tar	တွေ့ရတာ	750
+a lote myar|alote myar	အလုပ်များ	800
+mo ywar nay|moe ywar nay	မိုးရွာနေ	800
+nay tal|ny dl|nay dl|ny tl	နေတယ်	700
+nay pi|ny pi	နေပြီ	600
+pay mal|pay ml|pe ml	ပေးမယ်	750
+nga pay ml|nga pay mal	ငါပေးမယ်	750
+lar ml|la ml	လာမယ်	700
+ain yout pi|eain yout pi	အိမ်ရောက်ပြီ	850
+ma sar ya thay bu|ma sar ya thay buu	မစားရသေးဘူး	850
+sar ya|sar yar	စားရ	650
+thay bu|tay bu	သေးဘူး	700
+ate tot mal|ate tot ml|eik tot ml	အိပ်တော့မယ်	850
+tot mal|tot ml|dot ml	တော့မယ်	750
+kg kg|kaung kaung	ကောင်းကောင်း	600
+pyaw par tal|pyo pr dl	ပျော်ပါတယ်	650
+mway nay pyaw par tal|mway nay pyo par tal	မွေးနေ့ပျော်ပါတယ်	850
+a may|amay	အမေ	400
+dar ko|dr ko|da ko	ဒါကို	750
+ae dar|ae dr	အဲဒါ	400
+kyite tal|kyike dl	ကြိုက်တယ်	650
+nout|nauk	နောက်	400
+nout tit khu|nout ta khu	နောက်တစ်ခု	800
+kyay zu a myar kyi|kyayzu amyarkyi	ကျေးဇူးအများကြီး	850
+kyay zu a myar kyi tin par tal|kyayzu amyar kyi tin par tal	ကျေးဇူးအများကြီးတင်ပါတယ်	900
+kyay zu tin|kyayzu tin	ကျေးဇူးတင်	850
+pyan sat|pyn sat	ပြန်ဆက်	750
+pyan lar|pyn lar	ပြန်လာ	600
+sar may pwal|sarmaypwal	စာမေးပွဲ	700
+khana naw|kana naw|khana nor	ခဏနော်	800
+saunt nay mal|saunt nay ml	စောင့်နေမယ်	800
+kyite|kyaik	ကြိုက်	400
+thout ya aung|thauk ya aung	သောက်ရအောင်	800
+thwar ya aung|thwa ya aung	သွားရအောင်	800
+sar ya aung|sa ya aung	စားရအောင်	800
+wal|wel	ဝယ်	400
+tin|tinn	တင်	300
+lote|lok	လုပ်	300
+mone|mon	မုန်း	450
+mone tal|mon dl	မုန်းတယ်	650
+sate su|seik su	စိတ်ဆိုး	600
+sate su nay lar|sate su ny lar	စိတ်ဆိုးနေလား	800
+sate ma su par nae|sate ma su nae	စိတ်မဆိုးပါနဲ့	800
+yay cho|ye cho|yay choe	ရေချိုး	700
+a wut|awut|a wat	အဝတ်	500
+a wut lal|awut lal	အဝတ်လျှော်	600
+chet|chat|kyet	ချက်	450
+hin chet|hin chat	ဟင်းချက်	700
+htamin chet|htamin chat	ထမင်းချက်	700
+myar myar|mya mya	များများ	600
+nae nae|ne ne	နည်းနည်း	650
+nae|ne	နည်း	450
+pyaw ya mal|pyo ya ml	ပြောရမယ်	650
+ma pyaw nae|ma pyaw ne	မပြောနဲ့	700
+ma lote nae|ma lote ne|ma lok nae	မလုပ်နဲ့	750
+ma thwar nae|ma thwar ne	မသွားနဲ့	750
+ma sar nae|ma sar ne	မစားနဲ့	700
+lar kae|la kae|lar khae	လာခဲ့	750
+thwar kae|thwar khae	သွားခဲ့	650
+kae|khae|ke	ခဲ့	650
+kae tal|khae dl|kae dl	ခဲ့တယ်	750
+pyaw kae|pyo kae	ပြောခဲ့	650
+lote pay|lok pay	လုပ်ပေး	600
+lote pay par|lote pay pr	လုပ်ပေးပါ	750
+khaw|khor	ခေါ်	400
+khaw lite|khaw laik	ခေါ်လိုက်	700
+ma ya bu naw|ma ya bu nor	မရဘူးနော်	700
+ya lar|ya lah	ရလား	500
+lo chin|lo jin	လိုချင်	700
+lo chin tal|lo chin dl	လိုချင်တယ်	800
+a yan|ayan	အရမ်း	300
+tit|ta	တစ်	300
+win|winn	ဝင်	300
+htwet|htwat	ထွက်	300
+a pyin|apyin|a pyinn	အပြင်	650
+a pyin thwar|apyin thwar	အပြင်သွား	800
+a pyin htwet|apyin htwet	အပြင်ထွက်	800
+ain pyan|eain pyan	အိမ်ပြန်	800
+ain mhar|eain mhar	အိမ်မှာ	800
+yone|yon	ရုံး	600
+yone thwar|yon thwar	ရုံးသွား	750
+zay thwar|ze thwar	ဈေးသွား	750
+mote sar|mont sar	မုန့်စား	800
+bal thu lel|bl thu ll	ဘယ်သူလဲ	800
+bar lel|br ll|ba lel	ဘာလဲ	850
+bal lout lel|bl lout ll	ဘယ်လောက်လဲ	850
+bal ko thwar ma lel|bl ko thwar ml ll	ဘယ်ကိုသွားမလဲ	800
+ba lo lel|bar lo lel|br lo ll	ဘာလို့လဲ	800
+dar bal lo lal|dr bl lo ll	ဒါဘယ်လိုလဲ	700
+hote kae par|hote kae pr	ဟုတ်ကဲ့ပါ	600
+a twet|atwet|a twat	အတွက်	650
+nin a twet|nin atwet	နင့်အတွက်	750
+thu a twet|thu atwet	သူ့အတွက်	750
+nga a twet|nga atwet	ငါ့အတွက်	750
+a mye|amyae|a myae	အမြဲ	600
+a mye tan|amyae tan	အမြဲတမ်း	650
+pyan twy ml|pyn twy ml	ပြန်တွေ့မယ်	800
+sate cha|seik cha|sate chya	စိတ်ချ	650
+sate cha par|sate cha pr	စိတ်ချပါ	750
+yone kyi|yon kyi	ယုံကြည်	600
+yone|yon	ယုံ	450
+ma yone bu|ma yon bu	မယုံဘူး	700
+kya ma lel|kya mal lal|kya ml ll	ကျမလဲ	800
+bar ma|br ma	ဘာမှ	650
+bar ma hote bu|bar mha ma hote bu|br ma hote bu	ဘာမှမဟုတ်ဘူး	850
+nay ya|nay yar|ny ya	နေရာ	600
+a chain shi lar|achain shi lar	အချိန်ရှိလား	750
+a chain ma shi bu|achain ma shi bu	အချိန်မရှိဘူး	750
+a lote lote|alote lote	အလုပ်လုပ်	750
+a lote thwar|alote thwar	အလုပ်သွား	800
+a lote pyan|alote pyan	အလုပ်ပြန်	750
+a lote kyan|alote kyan	အလုပ်ကျန်	650
+kyan|kyann	ကျန်	550
+kyan thay|kyan tay	ကျန်သေး	650
+pyi|pyee	ပြည်	400
+ka lay|kalay|kha lay	ကလေး	650
+a phwar|aphwar|a pwar	အဖွား	600
+a phoe|aphoe|a pho	အဖိုး	600
+u lay|ulay|u lae	ဦးလေး	600
+a daw|adaw|a dor	အဒေါ်	600
+mout|maung|mg	မောင်	500
+mone|mon	မုန့်	300
+nwar no|nwa no|nwar noh	နွားနို့	650
+no|noh	နို့	450
+kyet u|kyat u|kyet oo	ကြက်ဥ	650
+u|oo	ဥ	300
+pan|pann	ပန်း	550
+pan thee|pan thi|panthi	ပန်းသီး	600
+thit thee|thit thi	သစ်သီး	600
+hin thee hin ywet|hinthee hinywet	ဟင်းသီးဟင်းရွက်	650
+san|sann	ဆန်	450
+sate|seik	စိတ်	300
+nga yote|ngayote|nga yoke	ငရုတ်	600
+sar|sa	ဆား	400
+thakar|tha kar|thagar	သကြား	600
+si|see	ဆီ	450
+kyet thar hin|kyet tha hin	ကြက်သားဟင်း	700
+wet thar hin|wet tha hin	ဝက်သားဟင်း	650
+nga hin|ngar hin	ငါးဟင်း	650
+khout swal|khauk swe	ခေါက်ဆွဲ	550
+shan khout swal|shan khauk swe	ရှမ်းခေါက်ဆွဲ	650
+lat thoke|lat thote|let thoke	လက်သုပ်	650
+a thoke|athoke|a thote	အသုပ်	600
+mote lone|mont lone	မုန့်လုံး	550
+kyay|kye	ကြေး	300
+koke|kok	ကုတ်	300
+a kyi|akyi	အကျႌ	600
+pha nat|phanat|pha nap	ဖိနပ်	600
+lone gyi|longyi|lone kyi|lungyi	လုံချည်	650
+htain|htaing	ထိုင်	300
+khone|khon	ခုံ	500
+a khan|akhan|a khann	အခန်း	600
+tagar|ta gar|daga	တံခါး	600
+kar|kaa	ကား	300
+sait kar|saik kar|sai kar	ဆိုက်ကား	600
+thinbaw|thin baw|thin bor	သင်္ဘော	650
+lay yin|layyin|lay yinn	လေယာဉ်	650
+ya htar|yahtar|ya tar	ရထား	650
+bus kar|bas kar|bus car	ဘတ်စ်ကား	650
+nee|ni	နီ	500
+sein|seinn	စိမ်း	550
+war|wa	ဝါ	500
+pyar|pya	ပြာ	500
+nat|net	နက်	450
+phyu|phyuu|pyu	ဖြူ	500
+a yaung|ayaung	အရောင်	600
+kyi|gyi	ကြီး	400
+thay|tay	သေး	400
+shay|she	ရှည်	500
+toh|to|tot	တို	450
+lin|linn	လင်း	450
+hmaung|maung	မှောင်	500
+a thit|athit	အသစ်	600
+a haung|ahaung	အဟောင်း	600
+kg kg lote|kaung kaung lote	ကောင်းကောင်းလုပ်	600
+lwal|lwe	လွယ်	550
+lwal tal|lwe dl	လွယ်တယ်	650
+khet|khat	ခက်	550
+khet tal|khet dl	ခက်တယ်	650
+ma lwal bu|ma lwe bu	မလွယ်ဘူး	650
+kyan mar|kyanmar|kyan mar yay	ကျန်းမာ	600
+kyan mar par say|kyanmar par say	ကျန်းမာပါစေ	800
+pyaw shwin|pyawshwin|pyaw shwinn	ပျော်ရွှင်	650
+pyaw shwin par say|pyawshwin par say	ပျော်ရွှင်ပါစေ	800
+a mhat|amhat|a mat	အမှတ်	550
+mhat|hmat|mat	မှတ်	500
+mhat thar|hmat thar	မှတ်ထား	700
+may|mae	မေ့	450
+may thwar|mae thwar	မေ့သွား	700
+may nay|mae nay	မေ့နေ	650
+thi lar|ti lar	သိလား	400
+yu|yuu	ယူ	300
+yu lar|yu la	ယူလာ	600
+yu thwar|yu thwa	ယူသွား	600
+pay lite|pay laik	ပေးလိုက်	700
+pyan pay|pyn pay	ပြန်ပေး	700
+thone|thon	သုံး	300
+thone tal|thon dl	သုံးတယ်	600
+pyin|pyinn	ပြင်	500
+lat khan|let khan	လက်ခံ	600
+pyat|pyet	ပျက်	500
+pyat thwar|pyet thwar	ပျက်သွား	650
+kyo|kyoe	ကျိုး	500
+pyout|pyauk	ပျောက်	550
+pyout thwar|pyauk thwar	ပျောက်သွား	700
+shar|sha	ရှာ	550
+shar nay|sha nay	ရှာနေ	650
+twe|tway|twy	တွေ့	400
+ma twe bu|ma twy bu|ma tway bu	မတွေ့ဘူး	750
+twe lar|twy lar	တွေ့လား	650
+thin|thinn	သင်	500
+thin tan|thintan	သင်တန်း	650
+tat|tet	တက်	300
+sar thin|sa thin	စာသင်	650
+a tan|atan|a tann	အတန်း	600
+saya|sayar	ဆရာ	400
+la kha|lakha|la kar	လခ	600
+ngway|ngwe	ငွေ	300
+chay|chae	ချေး	450
+chay pay|chae pay	ချေးပေး	650
+pyan sat ml|pyan sat mal	ပြန်ဆက်မယ်	750
+phone nanbat|phone nan bat|phone number	ဖုန်းနံပါတ်	750
+nan bat|nanbat|nan pat	နံပါတ်	650
+lat mhat|let mhat|lat hmat	လက်မှတ်	650
+ngway lwal|ngwe lwe	ငွေလွှဲ	650
+lwal|lwe	လွှဲ	400
+tan phoe|tan pho|tanphoe	တန်ဖိုး	600
+zay cho|ze cho|zay choe	ဈေးချို	650
+lat saung|let saung|latsaung	လက်ဆောင်	650
+pwal|pwe|bwe	ပွဲ	550
+pwal kyi|pwe kyi	ပွဲကြည့်	650
+thingyan|thin gyan|thinkyan	သင်္ကြန်	700
+kyi par|kyee par	ကြည့်ပါ	700
+kyi lite|kyee laik	ကြည့်လိုက်	700
+kyi nay|kyee nay	ကြည့်နေ	300
+nar htaung|nar htaung	နားထောင်	650
+nar htaung par|nar htaung pr	နားထောင်ပါ	750
+thachin|tha chin|tachin	သီချင်း	700
+thachin nar htaung	သီချင်းနားထောင်	800
+ka|kaa	က	300
+ate yay|ate ye	အိပ်ရေး	600
+ate yay pyat|ate ye pyat	အိပ်ရေးပျက်	700
+nout kya|nauk kya	နောက်ကျ	650
+nout kya nay pi|nauk kya nay pi	နောက်ကျနေပြီ	750
+saw saw|sor sor	စောစော	650
+saw|sor	စော	450
+myan|myn	မြန်	300
+nhay|hnay	နှေး	300
+kyar kyar|kya kya	ကြာကြာ	600
+a myan|amyan	အမြန်	650
+khana lay|kana lay	ခဏလေး	750
+ta khana|takhana	တစ်ခဏ	600
+nya nay|nyanay|nya ny	ညနေ	650
+nya nay kya|nyanay kya	ညနေကျ	700
+ma net saw saw|manet saw saw	မနက်စောစော	650
+nay lal|nay lae	နေ့လည်	600
+nay lal sar|nay lae sar	နေ့လည်စာ	650
+nya sar|nyar sar	ညစာ	650
+ma net sar|manet sar	မနက်စာ	650
+sa nay|sanay|sa ny	စနေ	550
+ta ninga nway|taninganway	တနင်္ဂနွေ	600
+ta ninlar|taninlar|ta nin lar	တနင်္လာ	600
+ain gar|inga|in gar	အင်္ဂါ	600
+bote da hu|bote dahu|boddhahu	ဗုဒ္ဓဟူး	600
+kyar thapa tay|kyarthapaday|kyar tha pa tay	ကြာသပတေး	600
+thout kyar|thaukkyar|thauk kya	သောကြာ	600
+a pat|apat	အပတ်	300
+la|lar	လ	200
+nhit|hnit	နှစ်	200
+mhar|hmar	မှာ	300
+mhar lite|hmar laik	မှာလိုက်	700
+mhar htar|hmar htar	မှာထား	650
+yauk|yout	ရောက်	300
+pyan yout|pyn yout	ပြန်ရောက်	750
+lan mhar|lan hmar	လမ်းမှာ	700
+nar|na	နား	300
+a nar|anar	အနား	600
+a nar mhar|anar mhar	အနားမှာ	700
+a way|away|a wei	အဝေး	600
+way|wei|we	ဝေး	500
+ni|nee	နီး	500
+a paw|apaw|a por	အပေါ်	600
+a aut|aout|a out	အောက်	600
+a htal|ahtal|a htae	အထဲ	600
+nout ka|nauk ka	နောက်က	650
+shay|she	ရှေ့	450
+shay ka|she ka	ရှေ့က	650
+bal bet|bl bet|bal bat	ဘယ်ဘက်	650
+nyar bet|nya bet|nyar bat	ညာဘက်	650
+bet|bat	ဘက်	450
+kyan taw|kyantaw	ကျွန်တော်	300
+kyan taw tot|kyantaw tot	ကျွန်တော်တို့	700
+nga tot|ngatot|nga dot	ငါတို့	750
+thu tot|thutot|thu dot	သူတို့	750
+nin tot|nintot	နင်တို့	700
+min tot|mintot	မင်းတို့	700
+tot|dot	တို့	450
+kyan ma tot|kyanma tot	ကျွန်မတို့	650
+khin byar|khinbyar|khin bya	ခင်ဗျား	650
+nyi ma|nyima	ညီမ	300
+a ma lay|ama lay	အမလေး	650
+nyi lay|nyilay	ညီလေး	400
+mein ma|meinma	မိန်းမ	300
+lin|linn	လင်	400
+a pyo|apyo|a pyoe	အပျို	550
+lu pyo|lupyo	လူပျို	550
+chit thu|chitthu	ချစ်သူ	300
+a twy a kyone|atwy akyone	အတွေ့အကြုံ	550
+sate kuu|sate ku|seik ku	စိတ်ကူး	600
+sate win sar|seik win sar	စိတ်ဝင်စား	650
+sate pyat|seik pyat	စိတ်ပျက်	650
+maw|mor	မော	500
+maw tal|mor dl	မောတယ်	650
+nar kyin|na kyin	နာကျင်	550
+nar tal|na dl	နာတယ်	650
+phyar|phya	ဖျား	550
+phyar nay tal|phya nay dl	ဖျားနေတယ်	750
+chaung|chg	ချောင်း	500
+chaung soe|chg soe|chaung so	ချောင်းဆိုး	700
+hnar say|nhar say	နှာစေး	650
+bite nar|baik nar	ဗိုက်နာ	700
+thwar nar|thwa nar	သွားနာ	600
+say khan|say khann	ဆေးခန်း	650
+lu na|luna|lu nar	လူနာ	600
+a nar yu|anar yu	အနားယူ	700
+yay cho|ye cho	ရေချိုး	300
+thwar taik|thwar tite	သွားတိုက်	650
+myet nhar thit|myet nhar thoke	မျက်နှာသစ်	600

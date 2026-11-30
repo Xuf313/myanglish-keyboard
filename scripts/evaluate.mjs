@@ -4,7 +4,8 @@ import { createEngine } from '../engine/src/index.js';
 
 const root = new URL('../', import.meta.url);
 const engine = createEngine(JSON.parse(readFileSync(new URL('dist/data.json', root), 'utf8')));
-const cases = parseTsv(readFileSync(new URL('data/test-set.tsv', root), 'utf8'));
+const casesPath = process.argv[2] ?? 'data/test-set.tsv';
+const cases = parseTsv(readFileSync(new URL(casesPath, root), 'utf8'));
 
 let topOneHits = 0;
 let topFiveHits = 0;
