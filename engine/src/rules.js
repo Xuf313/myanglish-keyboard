@@ -61,7 +61,7 @@ export function createRules(ruleData) {
           }
         }
       }
-      if (onset.length > 0 && !matchedRhyme && !VOWELS.includes(word[rhymeStart] ?? '')) {
+      if (onset.length > 0 && !matchedRhyme && (rhymeStart >= word.length || !VOWELS.includes(word[rhymeStart]))) {
         for (const onsetGlyph of onset.glyphs) {
           results.push({ end: rhymeStart, onset: onsetGlyph.burmese, burmese: onsetGlyph.burmese, weight: onsetGlyph.weight * INHERENT_ONLY_WEIGHT });
         }

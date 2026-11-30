@@ -33,3 +33,4 @@ test('other punctuation commits then passes through', () => {
   assert.equal(state.passThrough, true);
 });
 test('backslash word stays latin', () => { typeAll(composer, '\\Htet ny kg lah'); assert.equal(composer.handleKey('Enter').committed, 'Htet နေကောင်းလား'); });
+test('suggestions stay while starting a new word', () => assert.ok(typeAll(composer, 'ny k').candidates.length > 0));

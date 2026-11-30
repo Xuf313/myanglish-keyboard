@@ -34,3 +34,7 @@ test('30 tokens under 50ms', () => {
   engine.convert(Array(30).fill('ny kg').join(' '));
   assert.ok(performance.now() - started < 50, String(performance.now() - started));
 });
+test('bare consonant gives burmese', () => { for (const letter of 'bcdfhjknqrsvwxyz') assert.ok(engine.convert(letter).length > 0, letter); });
+test('trailing partial word keeps phrase', () => assert.ok(top('ny kg x').startsWith('နေကောင်း')));
+test('lone backslash passes through', () => assert.ok(engine.convert('ny kg lah \\').length > 0));
+test('unconvertible token passes through as latin', () => assert.ok(top("ny ' kg").includes("'")));

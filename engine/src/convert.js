@@ -78,6 +78,7 @@ export function createConverter({ lexicon, rules }) {
       for (const candidate of rules.candidatesFor(words[0])) {
         options.push({ text: candidate.burmese, latin: false, source: 'rules', logScore: RULE_PENALTY + Math.log(candidate.score) });
       }
+      if (options.length === 0) options.push({ text: words[0], latin: true, source: 'fixed', logScore: LATIN_PENALTY });
     }
     spanCache.set(cacheKey, options);
     return options;
