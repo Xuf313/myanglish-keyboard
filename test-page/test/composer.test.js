@@ -1,0 +1,35 @@
+import { test, beforeEach } from 'node:test';
+import assert from 'node:assert/strict';
+import { createEngine } from '../../engine/src/index.js';
+import { createComposer } from '../src/composer.js';
+import { loadBuiltData } from '../../engine/test/helpers.js';
+
+const engine = createEngine(loadBuiltData());
+let composer;
+beforeEach(() => { composer = createComposer(engine); });
+const typeAll = (target, text) => { let state; for (const character of text) state = target.handleKey(character); return state; };
+
+test('space stays in composition', () => { typeAll(composer, 'bite sr'); assert.equal(composer.handleKey('a').composition, 'bite sra'); });
+test('candidates update while typing', () => assert.equal(typeAll(composer, 'bite sr dl').candidates[0], 'ဗိုက်ဆာတယ်'));
+test('enter commits top', () => { typeAll(composer, 'bite sr dl'); assert.equal(composer.handleKey('Enter').committed, 'ဗိုက်ဆာတယ်'); });
+test('composition clears after commit', () => { typeAll(composer, 'bite'); assert.equal(composer.handleKey('Enter').composition, ''); });
+test('enter with empty composition passes through', () => assert.equal(composer.handleKey('Enter').passThrough, true));
+test('number picks', () => { typeAll(composer, 'bite'); assert.equal(composer.handleKey('2').committed, engine.convert('bite')[1].text); });
+test('tab commits as typed', () => { typeAll(composer, 'bite'); assert.equal(composer.handleKey('Tab').committed, 'bite'); });
+test('tab with empty composition passes through', () => assert.equal(composer.handleKey('Tab').passThrough, true));
+test('period adds burmese full stop', () => { typeAll(composer, 'ny kg lah'); assert.equal(composer.handleKey('.').committed, 'နေကောင်းလား။'); });
+test('comma adds burmese comma', () => { typeAll(composer, 'bite sr dl'); assert.equal(composer.handleKey(',').committed, 'ဗိုက်ဆာတယ်၊'); });
+test('escape cancels', () => { typeAll(composer, 'bite'); const state = composer.handleKey('Escape'); assert.equal(state.composition, ''); assert.equal(state.committed, ''); assert.equal(state.passThrough, false); });
+test('backspace edits', () => { typeAll(composer, 'bite'); assert.equal(composer.handleKey('Backspace').composition, 'bit'); });
+test('backspace with empty composition passes through', () => assert.equal(composer.handleKey('Backspace').passThrough, true));
+test('arrow moves highlight then enter commits it', () => { typeAll(composer, 'bite'); composer.handleKey('ArrowDown'); assert.equal(composer.handleKey('Enter').committed, engine.convert('bite')[1].text); });
+test('arrow up stops at first', () => { typeAll(composer, 'bite'); assert.equal(composer.handleKey('ArrowUp').highlight, 0); });
+test('space with empty composition passes through', () => assert.equal(composer.handleKey(' ').passThrough, true));
+test('digit with empty composition passes through', () => assert.equal(composer.handleKey('3').passThrough, true));
+test('other punctuation commits then passes through', () => {
+  typeAll(composer, 'ny kg lah');
+  const state = composer.handleKey('?');
+  assert.equal(state.committed, 'နေကောင်းလား');
+  assert.equal(state.passThrough, true);
+});
+test('backslash word stays latin', () => { typeAll(composer, '\\Htet ny kg lah'); assert.equal(composer.handleKey('Enter').committed, 'Htet နေကောင်းလား'); });
