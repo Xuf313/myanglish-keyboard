@@ -11,3 +11,7 @@ export function readData(relativePath) {
 export function loadRuleData() {
   return { onsets: readData('rules/onsets.tsv'), rhymes: readData('rules/rhymes.tsv') };
 }
+
+export function loadBuiltData() {
+  return JSON.parse(readFileSync(new URL('../../dist/data.json', import.meta.url), 'utf8'));
+}

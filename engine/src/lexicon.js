@@ -1,0 +1,65 @@
+import { normalizeToken } from './normalize.js';
+
+const NON_EXACT_KEY_PENALTY = 0.8;
+const MAX_KEY_COMBINATIONS = 256;
+
+function keyCombinations(tokens) {
+  let combinations = [{ key: '', penalty: 1 }];
+  for (const token of tokens) {
+    const keys = normalizeToken(token);
+    const next = [];
+    for (const combination of combinations) {
+      keys.forEach((key, keyIndex) => {
+        next.push({
+          key: combination.key === '' ? key : `${combination.key} ${key}`,
+          penalty: combination.penalty * (keyIndex === 0 ? 1 : NON_EXACT_KEY_PENALTY)
+        });
+      });
+    }
+    combinations = next.slice(0, MAX_KEY_COMBINATIONS);
+  }
+  return combinations;
+}
+
+export function createLexicon(data) {
+  const index = new Map();
+  for (const entry of data.dictionary) {
+    for (const variant of entry.variants) {
+      for (const { key, penalty } of keyCombinations(variant.split(/\s+/))) {
+        if (!index.has(key)) index.set(key, new Map());
+        const matches = index.get(key);
+        const score = entry.weight * penalty;
+        if ((matches.get(entry.burmese) ?? 0) < score) matches.set(entry.burmese, score);
+      }
+    }
+  }
+
+  const bigrams = new Map(data.bigrams.map(([previous, next, weight]) => [`${previous}\t${next}`, weight]));
+  const english = new Map(data.english);
+
+  function lookup(tokens) {
+    const results = new Map();
+    for (const { key, penalty } of keyCombinations(tokens)) {
+      const matches = index.get(key);
+      if (!matches) continue;
+      for (const [burmese, score] of matches) {
+        const weighted = score * penalty;
+        if ((results.get(burmese) ?? 0) < weighted) results.set(burmese, weighted);
+      }
+    }
+    return [...results.entries()]
+      .sort((first, second) => second[1] - first[1])
+      .map(([burmese, weight]) => ({ burmese, weight }));
+  }
+
+  function bigramWeight(previousBurmese, burmese) {
+    return bigrams.get(`${previousBurmese}\t${burmese}`) ?? 0;
+  }
+
+  function englishFor(latin) {
+    const value = english.get(latin.toLowerCase());
+    return value === undefined ? null : value;
+  }
+
+  return { lookup, bigramWeight, englishFor };
+}
