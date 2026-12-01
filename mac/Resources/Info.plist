@@ -33,7 +33,6 @@
 	<key>tsInputMethodCharacterRepertoireKey</key>
 	<array>
 		<string>Mymr</string>
-		<string>Latn</string>
 	</array>
 	<key>TISIntendedLanguage</key>
 	<string>my</string>
