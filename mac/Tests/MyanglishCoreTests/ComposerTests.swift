@@ -17,7 +17,9 @@ private let idle = ComposerState(committed: "", composition: "", candidates: [],
 @Test func enterCommitsTop() { let composer = makeComposer(); typeAll(composer, "bite sr dl"); #expect(composer.handleKey("Enter").committed == "ဗိုက်ဆာတယ်") }
 @Test func compositionClearsAfterCommit() { let composer = makeComposer(); typeAll(composer, "bite"); #expect(composer.handleKey("Enter").composition == "") }
 @Test func enterWithEmptyCompositionPassesThrough() { #expect(makeComposer().handleKey("Enter").passThrough) }
-@Test func numberPicks() { let composer = makeComposer(); typeAll(composer, "bite"); #expect(composer.handleKey("2").committed == sharedEngine.candidates(for: "bite")[1]) }
+@Test func optionNumberPicks() { let composer = makeComposer(); typeAll(composer, "bite"); #expect(composer.handleKey("Alt+2").committed == sharedEngine.candidates(for: "bite")[1]) }
+@Test func digitWhileComposingIsTyped() { let composer = makeComposer(); typeAll(composer, "nga "); let state = composer.handleKey("5"); #expect(state.composition == "nga 5"); #expect(state.committed == "") }
+@Test func optionNumberWithEmptyCompositionPassesThrough() { #expect(makeComposer().handleKey("Alt+1").passThrough) }
 @Test func tabCommitsAsTyped() { let composer = makeComposer(); typeAll(composer, "bite"); #expect(composer.handleKey("Tab").committed == "bite") }
 @Test func tabWithEmptyCompositionPassesThrough() { #expect(makeComposer().handleKey("Tab").passThrough) }
 @Test func periodAddsBurmeseFullStop() { let composer = makeComposer(); typeAll(composer, "ny kg lah"); #expect(composer.handleKey(".").committed == "နေကောင်းလား။") }
@@ -102,7 +104,7 @@ func caretKeySwallowedWhileComposing(key: String) {
 @Test func pickBeyondCandidatesIgnored() {
     let composer = Composer(source: FixedSource(["ဗိုက်", "ဘိုက်"]))
     _ = composer.handleKey("b")
-    let state = composer.handleKey("4")
+    let state = composer.handleKey("Alt+4")
     #expect(state.committed == "")
     #expect(state.composition == "b")
     #expect(!state.passThrough)

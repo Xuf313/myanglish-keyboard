@@ -16,7 +16,7 @@ public struct ComposerState: Equatable {
 }
 
 public final class Composer {
-    private static let pickKeys = ["1", "2", "3", "4", "5"]
+    private static let pickKeys = ["Alt+1", "Alt+2", "Alt+3", "Alt+4", "Alt+5"]
     private static let commitSuffix = [".": "။", ",": "၊"]
     private static let swallowedKeys: Set<String> = ["ArrowLeft", "ArrowRight", "Home", "End", "Delete", "PageUp", "PageDown"]
 

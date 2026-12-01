@@ -16,3 +16,8 @@ import Testing
     for (keyCode, name) in expected { #expect(KeyMap.composerKey(keyCode: keyCode, characters: "", modifiers: []) == name) }
 }
 @Test func unidentifiedWhenNoSingleCharacter() { #expect(KeyMap.composerKey(keyCode: 96, characters: "\u{F708}x", modifiers: []) == "Unidentified") }
+@Test func optionDigitIsPick() {
+    #expect(KeyMap.composerKey(keyCode: 19, characters: "™", modifiers: .option) == "Alt+2")
+    #expect(KeyMap.composerKey(keyCode: 23, characters: "∞", modifiers: .option) == "Alt+5")
+}
+@Test func optionDigitAboveFiveIsCharacter() { #expect(KeyMap.composerKey(keyCode: 22, characters: "§", modifiers: .option) == "§") }

@@ -59,8 +59,10 @@ import { createComposer } from './composer.js';
   }
 
   editor.addEventListener('keydown', event => {
-    if (!composer || event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return;
-    const state = handle(event.key);
+    if (!composer || event.ctrlKey || event.metaKey || event.isComposing) return;
+    const pickMatch = event.altKey && /^Digit([1-5])$/.exec(event.code);
+    if (event.altKey && !pickMatch) return;
+    const state = handle(pickMatch ? `Alt+${pickMatch[1]}` : event.key);
     if (!state.passThrough) event.preventDefault();
   });
 

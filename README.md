@@ -22,7 +22,7 @@ Type Myanglish; suggestions appear under the cursor.
 |---|---|
 | Space | keeps composing (spaces between words are fine) |
 | Enter | inserts the highlighted suggestion |
-| 1–5 | inserts that suggestion |
+| Option + 1–5 | inserts that suggestion (plain digits type digits) |
 | ↑ ↓ | moves the highlight |
 | Tab | inserts exactly what you typed |
 | `.` `,` | inserts the suggestion plus `။` / `၊` |

@@ -7,9 +7,12 @@ public enum KeyMap {
         115: "Home", 119: "End", 116: "PageUp", 121: "PageDown"
     ]
 
+    private static let pickDigits: [UInt16: Int] = [18: 1, 19: 2, 20: 3, 21: 4, 23: 5]
+
     public static func composerKey(keyCode: UInt16, characters: String?, modifiers: NSEvent.ModifierFlags) -> String {
         if !modifiers.intersection([.command, .control]).isEmpty { return "Shortcut" }
         if let name = namedKeys[keyCode] { return name }
+        if modifiers.contains(.option), let digit = pickDigits[keyCode] { return "Alt+\(digit)" }
         if let characters, characters.count == 1 { return characters }
         return "Unidentified"
     }
