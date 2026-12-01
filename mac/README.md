@@ -1,0 +1,54 @@
+# Myanglish keyboard for macOS
+
+Type Myanglish (`bite sr dl`) in any app and get Burmese Unicode (`ဗိုက်ဆာတယ်`). Runs offline; free; no Apple Developer account.
+
+## Install
+
+Needs Xcode (App Store) and Node.
+
+```bash
+mac/install.sh
+```
+
+Builds `mac/build/Myanglish.app`, ad-hoc signs it, copies it to `~/Library/Input Methods`, and registers it. Then add it once:
+System Settings → Keyboard → Input Sources → Edit → + → search "Myanglish" → Add. Pick it from the input menu in the menu bar.
+
+If it is not listed, log out and back in. If typing stays Latin after selecting it, run `open ~/Library/Input\ Methods/Myanglish.app` once.
+
+Reinstalling after changes: run `mac/install.sh` again (it restarts the running copy).
+
+## Uninstall
+
+```bash
+mac/uninstall.sh
+```
+
+## Keys
+
+| Key | While composing | Nothing composed |
+|---|---|---|
+| letters, `\`, `'` | add to underlined composition | start composition |
+| Space | stays in composition | space |
+| Enter | insert highlighted suggestion | Enter |
+| 1–5 | insert that suggestion | digit |
+| ↑ ↓ | move highlight | arrow |
+| Tab | insert exactly what was typed | Tab |
+| `.` `,` | insert highlighted + `။` / `၊` | `.` `,` |
+| other punctuation, ⌘/⌃ shortcuts | insert highlighted, then the key | the key |
+| Esc | cancel | Esc |
+| Backspace | edit composition | Backspace |
+| ← → Home End Delete PageUp PageDown | ignored | the key |
+
+`\Htet ny kg lah` keeps `Htet` in Latin letters.
+
+## Develop
+
+```bash
+npm test
+swift test --package-path mac
+mac/build.sh
+```
+
+## Data licence
+
+The bundled dictionary includes myG2P data, CC BY-NC-SA 4.0 — see `data/SOURCES.md` (copied into the app). Non-commercial use only.
