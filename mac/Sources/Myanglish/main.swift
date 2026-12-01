@@ -2,6 +2,10 @@ import AppKit
 import InputMethodKit
 import MyanglishCore
 
+if let command = CommandLine.arguments.dropFirst().first, command.hasPrefix("--") {
+    exit(InputSourceRegistration.run(command: command))
+}
+
 if let resources = Bundle.main.resourceURL {
     do {
         EngineHolder.shared = try MyanglishEngine(

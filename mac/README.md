@@ -20,7 +20,7 @@ Reinstalling after changes: run `mac/install.sh` again (it restarts the running 
 ## Uninstall
 
 ```bash
-mac/uninstall.sh
+mac/release/uninstall.sh
 ```
 
 ## Keys
@@ -40,6 +40,14 @@ mac/uninstall.sh
 | ← → Home End Delete PageUp PageDown | ignored | the key |
 
 `\Htet ny kg lah` keeps `Htet` in Latin letters.
+
+## Release
+
+```bash
+mac/release.sh
+```
+
+Builds a universal app and writes `Myanglish.zip`, `install.sh` and `uninstall.sh` to `mac/build/release/`. Attach all three to a GitHub release; the root README's install command downloads them from the latest release.
 
 ## Develop
 

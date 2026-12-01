@@ -5,8 +5,10 @@ repo_directory="$(dirname "$mac_directory")"
 app_bundle="$mac_directory/build/Myanglish.app"
 
 (cd "$repo_directory" && npm run build >/dev/null)
-swift build -c release --package-path "$mac_directory"
-binary_directory="$(swift build -c release --package-path "$mac_directory" --show-bin-path)"
+architectures=(--arch arm64 --arch x86_64)
+swift build -c release --package-path "$mac_directory" "${architectures[@]}" 2>&1 | grep -v "x86_64 architecture is deprecated" || true
+binary_directory="$(swift build -c release --package-path "$mac_directory" "${architectures[@]}" --show-bin-path)"
+test -x "$binary_directory/Myanglish"
 
 rm -rf "$app_bundle"
 mkdir -p "$app_bundle/Contents/MacOS" "$app_bundle/Contents/Resources"
