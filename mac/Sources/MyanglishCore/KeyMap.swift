@@ -1,0 +1,16 @@
+import AppKit
+
+public enum KeyMap {
+    private static let namedKeys: [UInt16: String] = [
+        36: "Enter", 76: "Enter", 48: "Tab", 53: "Escape", 51: "Backspace", 117: "Delete",
+        123: "ArrowLeft", 124: "ArrowRight", 125: "ArrowDown", 126: "ArrowUp",
+        115: "Home", 119: "End", 116: "PageUp", 121: "PageDown"
+    ]
+
+    public static func composerKey(keyCode: UInt16, characters: String?, modifiers: NSEvent.ModifierFlags) -> String {
+        if !modifiers.intersection([.command, .control]).isEmpty { return "Shortcut" }
+        if let name = namedKeys[keyCode] { return name }
+        if let characters, characters.count == 1 { return characters }
+        return "Unidentified"
+    }
+}
