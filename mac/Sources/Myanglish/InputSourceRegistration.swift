@@ -1,5 +1,6 @@
 import Carbon
 import Foundation
+import IOKit.hid
 
 enum InputSourceRegistration {
     static func run(command: String) -> Int32 {
@@ -10,6 +11,8 @@ enum InputSourceRegistration {
             guard registerStatus == noErr else { return 1 }
             if let source = myanglishSource() { TISEnableInputSource(source) }
             return writeLoginAgent() ? 0 : 1
+        case "--check-input-monitoring":
+            return IOHIDCheckAccess(kIOHIDRequestTypeListenEvent) == kIOHIDAccessTypeGranted ? 0 : 1
         case "--disable":
             if let source = myanglishSource() { TISDisableInputSource(source) }
             try? FileManager.default.removeItem(at: loginAgentURL)

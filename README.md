@@ -17,7 +17,7 @@ Then, once:
 1. **System Settings → Keyboard → Input Sources → Edit → + → search "Myanglish" → Add**, and pick Myanglish from the input menu in the menu bar.
 2. To switch with the 한/A (Caps Lock) key: allow Myanglish in **Privacy & Security → Input Monitoring** (it only reacts to that one key; nothing is stored or sent), and turn off the system's own 한/A / Caps Lock switching option in Input Sources → Edit.
 
-After updating Myanglish, allow Input Monitoring again: free (unsigned) builds count as a new app each time.
+Updates from 1.1 on keep the Input Monitoring permission. Coming from 1.0, allow it once more after updating.
 
 The app is free and not signed with a paid Apple certificate, which is why it installs from Terminal instead of a download page.
 

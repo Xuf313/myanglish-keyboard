@@ -17,7 +17,14 @@ cp "$mac_directory/Resources/Info.plist" "$app_bundle/Contents/Info.plist"
 cp "$repo_directory/dist/myanglish-engine.js" "$repo_directory/dist/data.json" "$repo_directory/data/SOURCES.md" "$app_bundle/Contents/Resources/"
 swift "$mac_directory/tools/make-icon.swift" "$app_bundle/Contents/Resources/icon.tiff"
 
-codesign --force --sign - "$app_bundle"
+signing_identity="Myanglish Local Signing"
+if security find-certificate -c "$signing_identity" >/dev/null 2>&1; then
+    codesign --force --sign "$signing_identity" "$app_bundle"
+    echo "signed with $signing_identity"
+else
+    codesign --force --sign - "$app_bundle"
+    echo "signed ad-hoc (no $signing_identity certificate in the keychain)"
+fi
 codesign --verify --strict "$app_bundle"
 plutil -lint "$app_bundle/Contents/Info.plist"
 echo "built $app_bundle"

@@ -45,6 +45,10 @@ mac/release/uninstall.sh
 
 `\Htet ny kg lah` keeps `Htet` in Latin letters.
 
+## Signing
+
+`build.sh` signs with a self-made "Myanglish Local Signing" certificate when it is in the keychain, so macOS keeps Input Monitoring across rebuilds (the permission is tied to the certificate, not to one build). Without it, builds are signed ad-hoc and the permission must be allowed again after each rebuild. Releases must be built on a Mac that has this certificate.
+
 ## Release
 
 ```bash

@@ -20,12 +20,34 @@ final class LanguageKeyWatcher {
             return
         }
         IOHIDRequestAccess(kIOHIDRequestTypeListenEvent)
-        permissionTimer = Timer.scheduledTimer(withTimeInterval: Self.permissionPollInterval, repeats: true) { [weak self] timer in
-            guard IOHIDCheckAccess(kIOHIDRequestTypeListenEvent) == kIOHIDAccessTypeGranted else { return }
+        permissionTimer = Timer.scheduledTimer(withTimeInterval: Self.permissionPollInterval, repeats: true) { timer in
+            guard Self.freshProcessSeesAccess() else { return }
             timer.invalidate()
-            ActivityLog.write("input monitoring granted")
-            self?.openManager()
+            ActivityLog.write("input monitoring granted; restarting to apply it")
+            Self.restartSelf()
         }
+    }
+
+    private static func freshProcessSeesAccess() -> Bool {
+        guard let executableURL = Bundle.main.executableURL else { return false }
+        let check = Process()
+        check.executableURL = executableURL
+        check.arguments = ["--check-input-monitoring"]
+        do {
+            try check.run()
+            check.waitUntilExit()
+            return check.terminationStatus == 0
+        } catch {
+            return false
+        }
+    }
+
+    private static func restartSelf() {
+        let relaunch = Process()
+        relaunch.executableURL = URL(fileURLWithPath: "/bin/sh")
+        relaunch.arguments = ["-c", "sleep 1; /usr/bin/open \"$0\"", Bundle.main.bundlePath]
+        try? relaunch.run()
+        exit(0)
     }
 
     private func openManager() {
