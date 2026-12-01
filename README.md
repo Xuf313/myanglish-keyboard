@@ -2,6 +2,8 @@
 
 Type Burmese the way you text — `bite sr dl` → ဗိုက်ဆာတယ်, `ny kg lah` → နေကောင်းလား — in any Mac app. Free, offline, nothing you type leaves your Mac.
 
+Website with a live demo: https://xuf313.github.io/myanglish-keyboard/
+
 ## Install (macOS 13 or newer, Apple Silicon or Intel)
 
 Open Terminal and run:

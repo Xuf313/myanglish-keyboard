@@ -53,6 +53,10 @@ mac/release.sh
 
 Builds a universal app and writes `Myanglish.zip`, `install.sh` and `uninstall.sh` to `mac/build/release/`. Attach all three to a GitHub release; the root README's install command downloads them from the latest release.
 
+## Website
+
+`site/` holds the website (live demo, install steps). `npm run build` writes it to `dist/site/`; `.github/workflows/pages.yml` publishes it to GitHub Pages on every push to `master` (the repository must be public, and Pages set to "GitHub Actions" in Settings → Pages).
+
 ## Develop
 
 ```bash
