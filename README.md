@@ -27,6 +27,7 @@ Type Myanglish; suggestions appear under the cursor.
 | Tab | inserts exactly what you typed |
 | `.` `,` | inserts the suggestion plus `။` / `၊` |
 | Esc | cancels |
+| 한/A (Caps Lock) | switches between Burmese and English typing inside Myanglish |
 | `\word` | keeps that word in English letters |
 
 ## Uninstall

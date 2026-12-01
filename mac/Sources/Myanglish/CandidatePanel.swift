@@ -7,6 +7,8 @@ final class CandidatePanel {
     private let panel: NSPanel
     private let rowStack: NSStackView
     private let rowFont = NSFont.systemFont(ofSize: 16)
+    private let indicatorDuration: TimeInterval = 0.8
+    private var pendingHide: DispatchWorkItem?
 
     private init() {
         panel = NSPanel(contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: true)
@@ -39,9 +41,22 @@ final class CandidatePanel {
     }
 
     func show(candidates: [String], highlight: Int, cursorRect: NSRect) {
+        pendingHide?.cancel()
+        layoutRows(candidates.enumerated().map { "\($0.offset + 1)  \($0.element)" }, highlight: highlight, cursorRect: cursorRect)
+    }
+
+    func showIndicator(text: String, cursorRect: NSRect) {
+        pendingHide?.cancel()
+        layoutRows([text], highlight: -1, cursorRect: cursorRect)
+        let hideWork = DispatchWorkItem { [weak self] in self?.hide() }
+        pendingHide = hideWork
+        DispatchQueue.main.asyncAfter(deadline: .now() + indicatorDuration, execute: hideWork)
+    }
+
+    private func layoutRows(_ texts: [String], highlight: Int, cursorRect: NSRect) {
         rowStack.arrangedSubviews.forEach { $0.removeFromSuperview() }
-        for (index, candidate) in candidates.enumerated() {
-            rowStack.addArrangedSubview(makeRow(text: "\(index + 1)  \(candidate)", isHighlighted: index == highlight))
+        for (index, text) in texts.enumerated() {
+            rowStack.addArrangedSubview(makeRow(text: text, isHighlighted: index == highlight))
         }
         for row in rowStack.arrangedSubviews {
             row.widthAnchor.constraint(equalTo: rowStack.widthAnchor, constant: -8).isActive = true

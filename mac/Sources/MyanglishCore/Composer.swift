@@ -5,13 +5,15 @@ public struct ComposerState: Equatable {
     public let candidates: [String]
     public let highlight: Int
     public let passThrough: Bool
+    public let english: Bool
 
-    public init(committed: String, composition: String, candidates: [String], highlight: Int, passThrough: Bool) {
+    public init(committed: String, composition: String, candidates: [String], highlight: Int, passThrough: Bool, english: Bool) {
         self.committed = committed
         self.composition = composition
         self.candidates = candidates
         self.highlight = highlight
         self.passThrough = passThrough
+        self.english = english
     }
 }
 
@@ -24,6 +26,7 @@ public final class Composer {
     private var composition = ""
     private var candidates: [String] = []
     private var highlight = 0
+    private var english = false
 
     public init(source: CandidateSource) {
         self.source = source
@@ -32,6 +35,14 @@ public final class Composer {
     public var isComposing: Bool { !composition.isEmpty }
 
     public func handleKey(_ key: String) -> ComposerState {
+        if key == "LanguageToggle" {
+            let committedText = isComposing ? selected : ""
+            composition = ""
+            refresh()
+            english.toggle()
+            return state(committed: committedText)
+        }
+        if english { return state(passThrough: true) }
         if composition.isEmpty {
             if Self.isLiteral(key) && !Self.isDigit(key) {
                 composition = key
@@ -90,7 +101,7 @@ public final class Composer {
     }
 
     private func state(committed: String = "", passThrough: Bool = false) -> ComposerState {
-        ComposerState(committed: committed, composition: composition, candidates: candidates, highlight: highlight, passThrough: passThrough)
+        ComposerState(committed: committed, composition: composition, candidates: candidates, highlight: highlight, passThrough: passThrough, english: english)
     }
 
     private func commit(_ text: String, passThrough: Bool = false) -> ComposerState {

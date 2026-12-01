@@ -42,6 +42,10 @@ for (const key of ['ArrowLeft', 'ArrowRight', 'Home', 'End', 'Delete', 'PageUp',
 test('shortcut commits highlighted then passes through', () => { typeAll(composer, 'bite sr dl'); const state = composer.handleKey('Shortcut'); assert.equal(state.committed, 'ဗိုက်ဆာတယ်'); assert.equal(state.passThrough, true); assert.equal(state.composition, ''); });
 test('shortcut with empty composition passes through', () => assert.equal(composer.handleKey('Shortcut').passThrough, true));
 test('arrow left with empty composition passes through', () => assert.equal(composer.handleKey('ArrowLeft').passThrough, true));
-for (const key of ['Shift', 'CapsLock', 'Dead', 'Process', 'Unidentified']) {
+for (const key of ['Shift', 'Dead', 'Process', 'Unidentified']) {
   test(`${key} keeps composition`, () => { typeAll(composer, '\\'); const state = composer.handleKey(key); assert.equal(state.composition, '\\'); assert.equal(state.committed, ''); });
 }
+test('language toggle commits highlighted and enters english', () => { typeAll(composer, 'bite sr dl'); const state = composer.handleKey('LanguageToggle'); assert.equal(state.committed, 'ဗိုက်ဆာတယ်'); assert.equal(state.composition, ''); assert.equal(state.english, true); assert.equal(state.passThrough, false); });
+test('english mode passes letters through', () => { composer.handleKey('LanguageToggle'); const state = composer.handleKey('b'); assert.equal(state.passThrough, true); assert.equal(state.composition, ''); });
+test('toggling twice returns to burmese', () => { composer.handleKey('LanguageToggle'); const state = composer.handleKey('LanguageToggle'); assert.equal(state.english, false); assert.equal(composer.handleKey('b').composition, 'b'); });
+test('burmese mode reports english false', () => assert.equal(composer.handleKey('b').english, false));

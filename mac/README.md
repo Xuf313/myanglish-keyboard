@@ -37,6 +37,7 @@ mac/release/uninstall.sh
 | `.` `,` | insert highlighted + `။` / `၊` | `.` `,` |
 | other punctuation, ⌘/⌃ shortcuts | insert highlighted, then the key | the key |
 | Esc | cancel | Esc |
+| 한/A (Caps Lock) | insert highlighted, switch to English mode | switch Burmese ↔ English mode |
 | Backspace | edit composition | Backspace |
 | ← → Home End Delete PageUp PageDown | ignored | the key |
 
