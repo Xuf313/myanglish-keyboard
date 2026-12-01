@@ -38,8 +38,7 @@ mac/release/uninstall.sh
 | `.` `,` | insert highlighted + `။` / `၊` | `.` `,` |
 | other punctuation, ⌘/⌃ shortcuts | insert highlighted, then the key | the key |
 | Esc | cancel | Esc |
-| 한/A (Caps Lock) tap | insert highlighted, next keyboard | next keyboard (cycles through all) |
-| 한/A (Caps Lock) hold | Caps Lock | Caps Lock |
+| Caps Lock | handled by macOS; switching keyboards inserts the highlighted suggestion first | handled by macOS |
 | Backspace | edit composition | Backspace |
 | ← → Home End Delete PageUp PageDown | ignored | the key |
 
@@ -47,7 +46,7 @@ mac/release/uninstall.sh
 
 ## Signing
 
-`build.sh` signs with a self-made "Myanglish Local Signing" certificate when it is in the keychain, so macOS keeps Input Monitoring across rebuilds (the permission is tied to the certificate, not to one build). Without it, builds are signed ad-hoc and the permission must be allowed again after each rebuild. Releases must be built on a Mac that has this certificate.
+`build.sh` signs with a self-made "Myanglish Local Signing" certificate when it is in the keychain, otherwise ad-hoc. The keyboard needs no permissions, so either works.
 
 ## Release
 

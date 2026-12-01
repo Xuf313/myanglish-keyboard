@@ -30,6 +30,5 @@ echo
 echo "Myanglish is installed."
 echo "Turn it on once: System Settings > Keyboard > Input Sources > Edit > + > search \"Myanglish\" > Add."
 echo "Then pick Myanglish from the input menu in the menu bar."
-echo "For the 한/A (Caps Lock) key to switch keyboards:"
-echo "  1. Allow Myanglish in System Settings > Privacy & Security > Input Monitoring."
-echo "  2. Turn off the system's own 한/A (Caps Lock) option in Keyboard > Input Sources > Edit, so the two do not fight."
+echo "To switch with Caps Lock, turn on the system's own option: System Settings > Keyboard > Input Sources > Edit > \"Use the Caps Lock key to switch to and from ABC\"."
+echo "If Caps Lock does not reach Myanglish, switch from the input menu in the menu bar."

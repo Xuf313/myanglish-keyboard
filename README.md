@@ -15,9 +15,9 @@ curl -fsSL https://github.com/Xuf313/myanglish-keyboard/releases/latest/download
 Then, once:
 
 1. **System Settings → Keyboard → Input Sources → Edit → + → search "Myanglish" → Add**, and pick Myanglish from the input menu in the menu bar.
-2. To switch with the 한/A (Caps Lock) key: allow Myanglish in **Privacy & Security → Input Monitoring** (it only reacts to that one key; nothing is stored or sent), and turn off the system's own 한/A / Caps Lock switching option in Input Sources → Edit.
+2. Optional: to switch with Caps Lock, turn on the system's own **Use the Caps Lock key to switch to and from ABC** in Input Sources → Edit. macOS may not include Myanglish in that switch; the input menu in the menu bar always works.
 
-Updates from 1.1 on keep the Input Monitoring permission. Coming from 1.0, allow it once more after updating.
+Myanglish needs no special permissions. From 1.2 on it no longer uses Input Monitoring; you can remove it from **Privacy & Security → Input Monitoring** if you allowed it before.
 
 The app is free and not signed with a paid Apple certificate, which is why it installs from Terminal instead of a download page.
 
@@ -36,7 +36,7 @@ Type Myanglish; suggestions appear under the cursor.
 | Tab | inserts exactly what you typed |
 | `.` `,` | inserts the suggestion plus `။` / `၊` |
 | Esc | cancels |
-| 한/A (Caps Lock) | tap: next keyboard, cycling through all your keyboards (e.g. ABC → Korean → Myanglish → ABC); hold: Caps Lock |
+| Caps Lock | handled by macOS (see step 2 above) |
 | `\word` | keeps that word in English letters |
 
 ## Uninstall

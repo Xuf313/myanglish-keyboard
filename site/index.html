@@ -247,11 +247,11 @@ kbd { font: 500 0.82rem/1 var(--font-mono); padding: 0.2em 0.45em; border: 1px s
         <div class="step">
           <div>
             <h3>Switch with Caps Lock (optional)</h3>
-            <p>To switch keyboards with the Caps Lock / 한/A key, allow Myanglish in <span class="path">Privacy &amp; Security → Input Monitoring</span>, and turn off the built-in "Caps Lock to switch" option under Input Sources → Edit. Myanglish only reacts to that one key.</p>
+            <p>Turn on the built-in <span class="path">Use the Caps Lock key to switch to and from ABC</span> under Input Sources → Edit. If macOS leaves Myanglish out of that switch, use the input menu in the menu bar.</p>
           </div>
         </div>
       </div>
-      <p class="note">Myanglish is free and not signed with a paid Apple certificate, which is why it installs from Terminal. Updates keep your Input Monitoring permission. To remove it, run <code>curl -fsSL https://github.com/Xuf313/myanglish-keyboard/releases/latest/download/uninstall.sh | bash</code>.</p>
+      <p class="note">Myanglish is free and not signed with a paid Apple certificate, which is why it installs from Terminal. To remove it, run <code>curl -fsSL https://github.com/Xuf313/myanglish-keyboard/releases/latest/download/uninstall.sh | bash</code>.</p>
     </div>
   </section>
 
@@ -275,7 +275,6 @@ kbd { font: 500 0.82rem/1 var(--font-mono); padding: 0.2em 0.45em; border: 1px s
             <tr><td><kbd>Tab</kbd></td><td>Inserts exactly what you typed.</td></tr>
             <tr><td><kbd>\</kbd>word</td><td>Keeps that word in English letters (<code>\Htet ny kg lah</code>).</td></tr>
             <tr><td><kbd>Esc</kbd></td><td>Cancels.</td></tr>
-            <tr><td><kbd>Caps Lock</kbd> / <kbd>한/A</kbd></td><td>Tap to move to the next keyboard; hold for Caps Lock.</td></tr>
           </tbody>
         </table>
       </div>
@@ -291,7 +290,7 @@ kbd { font: 500 0.82rem/1 var(--font-mono); padding: 0.2em 0.45em; border: 1px s
       <div class="promises">
         <div class="promise"><h3>No internet needed</h3><p>The dictionary and the converter are inside the keyboard. It never connects to the network.</p></div>
         <div class="promise"><h3>No account, no cost</h3><p>Nothing to sign up for and nothing to pay. The code is open on GitHub.</p></div>
-        <div class="promise"><h3>One key watched</h3><p>Input Monitoring is only used to notice the Caps Lock / 한/A key. Nothing is recorded.</p></div>
+        <div class="promise"><h3>No permissions</h3><p>Myanglish asks for no special access. It only sees what you type while it is the selected keyboard.</p></div>
       </div>
     </div>
   </section>

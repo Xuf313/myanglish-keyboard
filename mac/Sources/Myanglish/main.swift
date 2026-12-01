@@ -23,7 +23,6 @@ if let resources = Bundle.main.resourceURL {
 }
 
 let server = IMKServer(name: "Myanglish_Connection", bundleIdentifier: Bundle.main.bundleIdentifier)
-LanguageKeyWatcher.shared.start()
 withExtendedLifetime(server) {
     NSApplication.shared.run()
 }
