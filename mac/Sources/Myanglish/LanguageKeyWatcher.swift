@@ -13,7 +13,9 @@ final class LanguageKeyWatcher {
     private var permissionTimer: Timer?
 
     func start() {
-        if IOHIDCheckAccess(kIOHIDRequestTypeListenEvent) == kIOHIDAccessTypeGranted {
+        let access = IOHIDCheckAccess(kIOHIDRequestTypeListenEvent)
+        ActivityLog.write("started; input monitoring access=\(access.rawValue)")
+        if access == kIOHIDAccessTypeGranted {
             openManager()
             return
         }
@@ -21,6 +23,7 @@ final class LanguageKeyWatcher {
         permissionTimer = Timer.scheduledTimer(withTimeInterval: Self.permissionPollInterval, repeats: true) { [weak self] timer in
             guard IOHIDCheckAccess(kIOHIDRequestTypeListenEvent) == kIOHIDAccessTypeGranted else { return }
             timer.invalidate()
+            ActivityLog.write("input monitoring granted")
             self?.openManager()
         }
     }
@@ -42,9 +45,7 @@ final class LanguageKeyWatcher {
         }, Unmanaged.passUnretained(self).toOpaque())
         IOHIDManagerScheduleWithRunLoop(hidManager, CFRunLoopGetMain(), CFRunLoopMode.defaultMode.rawValue)
         let openResult = IOHIDManagerOpen(hidManager, IOOptionBits(kIOHIDOptionsTypeNone))
-        if openResult != kIOReturnSuccess {
-            NSLog("Myanglish language key watcher could not open keyboard: %d", openResult)
-        }
+        ActivityLog.write("keyboard watcher open result=\(openResult)")
         manager = hidManager
     }
 
@@ -54,7 +55,9 @@ final class LanguageKeyWatcher {
             tracker.keyDown(at: now)
             return
         }
-        switch tracker.keyUp(at: now) {
+        let action = tracker.keyUp(at: now)
+        ActivityLog.write("language key action=\(action)")
+        switch action {
         case .switchSource:
             switchSource()
             CapsLockSwitch.turnOffNowAndAfterRelease()
@@ -74,7 +77,8 @@ final class LanguageKeyWatcher {
         let orderedIDs = keyboards.compactMap { Self.property($0, kTISPropertyInputSourceID) as String? }
         guard let nextID = SourceCycle.next(after: currentID, in: orderedIDs),
               let nextIndex = orderedIDs.firstIndex(of: nextID) else { return }
-        TISSelectInputSource(keyboards[nextIndex])
+        let selectResult = TISSelectInputSource(keyboards[nextIndex])
+        ActivityLog.write("switch \(currentID) -> \(nextID) result=\(selectResult)")
     }
 
     private static func selectableKeyboards() -> [TISInputSource] {
