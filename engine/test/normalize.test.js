@@ -10,3 +10,4 @@ test('kg expands to kaung', () => assert.ok(normalizeToken('kg').includes('kaung
 test('ll expands to lel', () => assert.ok(normalizeToken('ll').includes('lel')));
 test('kyei and kyay share a key', () => assert.ok(normalizeToken('kyei').some(key => normalizeToken('kyay').includes(key))));
 test('includes the token itself first', () => assert.equal(normalizeToken('bite')[0], 'bite'));
+test('hs spelling also matches s', () => assert.ok(normalizeToken('hsay').includes('say')));

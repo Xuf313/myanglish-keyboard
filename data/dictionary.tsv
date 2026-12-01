@@ -9,7 +9,7 @@ naw|nor|no|nawr	နော်	600
 par|pr|pa	ပါ	850
 bar|br|ba	ပါ	600
 bar|br|ba|baa	ဘာ	800
-pi|pee|pyi|p	ပြီ	800
+pi|pee|pyi|p|b|bi	ပြီ	800
 pi|pee|pyi|p	ပြီး	700
 nae|ne|nal|nat	နဲ့	600
 yae|ye|yal	ရဲ့	450
@@ -21,11 +21,11 @@ twy|tway|dway|dwy|tue|twe	တွေ	700
 lo|loh|lot	လို့	600
 lo|loe	လို	500
 pay|pe|bay|pei	ပေး	600
-tot|dot|tawt|taw|tor	တော့	650
+tot|dot|tawt|taw|tor|tok|tawk	တော့	650
 ya|yar	ရ	550
 nay|ny|nei|ne	နေ	700
 kaung|kg|kaug|kaung	ကောင်း	700
-thwar|thwa|thwr|twr|thar	သွား	700
+thwar|thwa|thwr|twr	သွား	700
 sar|sr|sa|saa	စား	700
 sar|sr|sa|hsar|hsa	ဆာ	500
 sar|sr|sa	စာ	450
@@ -150,7 +150,7 @@ khun nit|khunit|khunnit	ခုနစ်	400
 shit|shitt	ရှစ်	400
 ko|koe|kow	ကိုး	400
 ta sal|tasal|tsal	တစ်ဆယ်	400
-sal|sel|sae	ဆယ်	400
+sal|sel|sae	ဆယ်	550
 yar|ya	ရာ	350
 htaung|htg	ထောင်	350
 thar|tar|thr	သား	500
@@ -784,3 +784,24 @@ sann kyi|san kyi|sam kyi|sann kyee|san kyee	စမ်းကြည့်	800
 sann|sam	စမ်း	500
 ma soe|ma sote|ma sow|m soe	မဆိုး	800
 soe|sote	ဆိုး	550
+sone|hsone|sohn|soan	ဆုံး	600
+a sone|ah sone|asone	အဆုံး	700
+sone thwar|hsone thwar|sone twr	ဆုံးသွား	750
+pone|poan|pohn	ပုံ	550
+lone|loan|lohn	လုံး	550
+kone|kohn|koan	ကုန်	550
+a mae|a may|amae|amay	အမေ	700
+sar oat|sar oke|sar ote|sar ok	စာအုပ်	700
+yay chot|yay chote|yay cho|yay choe	ရေချိုး	650
+kaw pi|kaw phi|kawpi|coffee	ကော်ဖီ	650
+lat phat yay|lat phet yay|laphet yay|lahpet yay	လက်ဖက်ရည်	650
+yat|yet	ရက်	420
+khu nit|khu hnit|khunit	ခုနစ်	600
+pee b|p b|pi b|pee pee|pi pi|p p|pyi pyi	ပြီးပြီ	750
+ba lout|bal lout|bel lout|balout|ba lauk	ဘယ်လောက်	700
+ba kyaung|bar kyaung|ba kyg|br kyaung	ဘာကြောင့်	700
+kyama|kyamar|kya ma|kyma	ကျွန်မ	650
+a tu|atu|a tuu	အတူ	600
+a tu tu|atutu|a tuu tuu	အတူတူ	650
+byr|byar|bya	ဗျာ	600
+a|ah	အ	700

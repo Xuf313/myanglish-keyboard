@@ -45,3 +45,6 @@ test('sann thone kyi ny tr pr', () => assert.equal(top('sann thone kyi ny tr pr'
 test('ma soe pr buu byr', () => assert.equal(top('ma soe pr buu byr'), 'မဆိုးပါဘူးဗျာ'));
 test('myanglish stays latin', () => assert.equal(top('kyanor ka a khu myanglish'), 'ကျွန်တော်ကအခု myanglish'));
 test('zay kya tl is price dropped', () => assert.equal(top('zay kya tl'), 'ဈေးကျတယ်'));
+test('a before a word is the prefix', () => assert.equal(top('a pu'), 'အပူ'));
+test('arr is still the word ar', () => assert.equal(top('arr lone pl ny kg kya tl ma lah'), 'အားလုံးပဲနေကောင်းကြတယ်မလား'));
+test('hs spelling finds ဆ words', () => assert.equal(top('hsay yone'), 'ဆေးရုံ'));

@@ -22,6 +22,7 @@ const GENERIC_PATTERNS = [
 ];
 
 const VARIANT_RULES = [
+  [/hs/g, 's'],
   [/ei/g, 'ay'],
   [/ey/g, 'ay'],
   [/ae/g, 'el'],
