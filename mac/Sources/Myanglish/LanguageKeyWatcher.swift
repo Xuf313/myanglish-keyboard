@@ -6,24 +6,13 @@ import MyanglishCore
 final class LanguageKeyWatcher {
     static let shared = LanguageKeyWatcher()
 
-    private static let latinFallbackID = "com.apple.keylayout.ABC"
     private static let permissionPollInterval: TimeInterval = 3
 
     private var manager: IOHIDManager?
     private var tracker = LanguageKeyTracker()
-    private var history = SwitchHistory(
-        defaultLatin: LanguageKeyWatcher.latinFallbackID,
-        defaultNonLatin: Bundle.main.bundleIdentifier ?? "org.myanglish.inputmethod.Myanglish"
-    )
     private var permissionTimer: Timer?
 
     func start() {
-        recordCurrentSource()
-        DistributedNotificationCenter.default().addObserver(
-            forName: Notification.Name(kTISNotifySelectedKeyboardInputSourceChanged as String),
-            object: nil,
-            queue: .main
-        ) { [weak self] _ in self?.recordCurrentSource() }
         if IOHIDCheckAccess(kIOHIDRequestTypeListenEvent) == kIOHIDAccessTypeGranted {
             openManager()
             return
@@ -80,25 +69,20 @@ final class LanguageKeyWatcher {
 
     private func switchSource() {
         let current = TISCopyCurrentKeyboardInputSource().takeRetainedValue()
-        let targetID = history.target(fromLatin: Self.isLatin(current))
-        guard let target = Self.source(withID: targetID) ?? Self.source(withID: Self.latinFallbackID) else { return }
-        TISSelectInputSource(target)
+        guard let currentID: String = Self.property(current, kTISPropertyInputSourceID) else { return }
+        let keyboards = Self.selectableKeyboards()
+        let orderedIDs = keyboards.compactMap { Self.property($0, kTISPropertyInputSourceID) as String? }
+        guard let nextID = SourceCycle.next(after: currentID, in: orderedIDs),
+              let nextIndex = orderedIDs.firstIndex(of: nextID) else { return }
+        TISSelectInputSource(keyboards[nextIndex])
     }
 
-    private func recordCurrentSource() {
-        let current = TISCopyCurrentKeyboardInputSource().takeRetainedValue()
-        guard let sourceID: String = Self.property(current, kTISPropertyInputSourceID) else { return }
-        history.record(sourceID: sourceID, isLatin: Self.isLatin(current))
-    }
-
-    private static func isLatin(_ source: TISInputSource) -> Bool {
-        property(source, kTISPropertyInputSourceIsASCIICapable) ?? false
-    }
-
-    private static func source(withID sourceID: String) -> TISInputSource? {
-        let filter = [kTISPropertyInputSourceID as String: sourceID] as CFDictionary
-        guard let list = TISCreateInputSourceList(filter, false)?.takeRetainedValue() as? [TISInputSource] else { return nil }
-        return list.first
+    private static func selectableKeyboards() -> [TISInputSource] {
+        let filter = [
+            kTISPropertyInputSourceCategory as String: kTISCategoryKeyboardInputSource as String,
+            kTISPropertyInputSourceIsSelectCapable as String: true
+        ] as CFDictionary
+        return TISCreateInputSourceList(filter, false)?.takeRetainedValue() as? [TISInputSource] ?? []
     }
 
     private static func property<Value>(_ source: TISInputSource, _ key: CFString) -> Value? {

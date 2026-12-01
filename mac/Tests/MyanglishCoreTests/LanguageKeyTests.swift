@@ -28,22 +28,21 @@ import Testing
     #expect(tracker.keyUp(at: 10.0) == .none)
 }
 
-@Test func fromMyanglishSwitchesToLastLatinSource() {
-    var history = SwitchHistory(defaultLatin: "com.apple.keylayout.ABC", defaultNonLatin: "org.myanglish.inputmethod.Myanglish")
-    history.record(sourceID: "com.apple.keylayout.ABC", isLatin: true)
-    history.record(sourceID: "org.myanglish.inputmethod.Myanglish", isLatin: false)
-    #expect(history.target(fromLatin: false) == "com.apple.keylayout.ABC")
+private let keyboards = ["com.apple.keylayout.ABC", "com.apple.inputmethod.Korean.2SetKorean", "org.myanglish.inputmethod.Myanglish"]
+
+@Test func cycleMovesToNextKeyboard() {
+    #expect(SourceCycle.next(after: "com.apple.keylayout.ABC", in: keyboards) == "com.apple.inputmethod.Korean.2SetKorean")
 }
 
-@Test func fromLatinSwitchesToLastNonLatinSource() {
-    var history = SwitchHistory(defaultLatin: "com.apple.keylayout.ABC", defaultNonLatin: "org.myanglish.inputmethod.Myanglish")
-    history.record(sourceID: "com.apple.inputmethod.Korean.2SetKorean", isLatin: false)
-    history.record(sourceID: "com.apple.keylayout.ABC", isLatin: true)
-    #expect(history.target(fromLatin: true) == "com.apple.inputmethod.Korean.2SetKorean")
+@Test func cycleWrapsAroundToFirst() {
+    #expect(SourceCycle.next(after: "org.myanglish.inputmethod.Myanglish", in: keyboards) == "com.apple.keylayout.ABC")
 }
 
-@Test func defaultsBeforeAnyHistory() {
-    let history = SwitchHistory(defaultLatin: "com.apple.keylayout.ABC", defaultNonLatin: "org.myanglish.inputmethod.Myanglish")
-    #expect(history.target(fromLatin: true) == "org.myanglish.inputmethod.Myanglish")
-    #expect(history.target(fromLatin: false) == "com.apple.keylayout.ABC")
+@Test func cycleFromUnlistedSourceStartsAtFirst() {
+    #expect(SourceCycle.next(after: "com.apple.keylayout.US", in: keyboards) == "com.apple.keylayout.ABC")
+}
+
+@Test func cycleWithOneKeyboardHasNowhereToGo() {
+    #expect(SourceCycle.next(after: "com.apple.keylayout.ABC", in: ["com.apple.keylayout.ABC"]) == nil)
+    #expect(SourceCycle.next(after: "com.apple.keylayout.ABC", in: []) == nil)
 }

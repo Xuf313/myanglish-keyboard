@@ -34,7 +34,7 @@ Type Myanglish; suggestions appear under the cursor.
 | Tab | inserts exactly what you typed |
 | `.` `,` | inserts the suggestion plus `။` / `၊` |
 | Esc | cancels |
-| 한/A (Caps Lock) | tap: switches keyboard (Myanglish ↔ ABC, or ABC ↔ your last other keyboard); hold: Caps Lock |
+| 한/A (Caps Lock) | tap: next keyboard, cycling through all your keyboards (e.g. ABC → Korean → Myanglish → ABC); hold: Caps Lock |
 | `\word` | keeps that word in English letters |
 
 ## Uninstall

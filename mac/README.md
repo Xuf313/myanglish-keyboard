@@ -38,7 +38,7 @@ mac/release/uninstall.sh
 | `.` `,` | insert highlighted + `။` / `၊` | `.` `,` |
 | other punctuation, ⌘/⌃ shortcuts | insert highlighted, then the key | the key |
 | Esc | cancel | Esc |
-| 한/A (Caps Lock) tap | insert highlighted, switch keyboard | switch keyboard |
+| 한/A (Caps Lock) tap | insert highlighted, next keyboard | next keyboard (cycles through all) |
 | 한/A (Caps Lock) hold | Caps Lock | Caps Lock |
 | Backspace | edit composition | Backspace |
 | ← → Home End Delete PageUp PageDown | ignored | the key |

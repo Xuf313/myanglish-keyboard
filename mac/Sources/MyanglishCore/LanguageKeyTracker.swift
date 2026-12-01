@@ -34,20 +34,10 @@ public struct LanguageKeyTracker {
     }
 }
 
-public struct SwitchHistory {
-    private var lastLatin: String
-    private var lastNonLatin: String
-
-    public init(defaultLatin: String, defaultNonLatin: String) {
-        lastLatin = defaultLatin
-        lastNonLatin = defaultNonLatin
-    }
-
-    public mutating func record(sourceID: String, isLatin: Bool) {
-        if isLatin { lastLatin = sourceID } else { lastNonLatin = sourceID }
-    }
-
-    public func target(fromLatin isLatin: Bool) -> String {
-        isLatin ? lastNonLatin : lastLatin
+public enum SourceCycle {
+    public static func next(after currentID: String, in orderedIDs: [String]) -> String? {
+        guard orderedIDs.count > 1 else { return nil }
+        guard let currentIndex = orderedIDs.firstIndex(of: currentID) else { return orderedIDs.first }
+        return orderedIDs[(currentIndex + 1) % orderedIDs.count]
     }
 }
