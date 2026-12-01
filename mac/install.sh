@@ -22,4 +22,4 @@ else
     echo "If it is not listed, log out and back in first."
 fi
 echo "To switch with Caps Lock, turn on the system's own option: System Settings > Keyboard > Input Sources > Edit > \"Use the Caps Lock key to switch to and from ABC\"."
-echo "If Caps Lock does not reach Myanglish, switch from the input menu in the menu bar."
+echo "Caps Lock switching skips Myanglish; use Ctrl+Space or the input menu to reach it."

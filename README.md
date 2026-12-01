@@ -15,7 +15,7 @@ curl -fsSL https://github.com/Xuf313/myanglish-keyboard/releases/latest/download
 Then, once:
 
 1. **System Settings → Keyboard → Input Sources → Edit → + → search "Myanglish" → Add**, and pick Myanglish from the input menu in the menu bar.
-2. Optional: to switch with Caps Lock, turn on the system's own **Use the Caps Lock key to switch to and from ABC** in Input Sources → Edit. macOS may not include Myanglish in that switch; the input menu in the menu bar always works.
+2. Optional: to switch with Caps Lock, turn on the system's own **Use the Caps Lock key to switch to and from ABC** in Input Sources → Edit. macOS leaves Myanglish out of that switch, so use **Ctrl + Space** (switches between your last two keyboards) or the input menu to reach Myanglish.
 
 Myanglish needs no special permissions. From 1.2 on it no longer uses Input Monitoring; you can remove it from **Privacy & Security → Input Monitoring** if you allowed it before.
 
@@ -37,6 +37,7 @@ Type Myanglish; suggestions appear under the cursor.
 | `.` `,` | inserts the suggestion plus `။` / `၊` |
 | Esc | cancels |
 | Caps Lock | handled by macOS (see step 2 above) |
+| Ctrl + Space | switches between your last two keyboards, Myanglish included |
 | `\word` | keeps that word in English letters |
 
 ## Uninstall
