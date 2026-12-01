@@ -140,12 +140,21 @@ func namedNonShortcutKeyKeepsComposition(key: String) {
     #expect(!state.passThrough)
 }
 
-@Test func englishModePassesLettersThrough() {
+@Test func englishModeInsertsLettersItself() {
     let composer = makeComposer()
     _ = composer.handleKey("LanguageToggle")
     let state = composer.handleKey("b")
-    #expect(state.passThrough)
+    #expect(state.committed == "b")
+    #expect(!state.passThrough)
     #expect(state.composition == "")
+}
+
+@Test func englishModePassesOtherKeysThrough() {
+    let composer = makeComposer()
+    _ = composer.handleKey("LanguageToggle")
+    #expect(composer.handleKey("1").passThrough)
+    #expect(composer.handleKey("Enter").passThrough)
+    #expect(composer.handleKey("\u{F708}").passThrough)
 }
 
 @Test func togglingTwiceReturnsToBurmese() {

@@ -12,7 +12,7 @@ public enum KeyMap {
     private static let capsLockKeyCode: UInt16 = 57
 
     public static func isLanguageKeyPress(keyCode: UInt16, modifiers: NSEvent.ModifierFlags) -> Bool {
-        keyCode == capsLockKeyCode && modifiers.contains(.capsLock)
+        keyCode == capsLockKeyCode
     }
 
     public static func composerKey(keyCode: UInt16, characters: String?, modifiers: NSEvent.ModifierFlags) -> String {

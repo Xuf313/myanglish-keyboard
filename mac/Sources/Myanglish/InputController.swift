@@ -39,9 +39,8 @@ final class InputController: IMKInputController {
     }
 
     private func handleLanguageKey(_ event: NSEvent, composer: Composer, client: IMKTextInput) -> Bool {
-        guard event.keyCode == 57 else { return false }
-        guard KeyMap.isLanguageKeyPress(keyCode: event.keyCode, modifiers: event.modifierFlags) else { return true }
-        CapsLockSwitch.turnOff()
+        guard KeyMap.isLanguageKeyPress(keyCode: event.keyCode, modifiers: event.modifierFlags) else { return false }
+        CapsLockSwitch.turnOffNowAndAfterRelease()
         let state = composer.handleKey("LanguageToggle")
         apply(state, wasComposing: !state.committed.isEmpty, client: client)
         CandidatePanel.shared.showIndicator(text: state.english ? "A  English" : "မ  မြန်မာ", cursorRect: cursorRect(client: client))
@@ -101,3 +100,4 @@ final class InputController: IMKInputController {
         return lineRect
     }
 }
+

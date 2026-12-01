@@ -43,7 +43,7 @@ public final class Composer {
             english.toggle()
             return state(committed: committedText)
         }
-        if english { return state(passThrough: true) }
+        if english { return key.count == 1 && Self.endsWithLetter(key) ? state(committed: key) : state(passThrough: true) }
         let literalDigit = Self.literalDigit(in: key)
         if composition.isEmpty {
             if let literalDigit { return state(committed: literalDigit) }

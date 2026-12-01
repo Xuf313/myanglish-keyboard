@@ -38,7 +38,7 @@ export function createComposer(engine) {
       english = !english;
       return state(committedText);
     }
-    if (english) return state('', true);
+    if (english) return /^[A-Za-z]$/.test(key) ? state(key) : state('', true);
     const literalDigit = LITERAL_DIGIT_KEY.exec(key);
     if (composition === '') {
       if (literalDigit) return state(literalDigit[1]);
