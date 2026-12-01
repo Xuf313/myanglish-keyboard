@@ -30,8 +30,9 @@ mac/release/uninstall.sh
 | letters, `\`, `'` | add to underlined composition | start composition |
 | Space | stays in composition | space |
 | Enter | insert highlighted suggestion | Enter |
-| Option + 1–5 | insert that suggestion | the key |
-| digits | type into composition | digit |
+| 1–5 right after a letter | insert that suggestion | digit |
+| other digits | type into composition | digit |
+| Option + digit | type the digit | digit |
 | ↑ ↓ | move highlight | arrow |
 | Tab | insert exactly what was typed | Tab |
 | `.` `,` | insert highlighted + `။` / `၊` | `.` `,` |

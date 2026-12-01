@@ -90,7 +90,7 @@ A web page (published as a private claude.ai artifact so it opens in any browser
   - Suggestion window appears under the cursor with numbered candidates, updated on every keystroke.
   - Space stays inside the composition (Myanglish uses spaces between syllables/words); it does not commit.
   - Enter inserts the highlighted suggestion (best guess by default). A second Enter then reaches the app (e.g. sends a chat message).
-  - Option+1–5 insert that suggestion directly; arrow keys move the highlight. Plain digits always type digits, also mid-phrase (changed 2026-12-01 after user testing: plain 1–5 blocked typing numbers).
+  - 1–5 typed right after a letter insert that suggestion; other digits type into the phrase (`nga 5 yauk`); Option+digit always types the digit (`m2`); arrow keys move the highlight (changed 2026-12-01 after user testing).
   - Tab inserts exactly what was typed, unconverted.
   - Punctuation commits the highlighted suggestion and adds the Burmese mark: `.` → ။, `,` → ၊.
   - Space pressed when nothing is being composed inserts a normal space.

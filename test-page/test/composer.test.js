@@ -14,9 +14,12 @@ test('candidates update while typing', () => assert.equal(typeAll(composer, 'bit
 test('enter commits top', () => { typeAll(composer, 'bite sr dl'); assert.equal(composer.handleKey('Enter').committed, 'ဗိုက်ဆာတယ်'); });
 test('composition clears after commit', () => { typeAll(composer, 'bite'); assert.equal(composer.handleKey('Enter').composition, ''); });
 test('enter with empty composition passes through', () => assert.equal(composer.handleKey('Enter').passThrough, true));
-test('option number picks', () => { typeAll(composer, 'bite'); assert.equal(composer.handleKey('Alt+2').committed, engine.convert('bite')[1].text); });
+test('digit right after a letter picks', () => { typeAll(composer, 'bite'); assert.equal(composer.handleKey('2').committed, engine.convert('bite')[1].text); });
+test('digit after a digit is typed', () => { typeAll(composer, 'nga 5'); assert.equal(composer.handleKey('2').composition, 'nga 52'); });
+test('digit six after a letter is typed', () => { typeAll(composer, 'bite'); assert.equal(composer.handleKey('7').composition, 'bite7'); });
+test('option digit after a letter is typed', () => { typeAll(composer, 'm'); const state = composer.handleKey('Alt+2'); assert.equal(state.composition, 'm2'); assert.equal(state.committed, ''); });
 test('digit while composing is typed', () => { typeAll(composer, 'nga '); const state = composer.handleKey('5'); assert.equal(state.composition, 'nga 5'); assert.equal(state.committed, ''); });
-test('option number with empty composition passes through', () => assert.equal(composer.handleKey('Alt+1').passThrough, true));
+test('option digit with empty composition inserts the digit', () => { const state = composer.handleKey('Alt+1'); assert.equal(state.committed, '1'); assert.equal(state.passThrough, false); });
 test('tab commits as typed', () => { typeAll(composer, 'bite'); assert.equal(composer.handleKey('Tab').committed, 'bite'); });
 test('tab with empty composition passes through', () => assert.equal(composer.handleKey('Tab').passThrough, true));
 test('period adds burmese full stop', () => { typeAll(composer, 'ny kg lah'); assert.equal(composer.handleKey('.').committed, 'နေကောင်းလား။'); });

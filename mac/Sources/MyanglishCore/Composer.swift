@@ -18,7 +18,8 @@ public struct ComposerState: Equatable {
 }
 
 public final class Composer {
-    private static let pickKeys = ["Alt+1", "Alt+2", "Alt+3", "Alt+4", "Alt+5"]
+    private static let pickKeys = ["1", "2", "3", "4", "5"]
+    private static let literalDigitPrefix = "Alt+"
     private static let commitSuffix = [".": "။", ",": "၊"]
     private static let swallowedKeys: Set<String> = ["ArrowLeft", "ArrowRight", "Home", "End", "Delete", "PageUp", "PageDown"]
 
@@ -43,7 +44,9 @@ public final class Composer {
             return state(committed: committedText)
         }
         if english { return state(passThrough: true) }
+        let literalDigit = Self.literalDigit(in: key)
         if composition.isEmpty {
+            if let literalDigit { return state(committed: literalDigit) }
             if Self.isLiteral(key) && !Self.isDigit(key) {
                 composition = key
                 refresh()
@@ -51,7 +54,12 @@ public final class Composer {
             }
             return state(passThrough: true)
         }
-        if let pickIndex = Self.pickKeys.firstIndex(of: key) {
+        if let literalDigit {
+            composition += literalDigit
+            refresh()
+            return state()
+        }
+        if let pickIndex = Self.pickKeys.firstIndex(of: key), Self.endsWithLetter(composition) {
             return pickIndex < candidates.count ? commit(candidates[pickIndex]) : state()
         }
         if Self.isLiteral(key) || key == " " {
@@ -116,6 +124,17 @@ public final class Composer {
         case "A"..."Z", "a"..."z", "0"..."9", "\\", "'": return true
         default: return false
         }
+    }
+
+    private static func literalDigit(in key: String) -> String? {
+        guard key.hasPrefix(literalDigitPrefix) else { return nil }
+        let digit = String(key.dropFirst(literalDigitPrefix.count))
+        return isDigit(digit) ? digit : nil
+    }
+
+    private static func endsWithLetter(_ text: String) -> Bool {
+        guard let last = text.unicodeScalars.last else { return false }
+        return ("A"..."Z").contains(last) || ("a"..."z").contains(last)
     }
 
     private static func isDigit(_ key: String) -> Bool {

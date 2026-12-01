@@ -22,7 +22,9 @@ Type Myanglish; suggestions appear under the cursor.
 |---|---|
 | Space | keeps composing (spaces between words are fine) |
 | Enter | inserts the highlighted suggestion |
-| Option + 1–5 | inserts that suggestion (plain digits type digits) |
+| 1–5 right after a letter | inserts that suggestion |
+| digits after a space or digit | type the digit (`nga 5 yauk`) |
+| Option + digit | always types the digit (`m2`) |
 | ↑ ↓ | moves the highlight |
 | Tab | inserts exactly what you typed |
 | `.` `,` | inserts the suggestion plus `။` / `၊` |

@@ -1,4 +1,6 @@
-const PICK_KEYS = ['Alt+1', 'Alt+2', 'Alt+3', 'Alt+4', 'Alt+5'];
+const PICK_KEYS = ['1', '2', '3', '4', '5'];
+const LITERAL_DIGIT_KEY = /^Alt\+([0-9])$/;
+const ENDS_WITH_LETTER = /[A-Za-z]$/;
 const COMMIT_SUFFIX = { '.': '။', ',': '၊' };
 const LITERAL_KEY = /^[A-Za-z0-9\\']$/;
 const SWALLOWED_KEYS = ['ArrowLeft', 'ArrowRight', 'Home', 'End', 'Delete', 'PageUp', 'PageDown'];
@@ -37,7 +39,9 @@ export function createComposer(engine) {
       return state(committedText);
     }
     if (english) return state('', true);
+    const literalDigit = LITERAL_DIGIT_KEY.exec(key);
     if (composition === '') {
+      if (literalDigit) return state(literalDigit[1]);
       if (LITERAL_KEY.test(key) && !/^[0-9]$/.test(key)) {
         composition = key;
         refresh();
@@ -45,7 +49,12 @@ export function createComposer(engine) {
       }
       return state('', true);
     }
-    if (PICK_KEYS.includes(key)) {
+    if (literalDigit) {
+      composition += literalDigit[1];
+      refresh();
+      return state();
+    }
+    if (PICK_KEYS.includes(key) && ENDS_WITH_LETTER.test(composition)) {
       const picked = candidates[PICK_KEYS.indexOf(key)];
       return picked === undefined ? state() : commit(picked);
     }

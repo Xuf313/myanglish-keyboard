@@ -7,7 +7,7 @@ public enum KeyMap {
         115: "Home", 119: "End", 116: "PageUp", 121: "PageDown"
     ]
 
-    private static let pickDigits: [UInt16: Int] = [18: 1, 19: 2, 20: 3, 21: 4, 23: 5]
+    private static let digitKeys: [UInt16: Int] = [29: 0, 18: 1, 19: 2, 20: 3, 21: 4, 23: 5, 22: 6, 26: 7, 28: 8, 25: 9]
 
     private static let capsLockKeyCode: UInt16 = 57
 
@@ -18,7 +18,7 @@ public enum KeyMap {
     public static func composerKey(keyCode: UInt16, characters: String?, modifiers: NSEvent.ModifierFlags) -> String {
         if !modifiers.intersection([.command, .control]).isEmpty { return "Shortcut" }
         if let name = namedKeys[keyCode] { return name }
-        if modifiers.contains(.option), let digit = pickDigits[keyCode] { return "Alt+\(digit)" }
+        if modifiers.contains(.option), let digit = digitKeys[keyCode] { return "Alt+\(digit)" }
         if let characters, characters.count == 1 {
             if modifiers.contains(.capsLock) && !modifiers.contains(.shift) { return characters.lowercased() }
             return characters

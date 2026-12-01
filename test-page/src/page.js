@@ -60,7 +60,7 @@ import { createComposer } from './composer.js';
 
   editor.addEventListener('keydown', event => {
     if (!composer || event.ctrlKey || event.metaKey || event.isComposing) return;
-    const pickMatch = event.altKey && /^Digit([1-5])$/.exec(event.code);
+    const pickMatch = event.altKey && /^Digit([0-9])$/.exec(event.code);
     if (event.altKey && !pickMatch) return;
     const state = handle(pickMatch ? `Alt+${pickMatch[1]}` : event.key === 'CapsLock' ? 'LanguageToggle' : event.key);
     if (!state.passThrough) event.preventDefault();

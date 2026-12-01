@@ -20,7 +20,10 @@ import Testing
     #expect(KeyMap.composerKey(keyCode: 19, characters: "™", modifiers: .option) == "Alt+2")
     #expect(KeyMap.composerKey(keyCode: 23, characters: "∞", modifiers: .option) == "Alt+5")
 }
-@Test func optionDigitAboveFiveIsCharacter() { #expect(KeyMap.composerKey(keyCode: 22, characters: "§", modifiers: .option) == "§") }
+@Test func optionDigitSixAndZeroAreLiteral() {
+    #expect(KeyMap.composerKey(keyCode: 22, characters: "§", modifiers: .option) == "Alt+6")
+    #expect(KeyMap.composerKey(keyCode: 29, characters: "º", modifiers: .option) == "Alt+0")
+}
 @Test func capsLockDoesNotUppercaseLetters() { #expect(KeyMap.composerKey(keyCode: 11, characters: "B", modifiers: .capsLock) == "b") }
 @Test func shiftStillUppercasesWithCapsLock() { #expect(KeyMap.composerKey(keyCode: 11, characters: "B", modifiers: [.capsLock, .shift]) == "B") }
 @Test func languageKeyPressIsCapsLockTurningOn() {
