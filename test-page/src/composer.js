@@ -9,7 +9,6 @@ export function createComposer(engine) {
   let composition = '';
   let candidates = [];
   let highlight = 0;
-  let english = false;
 
   function refresh() {
     candidates = composition.trim() === '' ? [] : engine.convert(composition).map(candidate => candidate.text);
@@ -17,7 +16,7 @@ export function createComposer(engine) {
   }
 
   function state(committed = '', passThrough = false) {
-    return { committed, composition, candidates: [...candidates], highlight, passThrough, english };
+    return { committed, composition, candidates: [...candidates], highlight, passThrough };
   }
 
   function commit(text, passThrough = false) {
@@ -31,14 +30,6 @@ export function createComposer(engine) {
   }
 
   function handleKey(key) {
-    if (key === 'LanguageToggle') {
-      const committedText = composition === '' ? '' : selected();
-      composition = '';
-      refresh();
-      english = !english;
-      return state(committedText);
-    }
-    if (english) return /^[A-Za-z]$/.test(key) ? state(key) : state('', true);
     const literalDigit = LITERAL_DIGIT_KEY.exec(key);
     if (composition === '') {
       if (literalDigit) return state(literalDigit[1]);

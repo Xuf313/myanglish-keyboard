@@ -5,15 +5,13 @@ public struct ComposerState: Equatable {
     public let candidates: [String]
     public let highlight: Int
     public let passThrough: Bool
-    public let english: Bool
 
-    public init(committed: String, composition: String, candidates: [String], highlight: Int, passThrough: Bool, english: Bool) {
+    public init(committed: String, composition: String, candidates: [String], highlight: Int, passThrough: Bool) {
         self.committed = committed
         self.composition = composition
         self.candidates = candidates
         self.highlight = highlight
         self.passThrough = passThrough
-        self.english = english
     }
 }
 
@@ -27,7 +25,6 @@ public final class Composer {
     private var composition = ""
     private var candidates: [String] = []
     private var highlight = 0
-    private var english = false
 
     public init(source: CandidateSource) {
         self.source = source
@@ -36,14 +33,6 @@ public final class Composer {
     public var isComposing: Bool { !composition.isEmpty }
 
     public func handleKey(_ key: String) -> ComposerState {
-        if key == "LanguageToggle" {
-            let committedText = isComposing ? selected : ""
-            composition = ""
-            refresh()
-            english.toggle()
-            return state(committed: committedText)
-        }
-        if english { return key.count == 1 && Self.endsWithLetter(key) ? state(committed: key) : state(passThrough: true) }
         let literalDigit = Self.literalDigit(in: key)
         if composition.isEmpty {
             if let literalDigit { return state(committed: literalDigit) }
@@ -109,7 +98,7 @@ public final class Composer {
     }
 
     private func state(committed: String = "", passThrough: Bool = false) -> ComposerState {
-        ComposerState(committed: committed, composition: composition, candidates: candidates, highlight: highlight, passThrough: passThrough, english: english)
+        ComposerState(committed: committed, composition: composition, candidates: candidates, highlight: highlight, passThrough: passThrough)
     }
 
     private func commit(_ text: String, passThrough: Bool = false) -> ComposerState {

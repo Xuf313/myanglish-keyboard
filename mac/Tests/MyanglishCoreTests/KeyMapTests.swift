@@ -26,9 +26,3 @@ import Testing
 }
 @Test func capsLockDoesNotUppercaseLetters() { #expect(KeyMap.composerKey(keyCode: 11, characters: "B", modifiers: .capsLock) == "b") }
 @Test func shiftStillUppercasesWithCapsLock() { #expect(KeyMap.composerKey(keyCode: 11, characters: "B", modifiers: [.capsLock, .shift]) == "B") }
-@Test func everyLanguageKeyEventIsAPress() {
-    #expect(KeyMap.isLanguageKeyPress(keyCode: 57, modifiers: .capsLock))
-    #expect(KeyMap.isLanguageKeyPress(keyCode: 57, modifiers: []))
-    #expect(!KeyMap.isLanguageKeyPress(keyCode: 255, modifiers: .capsLock))
-    #expect(!KeyMap.isLanguageKeyPress(keyCode: 56, modifiers: [.shift, .capsLock]))
-}

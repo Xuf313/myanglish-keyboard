@@ -9,12 +9,6 @@ public enum KeyMap {
 
     private static let digitKeys: [UInt16: Int] = [29: 0, 18: 1, 19: 2, 20: 3, 21: 4, 23: 5, 22: 6, 26: 7, 28: 8, 25: 9]
 
-    private static let capsLockKeyCode: UInt16 = 57
-
-    public static func isLanguageKeyPress(keyCode: UInt16, modifiers: NSEvent.ModifierFlags) -> Bool {
-        keyCode == capsLockKeyCode
-    }
-
     public static func composerKey(keyCode: UInt16, characters: String?, modifiers: NSEvent.ModifierFlags) -> String {
         if !modifiers.intersection([.command, .control]).isEmpty { return "Shortcut" }
         if let name = namedKeys[keyCode] { return name }

@@ -62,7 +62,7 @@ import { createComposer } from './composer.js';
     if (!composer || event.ctrlKey || event.metaKey || event.isComposing) return;
     const pickMatch = event.altKey && /^Digit([0-9])$/.exec(event.code);
     if (event.altKey && !pickMatch) return;
-    const state = handle(pickMatch ? `Alt+${pickMatch[1]}` : event.key === 'CapsLock' ? 'LanguageToggle' : event.key);
+    const state = handle(pickMatch ? `Alt+${pickMatch[1]}` : event.key);
     if (!state.passThrough) event.preventDefault();
   });
 

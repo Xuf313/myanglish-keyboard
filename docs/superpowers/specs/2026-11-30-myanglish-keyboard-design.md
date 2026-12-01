@@ -95,7 +95,7 @@ A web page (published as a private claude.ai artifact so it opens in any browser
   - Punctuation commits the highlighted suggestion and adds the Burmese mark: `.` → ။, `,` → ၊.
   - Space pressed when nothing is being composed inserts a normal space.
   - Escape cancels the composition; Backspace edits it.
-  - The 한/A (Caps Lock) key toggles Myanglish between Burmese and English typing, inserting the highlighted suggestion first; Caps Lock itself stays off (added 2026-12-01: macOS does not include third-party input methods in its Caps Lock ABC switching).
+  - The 한/A (Caps Lock) key works like the native switch: a tap switches the keyboard (Myanglish ↔ ABC, or ABC ↔ the last other keyboard), committing the highlighted suggestion first; a hold turns on Caps Lock. macOS leaves third-party input methods out of its own switching, so Myanglish watches that key itself, which needs the user's one-time Input Monitoring permission; the system's own 한/A option must be off (added 2026-12-01).
   - Digits typed when nothing is being composed pass through as ASCII digits (builder's call).
 
 ### 5. Keeping words in Latin letters

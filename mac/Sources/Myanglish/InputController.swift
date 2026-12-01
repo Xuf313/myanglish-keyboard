@@ -13,20 +13,11 @@ final class InputController: IMKInputController {
     }
 
     override func recognizedEvents(_ sender: Any!) -> Int {
-        Int(NSEvent.EventTypeMask.keyDown.union(.flagsChanged).rawValue)
-    }
-
-    override func activateServer(_ sender: Any!) {
-        super.activateServer(sender)
-        CapsLockSwitch.turnOff()
+        Int(NSEvent.EventTypeMask.keyDown.rawValue)
     }
 
     override func handle(_ event: NSEvent!, client sender: Any!) -> Bool {
-        guard let event, let composer, let client = sender as? IMKTextInput else { return false }
-        if event.type == .flagsChanged {
-            return handleLanguageKey(event, composer: composer, client: client)
-        }
-        guard event.type == .keyDown else { return false }
+        guard let event, event.type == .keyDown, let composer, let client = sender as? IMKTextInput else { return false }
         if composer.isComposing && client.markedRange().length == 0 {
             composer.reset()
             CandidatePanel.shared.hide()
@@ -36,15 +27,6 @@ final class InputController: IMKInputController {
         let state = composer.handleKey(key)
         apply(state, wasComposing: wasComposing, client: client)
         return !state.passThrough
-    }
-
-    private func handleLanguageKey(_ event: NSEvent, composer: Composer, client: IMKTextInput) -> Bool {
-        guard KeyMap.isLanguageKeyPress(keyCode: event.keyCode, modifiers: event.modifierFlags) else { return false }
-        CapsLockSwitch.turnOffNowAndAfterRelease()
-        let state = composer.handleKey("LanguageToggle")
-        apply(state, wasComposing: !state.committed.isEmpty, client: client)
-        CandidatePanel.shared.showIndicator(text: state.english ? "A  English" : "မ  မြန်မာ", cursorRect: cursorRect(client: client))
-        return true
     }
 
     override func commitComposition(_ sender: Any!) {

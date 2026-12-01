@@ -10,7 +10,7 @@ private func typeAll(_ composer: Composer, _ text: String) -> ComposerState {
     return state
 }
 
-private let idle = ComposerState(committed: "", composition: "", candidates: [], highlight: 0, passThrough: false, english: false)
+private let idle = ComposerState(committed: "", composition: "", candidates: [], highlight: 0, passThrough: false)
 
 @Test func spaceStaysInComposition() { let composer = makeComposer(); typeAll(composer, "bite sr"); #expect(composer.handleKey("a").composition == "bite sra") }
 @Test func candidatesUpdateWhileTyping() { #expect(typeAll(makeComposer(), "bite sr dl").candidates.first == "ဗိုက်ဆာတယ်") }
@@ -113,7 +113,7 @@ func caretKeySwallowedWhileComposing(key: String) {
     #expect(!state.passThrough)
 }
 
-@Test(arguments: ["Shift", "Dead", "Process", "Unidentified"])
+@Test(arguments: ["Shift", "CapsLock", "Dead", "Process", "Unidentified"])
 func namedNonShortcutKeyKeepsComposition(key: String) {
     let composer = makeComposer()
     typeAll(composer, "\\")
@@ -130,36 +130,3 @@ func namedNonShortcutKeyKeepsComposition(key: String) {
     #expect(composer.handleKey("x").composition == "x")
 }
 
-@Test func languageToggleCommitsHighlightedAndEntersEnglish() {
-    let composer = makeComposer()
-    typeAll(composer, "bite sr dl")
-    let state = composer.handleKey("LanguageToggle")
-    #expect(state.committed == "ဗိုက်ဆာတယ်")
-    #expect(state.composition == "")
-    #expect(state.english)
-    #expect(!state.passThrough)
-}
-
-@Test func englishModeInsertsLettersItself() {
-    let composer = makeComposer()
-    _ = composer.handleKey("LanguageToggle")
-    let state = composer.handleKey("b")
-    #expect(state.committed == "b")
-    #expect(!state.passThrough)
-    #expect(state.composition == "")
-}
-
-@Test func englishModePassesOtherKeysThrough() {
-    let composer = makeComposer()
-    _ = composer.handleKey("LanguageToggle")
-    #expect(composer.handleKey("1").passThrough)
-    #expect(composer.handleKey("Enter").passThrough)
-    #expect(composer.handleKey("\u{F708}").passThrough)
-}
-
-@Test func togglingTwiceReturnsToBurmese() {
-    let composer = makeComposer()
-    _ = composer.handleKey("LanguageToggle")
-    #expect(!composer.handleKey("LanguageToggle").english)
-    #expect(composer.handleKey("b").composition == "b")
-}

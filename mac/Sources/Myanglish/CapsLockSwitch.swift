@@ -19,7 +19,11 @@ enum CapsLockSwitch {
     }
 
     static func turnOff() {
+        set(on: false)
+    }
+
+    static func set(on: Bool) {
         guard let connection else { return }
-        IOHIDSetModifierLockState(connection, Int32(kIOHIDCapsLockState), false)
+        IOHIDSetModifierLockState(connection, Int32(kIOHIDCapsLockState), on)
     }
 }
