@@ -12,10 +12,8 @@ const BIGRAM_SCALE = 50;
 const MIN_SPLIT_PIECE = 2;
 const SCORE_PRECISION = 1e6;
 
-function compareRanked([firstText, first], [secondText, second]) {
-  const scoreDifference = Math.round(second.logScore * SCORE_PRECISION) - Math.round(first.logScore * SCORE_PRECISION);
-  if (scoreDifference !== 0) return scoreDifference;
-  return firstText < secondText ? -1 : firstText > secondText ? 1 : 0;
+function compareRanked([, first], [, second]) {
+  return Math.round(second.logScore * SCORE_PRECISION) - Math.round(first.logScore * SCORE_PRECISION);
 }
 
 export function createConverter({ lexicon, rules }) {
