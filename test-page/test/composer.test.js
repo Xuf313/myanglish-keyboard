@@ -34,3 +34,9 @@ test('other punctuation commits then passes through', () => {
 });
 test('backslash word stays latin', () => { typeAll(composer, '\\Htet ny kg lah'); assert.equal(composer.handleKey('Enter').committed, 'Htet နေကောင်းလား'); });
 test('suggestions stay while starting a new word', () => assert.ok(typeAll(composer, 'ny k').candidates.length > 0));
+for (const key of ['ArrowLeft', 'ArrowRight', 'Home', 'End', 'Delete', 'PageUp', 'PageDown']) {
+  test(`${key} swallowed while composing`, () => { typeAll(composer, 'bite'); const state = composer.handleKey(key); assert.equal(state.composition, 'bite'); assert.equal(state.committed, ''); assert.equal(state.passThrough, false); });
+}
+test('shortcut commits highlighted then passes through', () => { typeAll(composer, 'bite sr dl'); const state = composer.handleKey('Shortcut'); assert.equal(state.committed, 'ဗိုက်ဆာတယ်'); assert.equal(state.passThrough, true); assert.equal(state.composition, ''); });
+test('shortcut with empty composition passes through', () => assert.equal(composer.handleKey('Shortcut').passThrough, true));
+test('arrow left with empty composition passes through', () => assert.equal(composer.handleKey('ArrowLeft').passThrough, true));

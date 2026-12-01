@@ -1,6 +1,7 @@
 const PICK_KEYS = ['1', '2', '3', '4', '5'];
 const COMMIT_SUFFIX = { '.': '။', ',': '၊' };
 const LITERAL_KEY = /^[A-Za-z0-9\\']$/;
+const SWALLOWED_KEYS = ['ArrowLeft', 'ArrowRight', 'Home', 'End', 'Delete', 'PageUp', 'PageDown'];
 
 export function createComposer(engine) {
   let composition = '';
@@ -44,6 +45,7 @@ export function createComposer(engine) {
       refresh();
       return state();
     }
+    if (SWALLOWED_KEYS.includes(key)) return state();
     switch (key) {
       case 'Enter': return commit(selected());
       case 'Tab': return commit(composition);
@@ -60,8 +62,7 @@ export function createComposer(engine) {
         return state();
       default:
         if (COMMIT_SUFFIX[key]) return commit(selected() + COMMIT_SUFFIX[key]);
-        if (key.length === 1) return commit(selected(), true);
-        return state('', true);
+        return commit(selected(), true);
     }
   }
 
