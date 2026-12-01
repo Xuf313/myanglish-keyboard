@@ -107,3 +107,20 @@ func caretKeySwallowedWhileComposing(key: String) {
     #expect(state.composition == "b")
     #expect(!state.passThrough)
 }
+
+@Test(arguments: ["Shift", "CapsLock", "Dead", "Process", "Unidentified"])
+func namedNonShortcutKeyKeepsComposition(key: String) {
+    let composer = makeComposer()
+    typeAll(composer, "\\")
+    let state = composer.handleKey(key)
+    #expect(state.composition == "\\")
+    #expect(state.committed == "")
+}
+
+@Test func resetDropsCompositionWithoutCommitting() {
+    let composer = makeComposer()
+    typeAll(composer, "ny kg")
+    composer.reset()
+    #expect(!composer.isComposing)
+    #expect(composer.handleKey("x").composition == "x")
+}

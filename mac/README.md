@@ -44,6 +44,7 @@ mac/uninstall.sh
 ## Develop
 
 ```bash
+npm run build
 npm test
 swift test --package-path mac
 mac/build.sh

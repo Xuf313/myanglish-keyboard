@@ -40,3 +40,6 @@ for (const key of ['ArrowLeft', 'ArrowRight', 'Home', 'End', 'Delete', 'PageUp',
 test('shortcut commits highlighted then passes through', () => { typeAll(composer, 'bite sr dl'); const state = composer.handleKey('Shortcut'); assert.equal(state.committed, 'ဗိုက်ဆာတယ်'); assert.equal(state.passThrough, true); assert.equal(state.composition, ''); });
 test('shortcut with empty composition passes through', () => assert.equal(composer.handleKey('Shortcut').passThrough, true));
 test('arrow left with empty composition passes through', () => assert.equal(composer.handleKey('ArrowLeft').passThrough, true));
+for (const key of ['Shift', 'CapsLock', 'Dead', 'Process', 'Unidentified']) {
+  test(`${key} keeps composition`, () => { typeAll(composer, '\\'); const state = composer.handleKey(key); assert.equal(state.composition, '\\'); assert.equal(state.committed, ''); });
+}

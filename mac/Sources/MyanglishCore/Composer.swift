@@ -65,12 +65,18 @@ public final class Composer {
             return state()
         default:
             if let suffix = Self.commitSuffix[key] { return commit(selected + suffix) }
-            return commit(selected, passThrough: true)
+            if key.count == 1 || key == "Shortcut" { return commit(selected, passThrough: true) }
+            return state(passThrough: true)
         }
     }
 
     public func flush() -> ComposerState {
         isComposing ? commit(selected) : state()
+    }
+
+    public func reset() {
+        composition = ""
+        refresh()
     }
 
     private var selected: String {

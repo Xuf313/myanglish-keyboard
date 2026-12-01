@@ -18,6 +18,10 @@ final class InputController: IMKInputController {
 
     override func handle(_ event: NSEvent!, client sender: Any!) -> Bool {
         guard let event, event.type == .keyDown, let composer, let client = sender as? IMKTextInput else { return false }
+        if composer.isComposing && client.markedRange().length == 0 {
+            composer.reset()
+            CandidatePanel.shared.hide()
+        }
         let key = KeyMap.composerKey(keyCode: event.keyCode, characters: event.characters, modifiers: event.modifierFlags)
         let wasComposing = composer.isComposing
         let state = composer.handleKey(key)
@@ -29,6 +33,12 @@ final class InputController: IMKInputController {
         flush(client: sender)
     }
 
+    override func cancelComposition() {
+        composer?.reset()
+        CandidatePanel.shared.hide()
+        super.cancelComposition()
+    }
+
     override func deactivateServer(_ sender: Any!) {
         flush(client: sender)
         CandidatePanel.shared.hide()
@@ -36,7 +46,12 @@ final class InputController: IMKInputController {
     }
 
     private func flush(client sender: Any!) {
-        guard let composer, composer.isComposing, let client = (sender as? IMKTextInput) ?? (self.client() as IMKTextInput?) else { return }
+        guard let composer, composer.isComposing else { return }
+        guard let client = (sender as? IMKTextInput) ?? (self.client() as IMKTextInput?) else {
+            composer.reset()
+            CandidatePanel.shared.hide()
+            return
+        }
         apply(composer.flush(), wasComposing: true, client: client)
     }
 

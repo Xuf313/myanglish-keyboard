@@ -62,7 +62,8 @@ export function createComposer(engine) {
         return state();
       default:
         if (COMMIT_SUFFIX[key]) return commit(selected() + COMMIT_SUFFIX[key]);
-        return commit(selected(), true);
+        if (key.length === 1 || key === 'Shortcut') return commit(selected(), true);
+        return state('', true);
     }
   }
 
