@@ -10,6 +10,13 @@ const LATIN_PENALTY = -3;
 const TRANSLITERATION_SCORE = Math.log(0.5);
 const BIGRAM_SCALE = 50;
 const MIN_SPLIT_PIECE = 2;
+const SCORE_PRECISION = 1e6;
+
+function compareRanked([firstText, first], [secondText, second]) {
+  const scoreDifference = Math.round(second.logScore * SCORE_PRECISION) - Math.round(first.logScore * SCORE_PRECISION);
+  if (scoreDifference !== 0) return scoreDifference;
+  return firstText < secondText ? -1 : firstText > secondText ? 1 : 0;
+}
 
 export function createConverter({ lexicon, rules }) {
   const spanCache = new Map();
@@ -129,7 +136,7 @@ export function createConverter({ lexicon, rules }) {
       if (!best.has(text) || best.get(text).logScore < state.logScore) best.set(text, { logScore: state.logScore, source: sourceOf(state.pieces) });
     }
     return [...best.entries()]
-      .sort((first, second) => second[1].logScore - first[1].logScore)
+      .sort(compareRanked)
       .slice(0, MAX_CANDIDATES)
       .map(([text, { logScore, source }]) => ({ text, score: Math.exp(logScore), source }));
   }

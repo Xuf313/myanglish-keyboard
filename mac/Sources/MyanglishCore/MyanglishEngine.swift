@@ -1,0 +1,51 @@
+import Foundation
+import JavaScriptCore
+
+public protocol CandidateSource: AnyObject {
+    func candidates(for input: String) -> [String]
+}
+
+public enum EngineError: Error {
+    case loadFailed(String)
+}
+
+public final class MyanglishEngine: CandidateSource {
+    private let context: JSContext
+    private let engine: JSValue
+    private var lastException: String?
+
+    public init(scriptURL: URL, dataURL: URL) throws {
+        let script: String
+        let dataText: String
+        do {
+            script = try String(contentsOf: scriptURL, encoding: .utf8)
+            dataText = try String(contentsOf: dataURL, encoding: .utf8)
+        } catch {
+            throw EngineError.loadFailed("cannot read resources: \(error.localizedDescription)")
+        }
+        guard let context = JSContext() else { throw EngineError.loadFailed("cannot create JSContext") }
+        self.context = context
+        var loadException: String?
+        context.exceptionHandler = { _, exception in loadException = exception?.toString() }
+        context.evaluateScript(script)
+        context.setObject(dataText, forKeyedSubscript: "myanglishDataText" as NSString)
+        let created = context.evaluateScript("MyanglishEngine.createEngine(JSON.parse(myanglishDataText))")
+        context.evaluateScript("delete myanglishDataText")
+        if let loadException { throw EngineError.loadFailed(loadException) }
+        guard let created, created.isObject, created.hasProperty("convert") else {
+            throw EngineError.loadFailed("engine has no convert function")
+        }
+        engine = created
+        context.exceptionHandler = { [weak self] _, exception in self?.lastException = exception?.toString() }
+    }
+
+    public func candidates(for input: String) -> [String] {
+        lastException = nil
+        guard let result = engine.invokeMethod("convert", withArguments: [input]), lastException == nil,
+              let rows = result.toArray() as? [[String: Any]] else {
+            if let lastException { NSLog("Myanglish convert failed: %@", lastException) }
+            return []
+        }
+        return rows.compactMap { $0["text"] as? String }
+    }
+}

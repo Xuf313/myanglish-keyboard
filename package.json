@@ -5,7 +5,7 @@
   "scripts": {
     "pretest": "node scripts/build-data.mjs",
     "test": "node --test",
-    "build": "node scripts/build-data.mjs && node scripts/bundle.mjs && node scripts/build-page.mjs",
+    "build": "node scripts/build-data.mjs && node scripts/bundle.mjs && node scripts/build-page.mjs && node scripts/export-parity.mjs",
     "evaluate": "node scripts/evaluate.mjs"
   },
   "devDependencies": {

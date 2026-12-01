@@ -38,3 +38,4 @@ test('bare consonant gives burmese', () => { for (const letter of 'bcdfhjknqrsvw
 test('trailing partial word keeps phrase', () => assert.ok(top('ny kg x').startsWith('နေကောင်း')));
 test('lone backslash passes through', () => assert.ok(engine.convert('ny kg lah \\').length > 0));
 test('unconvertible token passes through as latin', () => assert.ok(top("ny ' kg").includes("'")));
+test('equal scores ordered by text', () => { const list = engine.convert('ya par tal ya par tal').map(candidate => candidate.text); assert.ok(list.indexOf('ရပါတယ်ရာပါတယ်') < list.indexOf('ရာပါတယ်ရပါတယ်')); });
