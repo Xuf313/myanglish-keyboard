@@ -1,7 +1,6 @@
 public enum InlineEdit: Equatable {
     case insert(String)
     case replaceTyped(String)
-    case letAppHandleKey
 }
 
 public enum InlinePlanner {
@@ -11,9 +10,7 @@ public enum InlinePlanner {
             if !state.committed.isEmpty { return [.insert(state.committed)] }
             return []
         }
-        if key == "Backspace" && typedBefore.hasPrefix(state.composition) && typedBefore.count - state.composition.count == 1 {
-            return [.letAppHandleKey]
-        }
+        if key == "Backspace" { return [.replaceTyped(state.composition)] }
         if !state.composition.isEmpty {
             if state.composition.hasPrefix(typedBefore) { return [.insert(String(state.composition.dropFirst(typedBefore.count)))] }
             return [.replaceTyped(state.composition)]
@@ -23,6 +20,6 @@ public enum InlinePlanner {
     }
 
     public static func keyGoesToApp(edits: [InlineEdit], state: ComposerState) -> Bool {
-        state.passThrough || edits.contains(.letAppHandleKey)
+        state.passThrough
     }
 }
