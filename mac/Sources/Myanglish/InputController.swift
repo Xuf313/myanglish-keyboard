@@ -7,6 +7,7 @@ final class InputController: IMKInputController {
     private static let notFoundRange = NSRange(location: NSNotFound, length: NSNotFound)
     private var composer: Composer?
     private var typedStart: Int?
+    private var backspacesLeftToApp = 0
 
     override init!(server: IMKServer!, delegate: Any!, client inputClient: Any!) {
         super.init(server: server, delegate: delegate, client: inputClient)
@@ -23,12 +24,14 @@ final class InputController: IMKInputController {
         if composer.isComposing && typedStart == nil && client.markedRange().length == 0 {
             endComposition()
         }
-        if let typedStart, composer.isComposing, client.selectedRange().location != typedStart + composer.composition.utf16.count {
+        if let typedStart, composer.isComposing, !caretIsAtTypedEnd(typedStart: typedStart, client: client) {
             endComposition()
         }
         if !composer.isComposing {
             let selection = client.selectedRange()
             typedStart = selection.location == NSNotFound ? nil : selection.location
+            backspacesLeftToApp = 0
+            composer.noteTextBeforeCursor(textBefore(selection: selection, length: 1, client: client) ?? "")
             if key == "Backspace", let reopenText = composer.reopenText, !textBeforeCursor(is: reopenText, selection: selection, client: client) {
                 composer.forgetFinishedWord()
             }
@@ -66,9 +69,21 @@ final class InputController: IMKInputController {
         super.deactivateServer(sender)
     }
 
+    private func caretIsAtTypedEnd(typedStart: Int, client: IMKTextInput) -> Bool {
+        guard let composer else { return false }
+        let expected = typedStart + composer.composition.utf16.count
+        let location = client.selectedRange().location
+        if location == expected {
+            backspacesLeftToApp = 0
+            return true
+        }
+        return location != NSNotFound && location > expected && location - expected <= backspacesLeftToApp
+    }
+
     private func endComposition() {
         composer?.reset()
         typedStart = nil
+        backspacesLeftToApp = 0
         CandidatePanel.shared.hide()
     }
 
@@ -97,7 +112,7 @@ final class InputController: IMKInputController {
                 client.insertText(text, replacementRange: NSRange(location: end - count, length: count))
                 typedStart = end - count
             case .letAppHandleKey:
-                break
+                backspacesLeftToApp += 1
             }
         }
         if state.composition.isEmpty {
@@ -126,9 +141,12 @@ final class InputController: IMKInputController {
     }
 
     private func textBeforeCursor(is expected: String, selection: NSRange, client: IMKTextInput) -> Bool {
-        let length = expected.utf16.count
-        guard selection.location != NSNotFound, selection.length == 0, selection.location >= length else { return false }
-        return client.attributedSubstring(from: NSRange(location: selection.location - length, length: length))?.string == expected
+        textBefore(selection: selection, length: expected.utf16.count, client: client) == expected
+    }
+
+    private func textBefore(selection: NSRange, length: Int, client: IMKTextInput) -> String? {
+        guard selection.location != NSNotFound, selection.length == 0, selection.location >= length else { return nil }
+        return client.attributedSubstring(from: NSRange(location: selection.location - length, length: length))?.string
     }
 
     private func showCandidates(_ state: ComposerState, characterIndex: Int, client: IMKTextInput) {

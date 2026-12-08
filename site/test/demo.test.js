@@ -188,3 +188,16 @@ test('a reopened word deleted to nothing lets backspace reopen the word before i
   demo.editInput('');
   assert.equal(demo.backspace().input, 'akhu');
 });
+
+test('english word typed right after burmese text gets a space before it', () => {
+  const demo = createDemoState(engine);
+  demo.setInput('zay');
+  demo.space();
+  demo.editInput('k');
+  demo.editInput('');
+  demo.backspace();
+  demo.editInput('');
+  demo.typeLiteral('ဈေး');
+  demo.editInput('typing');
+  assert.equal(demo.space().output, 'ဈေး typing ');
+});

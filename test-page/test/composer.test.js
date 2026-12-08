@@ -82,3 +82,5 @@ test('deleting a new word back to nothing lets backspace reopen the one before',
 test('arrow with nothing typed forgets the finished word', () => { typeAll(composer, 'zay '); composer.handleKey('ArrowLeft'); assert.equal(composer.handleKey('Backspace').passThrough, true); });
 test('flush forgets the finished word', () => { typeAll(composer, 'zay '); composer.flush(); assert.equal(composer.handleKey('Backspace').passThrough, true); });
 test('a reopened word deleted to nothing lets backspace reopen the word before it', () => { typeAll(composer, 'akhu '); typeAll(composer, 'kyanor '); composer.handleKey('Backspace'); for (let index = 0; index < 'kyanor'.length; index++) composer.handleKey('Backspace'); assert.equal(composer.handleKey('Backspace').reopened, 'အခု'); });
+test('english word typed right after burmese text gets a space before it', () => { composer.noteTextBeforeCursor('ကျွန်တော်'); assert.equal(typeAll(composer, 'typing ').committed, ' typing'); });
+test('english word typed after latin text gets no extra space', () => { composer.noteTextBeforeCursor('a'); assert.equal(typeAll(composer, 'typing ').committed, 'typing'); });

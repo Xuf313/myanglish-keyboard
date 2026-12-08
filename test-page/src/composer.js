@@ -17,6 +17,7 @@ export function createComposer(engine) {
   let startedAfterBurmese = false;
   let finished = null;
   let finishedBeforeWord = null;
+  let burmeseBeforeCursor = false;
 
   function refresh() {
     candidates = composition === '' ? [] : engine.convert(composition, { history }).map(candidate => candidate.text);
@@ -81,6 +82,10 @@ export function createComposer(engine) {
     return finished && !deletesTrailingFirst() ? finished.text + finished.trailing : null;
   }
 
+  function noteTextBeforeCursor(text) {
+    burmeseBeforeCursor = BURMESE_LETTER.test(text);
+  }
+
   function forgetFinishedWord() {
     finished = null;
   }
@@ -109,7 +114,9 @@ export function createComposer(engine) {
     const literalDigit = LITERAL_DIGIT_KEY.exec(key);
     if (composition === '') {
       const followsChoice = justChoseBurmese;
+      const followsBurmeseText = burmeseBeforeCursor;
       justChoseBurmese = false;
+      burmeseBeforeCursor = false;
       if (key === 'Backspace' && finished) return backspaceIntoFinished();
       if (key === ' ') {
         addTrailing(' ');
@@ -118,7 +125,7 @@ export function createComposer(engine) {
       if (LITERAL_KEY.test(key) && !/^[0-9]$/.test(key)) {
         finishedBeforeWord = finished;
         finished = null;
-        startedAfterBurmese = followsChoice;
+        startedAfterBurmese = followsChoice || followsBurmeseText;
         composition = key;
         refresh();
         return state();
@@ -179,5 +186,5 @@ export function createComposer(engine) {
     }
   }
 
-  return { handleKey, pick, flush, reopenText, forgetFinishedWord };
+  return { handleKey, pick, flush, reopenText, forgetFinishedWord, noteTextBeforeCursor };
 }

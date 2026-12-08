@@ -53,7 +53,7 @@ export function createDemoState(engine) {
   }
 
   function spacePrefix() {
-    return justChoseBurmese ? ' ' : '';
+    return BURMESE_LETTER.test(output.slice(-1)) ? ' ' : '';
   }
 
   function deletesTrailingFirst() {

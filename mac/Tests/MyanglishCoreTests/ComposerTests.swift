@@ -135,3 +135,5 @@ func namedNonShortcutKeyKeepsComposition(key: String) {
 @Test func flushForgetsFinishedWord() { let composer = makeComposer(); typeAll(composer, "zay "); _ = composer.flush(); #expect(composer.handleKey("Backspace").passThrough) }
 @Test func resetForgetsFinishedWord() { let composer = makeComposer(); typeAll(composer, "zay "); composer.reset(); #expect(composer.handleKey("Backspace").passThrough) }
 @Test func reopenedWordDeletedToNothingLetsBackspaceReopenWordBefore() { let composer = makeComposer(); typeAll(composer, "akhu "); typeAll(composer, "kyanor "); _ = composer.handleKey("Backspace"); for _ in 0..<6 { _ = composer.handleKey("Backspace") }; #expect(composer.handleKey("Backspace").reopened == "အခု") }
+@Test func englishWordRightAfterBurmeseTextGetsLeadingSpace() { let composer = makeComposer(); composer.noteTextBeforeCursor("ကျွန်တော်"); #expect(typeAll(composer, "typing ").committed == " typing") }
+@Test func englishWordAfterLatinTextGetsNoExtraSpace() { let composer = makeComposer(); composer.noteTextBeforeCursor("a"); #expect(typeAll(composer, "typing ").committed == "typing") }
