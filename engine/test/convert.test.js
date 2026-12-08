@@ -55,17 +55,19 @@ test('nh spelling is the hn onset', () => assert.equal(top('nhoe'), 'နှိ�
 test('int ending is င့်', () => assert.equal(top('phwint'), 'ဖွင့်'));
 test('verb then yin is if', () => assert.equal(top('lar yin'), 'လာရင်'));
 test('mee is မီး', () => assert.equal(top('mee'), 'မီး'));
-test('english phrase stays english first', () => assert.equal(top('hello how are you'), 'hello how are you'));
-test('i love you stays english', () => assert.equal(top('i love you'), 'i love you'));
-test('single english word stays english', () => assert.equal(top('hello'), 'hello'));
-test('english word still offers burmese below', () => assert.ok(texts('hello').length > 1));
+test('english phrase gives no suggestions', () => assert.deepEqual(engine.convert('hello how are you'), []));
+test('i love you gives no suggestions', () => assert.deepEqual(engine.convert('i love you'), []));
+test('single english word gives no suggestions', () => assert.deepEqual(engine.convert('hello'), []));
 test('words that are both english and myanglish convert', () => assert.equal(top('pay par'), 'ပေးပါ'));
 test('english words inside myanglish stay english', () => assert.equal(top('i want htamin'), 'i want ထမင်း'));
-test('typed case is kept for english', () => assert.equal(top('Good Morning'), 'Good Morning'));
-test('like testing stays english', () => assert.equal(top('like testing'), 'like testing'));
-test('word endings of english words count as english', () => assert.equal(top('she likes cooking'), 'she likes cooking'));
+test('capitalised english gives no suggestions', () => assert.deepEqual(engine.convert('Good Morning'), []));
+test('like testing gives no suggestions', () => assert.deepEqual(engine.convert('like testing'), []));
+test('word endings of english words count as english', () => assert.deepEqual(engine.convert('she likes cooking'), []));
 test('an outside english checker is used for words not on the list', () => {
   const withChecker = createEngine(loadBuiltData(), { isEnglishWord: word => word === 'sentence' });
-  assert.equal(withChecker.convert('sentence')[0].text, 'sentence');
+  assert.deepEqual(withChecker.convert('sentence'), []);
 });
 test('myanglish words the dictionary now knows still convert', () => assert.equal(top('toe'), 'တို'));
+test('a single letter alone still gets suggestions', () => assert.ok(engine.convert('k').length > 0));
+test('the article a does not stop english', () => assert.deepEqual(engine.convert('have a good day'), []));
+test('a before myanglish is still the prefix', () => assert.equal(top('a ko'), 'အကို'));

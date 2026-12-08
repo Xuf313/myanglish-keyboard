@@ -11,7 +11,8 @@ let topOneHits = 0;
 let topFiveHits = 0;
 const failures = [];
 for (const [input, expected] of cases) {
-  const texts = engine.convert(input).map(candidate => candidate.text);
+  const converted = engine.convert(input).map(candidate => candidate.text);
+  const texts = converted.length > 0 ? converted : [input];
   if (texts[0] === expected) topOneHits++;
   if (texts.includes(expected)) topFiveHits++;
   if (texts[0] !== expected) failures.push(`${input}  expected ${expected}  got ${texts.join(' | ')}`);

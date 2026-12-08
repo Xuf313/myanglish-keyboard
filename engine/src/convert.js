@@ -119,6 +119,7 @@ export function createConverter({ lexicon, rules, isEnglishWord = () => false })
 
   function classifyWord(word) {
     if (lexicon.isStrongEnglish(word)) return 'english';
+    if (word.length < 2) return 'neutral';
     if (!lexicon.isCommonEnglish(word) && !isEnglishWord(word)) return 'myanglish';
     return lexicon.lookup([word]).length > 0 ? 'both' : 'english';
   }
@@ -131,10 +132,8 @@ export function createConverter({ lexicon, rules, isEnglishWord = () => false })
   function convert(input) {
     const tokens = tokenize(input);
     if (tokens.length === 0) return [];
-    const ranked = convertTokens(tokens);
-    if (!isEnglishPhrase(tokens)) return ranked;
-    const typed = tokens.map(token => token.original).join(' ');
-    return [{ text: typed, score: 1, source: 'english' }, ...ranked.filter(candidate => candidate.text !== typed)].slice(0, MAX_CANDIDATES);
+    if (isEnglishPhrase(tokens)) return [];
+    return convertTokens(tokens);
   }
 
   function convertTokens(tokens) {

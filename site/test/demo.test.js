@@ -74,3 +74,8 @@ test('page install command matches the readme', () => {
   assert.ok(readFileSync(new URL('../index.html', import.meta.url), 'utf8').includes(command));
   assert.ok(readFileSync(new URL('../../README.md', import.meta.url), 'utf8').includes(command));
 });
+
+test('english typing shows no suggestions', () => {
+  const demo = createDemoState(engine);
+  assert.deepEqual(demo.setInput('like testing').candidates, []);
+});

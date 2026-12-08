@@ -37,6 +37,6 @@ import Testing
 
 @Test func outsideEnglishCheckKeepsWordsEnglish() throws {
     let engine = try MyanglishEngine(scriptURL: distURL("myanglish-engine.js"), dataURL: distURL("data.json"), englishWordCheck: { $0 == "sentence" })
-    #expect(engine.candidates(for: "sentence").first == "sentence")
+    #expect(engine.candidates(for: "sentence").isEmpty)
     #expect(engine.candidates(for: "bite sr dl").first == "ဗိုက်ဆာတယ်")
 }

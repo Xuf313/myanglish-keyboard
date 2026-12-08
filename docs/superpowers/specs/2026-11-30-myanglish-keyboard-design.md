@@ -102,7 +102,7 @@ A web page (published as a private claude.ai artifact so it opens in any browser
 - Whole composition: Tab (above).
 - One word inside a phrase: prefix it with `\` (`\Htet ny kg lah` → Htet နေကောင်းလား).
 - Known English/slang words (ok, lol, bro, phone…) automatically also get mixed-script candidates (`ok ny kg lah` → "ok နေကောင်းလား" and "အိုကေ နေကောင်းလား").
-- Common English words and phrases stay English (changed 2026-12-09 at the user's request): a word in the common-English list with no Myanglish reading stays as typed, and a phrase with no Myanglish-only word and at least one English-only word puts the typed text first. Words that are both (bite, pay, par) are still converted.
+- Common English words and phrases stay English (changed 2026-12-09 at the user's request): a word in the common-English list with no Myanglish reading stays as typed, and a phrase with no Myanglish-only word and at least one English-only word shows no suggestions at all, so it stays as typed (single letters count as neither). Words that are both (bite, pay, par) are still converted.
 
 The test page (phase 1) mimics all of the above keys so the user tests the real flow.
 - Installed by copying the built `.app` into `~/Library/Input Methods`, then enabling it.
