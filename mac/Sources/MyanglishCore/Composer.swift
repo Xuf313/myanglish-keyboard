@@ -22,7 +22,7 @@ public final class Composer {
     private static let swallowedKeys: Set<String> = ["Home", "End", "Delete", "PageUp", "PageDown"]
 
     private let source: CandidateSource
-    private var composition = ""
+    public private(set) var composition = ""
     private var candidates: [String] = []
     private var highlight = 0
     private var justChoseBurmese = false
@@ -62,7 +62,9 @@ public final class Composer {
         }
         if Self.swallowedKeys.contains(key) { return state() }
         switch key {
-        case "Enter": return candidates.isEmpty ? keepTyped() : pick(highlight)
+        case "Enter":
+            if candidates.isEmpty || candidates[highlight] == composition.trimmingCharacters(in: .whitespaces) { return keepTyped(passThrough: true) }
+            return pick(highlight)
         case "Escape": return keepTyped()
         case "Backspace":
             composition.removeLast()

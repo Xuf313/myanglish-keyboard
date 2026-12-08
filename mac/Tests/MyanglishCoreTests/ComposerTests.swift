@@ -103,4 +103,5 @@ func namedNonShortcutKeyKeepsComposition(key: String) {
 @Test func arrowRightMovesHighlightAlongRow() { let composer = makeComposer(); typeAll(composer, "bite"); #expect(composer.handleKey("ArrowRight").highlight == 1) }
 @Test func arrowLeftMovesHighlightBack() { let composer = makeComposer(); typeAll(composer, "bite"); _ = composer.handleKey("ArrowRight"); #expect(composer.handleKey("ArrowLeft").highlight == 0) }
 @Test func periodAfterChoosingEnglishSuggestionStaysPeriod() { let composer = makeComposer(); typeAll(composer, "hello"); _ = composer.handleKey("Enter"); #expect(composer.handleKey(".").passThrough) }
-@Test func enterOnEnglishPhraseKeepsEnglish() { let composer = makeComposer(); typeAll(composer, "see you tomorrow"); #expect(composer.handleKey("Enter").committed == "see you tomorrow") }
+@Test func enterOnEnglishPhraseKeepsEnglishAndActsAsEnter() { let composer = makeComposer(); typeAll(composer, "see you tomorrow"); let state = composer.handleKey("Enter"); #expect(state.committed == "see you tomorrow"); #expect(state.passThrough) }
+@Test func enterOnBurmeseIsSwallowed() { let composer = makeComposer(); typeAll(composer, "bite sr dl"); #expect(!composer.handleKey("Enter").passThrough) }

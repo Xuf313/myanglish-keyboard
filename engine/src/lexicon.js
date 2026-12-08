@@ -21,6 +21,22 @@ function keyCombinations(tokens) {
   return combinations;
 }
 
+const ENDINGS = [
+  ['ies', ['y']], ['ied', ['y']], ['ing', ['', 'e']], ['ed', ['', 'e']], ['es', ['']], ['s', ['']],
+  ['ly', ['']], ['er', ['', 'e']], ['est', ['', 'e']]
+];
+
+function englishStems(word) {
+  const stems = [word];
+  for (const [ending, replacements] of ENDINGS) {
+    if (!word.endsWith(ending) || word.length - ending.length < 2) continue;
+    const base = word.slice(0, -ending.length);
+    for (const replacement of replacements) stems.push(base + replacement);
+    if (/([bcdfgklmnprstvz])\1$/.test(base)) stems.push(base.slice(0, -1));
+  }
+  return stems;
+}
+
 export function createLexicon(data) {
   const index = new Map();
   for (const entry of data.dictionary) {
@@ -64,7 +80,7 @@ export function createLexicon(data) {
   }
 
   function isCommonEnglish(word) {
-    return commonEnglish.has(word.toLowerCase());
+    return englishStems(word.toLowerCase()).some(stem => commonEnglish.has(stem));
   }
 
   function isStrongEnglish(word) {

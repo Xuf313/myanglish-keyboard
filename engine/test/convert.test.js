@@ -62,3 +62,10 @@ test('english word still offers burmese below', () => assert.ok(texts('hello').l
 test('words that are both english and myanglish convert', () => assert.equal(top('pay par'), 'ပေးပါ'));
 test('english words inside myanglish stay english', () => assert.equal(top('i want htamin'), 'i want ထမင်း'));
 test('typed case is kept for english', () => assert.equal(top('Good Morning'), 'Good Morning'));
+test('like testing stays english', () => assert.equal(top('like testing'), 'like testing'));
+test('word endings of english words count as english', () => assert.equal(top('she likes cooking'), 'she likes cooking'));
+test('an outside english checker is used for words not on the list', () => {
+  const withChecker = createEngine(loadBuiltData(), { isEnglishWord: word => word === 'sentence' });
+  assert.equal(withChecker.convert('sentence')[0].text, 'sentence');
+});
+test('myanglish words the dictionary now knows still convert', () => assert.equal(top('toe'), 'တို'));

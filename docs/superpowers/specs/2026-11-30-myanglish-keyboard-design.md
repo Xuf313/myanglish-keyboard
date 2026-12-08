@@ -86,7 +86,7 @@ A web page (published as a private claude.ai artifact so it opens in any browser
 - Swift app using InputMethodKit, registered as an input source the user adds in System Settings → Keyboard → Input Sources.
 - Runs the JavaScript engine + data via JavaScriptCore; no network access.
 - Typing flow:
-  - Latin letters go into an underlined composition (inline, marked text).
+  - Latin letters are typed straight into the app as plain text, with no underline (changed 2026-12-09 at the user's request); choosing a suggestion replaces the typed letters with the Burmese. Apps that can't report the cursor position fall back to underlined composing (marked text).
   - Suggestion window appears under the cursor with numbered candidates, updated on every keystroke.
   - Space stays inside the composition (Myanglish uses spaces between syllables/words); it does not commit.
   - Typing stays as typed unless the user chooses a suggestion (changed 2026-12-09 at the user's request). Choosing: Enter (highlighted, best guess by default), 1–5 right after a letter, or a click. A second Enter then reaches the app (e.g. sends a chat message).

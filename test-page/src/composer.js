@@ -69,7 +69,9 @@ export function createComposer(engine) {
     }
     if (SWALLOWED_KEYS.includes(key)) return state();
     switch (key) {
-      case 'Enter': return candidates.length > 0 ? pick(highlight) : keepTyped();
+      case 'Enter':
+        if (candidates.length === 0 || candidates[highlight] === composition.trim()) return keepTyped(true);
+        return pick(highlight);
       case 'Escape': return keepTyped();
       case 'Backspace':
         composition = composition.slice(0, -1);

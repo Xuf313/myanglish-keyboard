@@ -16,7 +16,7 @@ function compareRanked([, first], [, second]) {
   return Math.round(second.logScore * SCORE_PRECISION) - Math.round(first.logScore * SCORE_PRECISION);
 }
 
-export function createConverter({ lexicon, rules }) {
+export function createConverter({ lexicon, rules, isEnglishWord = () => false }) {
   const spanCache = new Map();
   const splitCache = new Map();
 
@@ -119,7 +119,7 @@ export function createConverter({ lexicon, rules }) {
 
   function classifyWord(word) {
     if (lexicon.isStrongEnglish(word)) return 'english';
-    if (!lexicon.isCommonEnglish(word)) return 'myanglish';
+    if (!lexicon.isCommonEnglish(word) && !isEnglishWord(word)) return 'myanglish';
     return lexicon.lookup([word]).length > 0 ? 'both' : 'english';
   }
 

@@ -15,7 +15,10 @@ if let resources = Bundle.main.resourceURL {
     do {
         EngineHolder.shared = try MyanglishEngine(
             scriptURL: resources.appendingPathComponent("myanglish-engine.js"),
-            dataURL: resources.appendingPathComponent("data.json")
+            dataURL: resources.appendingPathComponent("data.json"),
+            englishWordCheck: { word in
+                NSSpellChecker.shared.checkSpelling(of: word, startingAt: 0, language: "en", wrap: false, inSpellDocumentWithTag: 0, wordCount: nil).location == NSNotFound
+            }
         )
     } catch {
         NSLog("Myanglish engine failed to load: %@", String(describing: error))

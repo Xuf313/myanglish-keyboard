@@ -14,7 +14,7 @@ public final class MyanglishEngine: CandidateSource {
     private let engine: JSValue
     private var lastException: String?
 
-    public init(scriptURL: URL, dataURL: URL) throws {
+    public init(scriptURL: URL, dataURL: URL, englishWordCheck: ((String) -> Bool)? = nil) throws {
         let script: String
         let dataText: String
         do {
@@ -29,7 +29,13 @@ public final class MyanglishEngine: CandidateSource {
         context.exceptionHandler = { _, exception in loadException = exception?.toString() }
         context.evaluateScript(script)
         context.setObject(dataText, forKeyedSubscript: "myanglishDataText" as NSString)
-        let created = context.evaluateScript("MyanglishEngine.createEngine(JSON.parse(myanglishDataText))")
+        var options = "{}"
+        if let englishWordCheck {
+            let checkBlock: @convention(block) (String) -> Bool = { word in englishWordCheck(word) }
+            context.setObject(checkBlock, forKeyedSubscript: "myanglishIsEnglishWord" as NSString)
+            options = "{ isEnglishWord: word => myanglishIsEnglishWord(word) }"
+        }
+        let created = context.evaluateScript("MyanglishEngine.createEngine(JSON.parse(myanglishDataText), \(options))")
         context.evaluateScript("delete myanglishDataText")
         if let loadException { throw EngineError.loadFailed(loadException) }
         guard let created, created.isObject, created.hasProperty("convert") else {

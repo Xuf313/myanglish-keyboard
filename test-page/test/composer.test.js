@@ -51,4 +51,5 @@ test('flush with nothing typed commits nothing', () => assert.equal(composer.flu
 test('arrow right moves the highlight along the row', () => { typeAll(composer, 'bite'); assert.equal(composer.handleKey('ArrowRight').highlight, 1); });
 test('arrow left moves the highlight back', () => { typeAll(composer, 'bite'); composer.handleKey('ArrowRight'); assert.equal(composer.handleKey('ArrowLeft').highlight, 0); });
 test('period after choosing an english suggestion stays a period', () => { typeAll(composer, 'hello'); composer.handleKey('Enter'); assert.equal(composer.handleKey('.').passThrough, true); });
-test('enter on an english phrase keeps it english', () => { typeAll(composer, 'see you tomorrow'); assert.equal(composer.handleKey('Enter').committed, 'see you tomorrow'); });
+test('enter on an english phrase keeps it english and acts as enter', () => { typeAll(composer, 'see you tomorrow'); const state = composer.handleKey('Enter'); assert.equal(state.committed, 'see you tomorrow'); assert.equal(state.passThrough, true); });
+test('enter on burmese is swallowed so a second enter sends', () => { typeAll(composer, 'bite sr dl'); assert.equal(composer.handleKey('Enter').passThrough, false); });

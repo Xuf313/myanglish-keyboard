@@ -27,7 +27,7 @@ mac/release/uninstall.sh
 
 | Key | While composing | Nothing composed |
 |---|---|---|
-| letters, `\`, `'` | add to underlined composition | start composition |
+| letters, `\`, `'` | typed straight into the app (no underline) | start composing |
 | Space | stays in composition | space |
 | Enter / click | choose highlighted (or clicked) suggestion | Enter |
 | 1–5 right after a letter | choose that suggestion | digit |
