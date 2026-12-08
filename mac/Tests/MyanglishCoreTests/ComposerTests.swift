@@ -41,7 +41,7 @@ private let idle = ComposerState(committed: "", composition: "", candidates: [],
 @Test func backslashWordStaysLatin() { let composer = makeComposer(); typeAll(composer, "\\Htet ny kg lah"); #expect(composer.handleKey("Enter").committed == "Htet နေကောင်းလား") }
 @Test func suggestionsStayWhileStartingNewWord() { #expect(!typeAll(makeComposer(), "ny k").candidates.isEmpty) }
 
-@Test(arguments: ["ArrowLeft", "ArrowRight", "Home", "End", "Delete", "PageUp", "PageDown"])
+@Test(arguments: ["Home", "End", "Delete", "PageUp", "PageDown"])
 func caretKeySwallowedWhileComposing(key: String) {
     let composer = makeComposer()
     typeAll(composer, "bite")
@@ -100,3 +100,7 @@ func namedNonShortcutKeyKeepsComposition(key: String) {
 @Test func periodAfterSpaceFollowingChosenWordStaysPeriod() { let composer = makeComposer(); typeAll(composer, "bite"); _ = composer.handleKey("Enter"); _ = composer.handleKey(" "); #expect(composer.handleKey(".").passThrough) }
 @Test func flushKeepsTypingAsTyped() { let composer = makeComposer(); typeAll(composer, "bite"); _ = composer.handleKey("ArrowDown"); let state = composer.flush(); #expect(state.committed == "bite"); #expect(state.composition == "") }
 @Test func pickByIndexChoosesThatCandidate() { let composer = makeComposer(); typeAll(composer, "bite"); #expect(composer.pick(1).committed == sharedEngine.candidates(for: "bite")[1]) }
+@Test func arrowRightMovesHighlightAlongRow() { let composer = makeComposer(); typeAll(composer, "bite"); #expect(composer.handleKey("ArrowRight").highlight == 1) }
+@Test func arrowLeftMovesHighlightBack() { let composer = makeComposer(); typeAll(composer, "bite"); _ = composer.handleKey("ArrowRight"); #expect(composer.handleKey("ArrowLeft").highlight == 0) }
+@Test func periodAfterChoosingEnglishSuggestionStaysPeriod() { let composer = makeComposer(); typeAll(composer, "hello"); _ = composer.handleKey("Enter"); #expect(composer.handleKey(".").passThrough) }
+@Test func enterOnEnglishPhraseKeepsEnglish() { let composer = makeComposer(); typeAll(composer, "see you tomorrow"); #expect(composer.handleKey("Enter").committed == "see you tomorrow") }

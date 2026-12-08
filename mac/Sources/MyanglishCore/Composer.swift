@@ -19,7 +19,7 @@ public final class Composer {
     private static let pickKeys = ["1", "2", "3", "4", "5"]
     private static let literalDigitPrefix = "Alt+"
     private static let burmeseMarks = [".": "။", ",": "၊"]
-    private static let swallowedKeys: Set<String> = ["ArrowLeft", "ArrowRight", "Home", "End", "Delete", "PageUp", "PageDown"]
+    private static let swallowedKeys: Set<String> = ["Home", "End", "Delete", "PageUp", "PageDown"]
 
     private let source: CandidateSource
     private var composition = ""
@@ -68,10 +68,10 @@ public final class Composer {
             composition.removeLast()
             refresh()
             return state()
-        case "ArrowDown":
+        case "ArrowRight", "ArrowDown":
             highlight = min(highlight + 1, max(candidates.count - 1, 0))
             return state()
-        case "ArrowUp":
+        case "ArrowLeft", "ArrowUp":
             highlight = max(highlight - 1, 0)
             return state()
         default:
@@ -85,7 +85,7 @@ public final class Composer {
     }
 
     public func pick(_ index: Int) -> ComposerState {
-        index < candidates.count ? commit(candidates[index], chosen: true) : state()
+        index < candidates.count ? commit(candidates[index], chosen: Self.containsBurmese(candidates[index])) : state()
     }
 
     public func reset() {
@@ -126,6 +126,10 @@ public final class Composer {
         guard key.hasPrefix(literalDigitPrefix) else { return nil }
         let digit = String(key.dropFirst(literalDigitPrefix.count))
         return isDigit(digit) ? digit : nil
+    }
+
+    private static func containsBurmese(_ text: String) -> Bool {
+        text.unicodeScalars.contains { (0x1000...0x109F).contains($0.value) }
     }
 
     private static func endsWithLetter(_ text: String) -> Bool {

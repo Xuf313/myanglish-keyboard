@@ -36,6 +36,8 @@ export function createLexicon(data) {
 
   const bigrams = new Map(data.bigrams.map(([previous, next, weight]) => [`${previous}\t${next}`, weight]));
   const english = new Map(data.english);
+  const commonEnglish = new Set(data.englishWords ?? []);
+  const strongEnglish = new Set(data.strongEnglishWords ?? []);
 
   function lookup(tokens) {
     const results = new Map();
@@ -61,5 +63,13 @@ export function createLexicon(data) {
     return value === undefined ? null : value;
   }
 
-  return { lookup, bigramWeight, englishFor };
+  function isCommonEnglish(word) {
+    return commonEnglish.has(word.toLowerCase());
+  }
+
+  function isStrongEnglish(word) {
+    return strongEnglish.has(word.toLowerCase());
+  }
+
+  return { lookup, bigramWeight, englishFor, isCommonEnglish, isStrongEnglish };
 }

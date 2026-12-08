@@ -70,7 +70,9 @@ field.addEventListener('keydown', event => {
   if (field.value.trim() === '') return;
   const actions = {
     Enter: () => (view.candidates.length > 0 ? demo.pick(view.highlight) : demo.keepTyped()),
+    ArrowRight: () => demo.move(1),
     ArrowDown: () => demo.move(1),
+    ArrowLeft: () => demo.move(-1),
     ArrowUp: () => demo.move(-1),
     Escape: () => demo.keepTyped()
   };

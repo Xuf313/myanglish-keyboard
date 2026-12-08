@@ -29,7 +29,7 @@ test('space with empty composition passes through', () => assert.equal(composer.
 test('digit with empty composition passes through', () => assert.equal(composer.handleKey('3').passThrough, true));
 test('backslash word stays latin', () => { typeAll(composer, '\\Htet ny kg lah'); assert.equal(composer.handleKey('Enter').committed, 'Htet နေကောင်းလား'); });
 test('suggestions stay while starting a new word', () => assert.ok(typeAll(composer, 'ny k').candidates.length > 0));
-for (const key of ['ArrowLeft', 'ArrowRight', 'Home', 'End', 'Delete', 'PageUp', 'PageDown']) {
+for (const key of ['Home', 'End', 'Delete', 'PageUp', 'PageDown']) {
   test(`${key} swallowed while composing`, () => { typeAll(composer, 'bite'); const state = composer.handleKey(key); assert.equal(state.composition, 'bite'); assert.equal(state.committed, ''); assert.equal(state.passThrough, false); });
 }
 test('shortcut with empty composition passes through', () => assert.equal(composer.handleKey('Shortcut').passThrough, true));
@@ -48,3 +48,7 @@ test('period after typing left as typed stays a period', () => { typeAll(compose
 test('period after a space following a chosen word stays a period', () => { typeAll(composer, 'bite'); composer.handleKey('Enter'); composer.handleKey(' '); assert.equal(composer.handleKey('.').passThrough, true); });
 test('flush keeps typing as typed', () => { typeAll(composer, 'bite'); composer.handleKey('ArrowDown'); const state = composer.flush(); assert.equal(state.committed, 'bite'); assert.equal(state.composition, ''); });
 test('flush with nothing typed commits nothing', () => assert.equal(composer.flush().committed, ''));
+test('arrow right moves the highlight along the row', () => { typeAll(composer, 'bite'); assert.equal(composer.handleKey('ArrowRight').highlight, 1); });
+test('arrow left moves the highlight back', () => { typeAll(composer, 'bite'); composer.handleKey('ArrowRight'); assert.equal(composer.handleKey('ArrowLeft').highlight, 0); });
+test('period after choosing an english suggestion stays a period', () => { typeAll(composer, 'hello'); composer.handleKey('Enter'); assert.equal(composer.handleKey('.').passThrough, true); });
+test('enter on an english phrase keeps it english', () => { typeAll(composer, 'see you tomorrow'); assert.equal(composer.handleKey('Enter').committed, 'see you tomorrow'); });

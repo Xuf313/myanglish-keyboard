@@ -93,7 +93,7 @@ A web page (published as a private claude.ai artifact so it opens in any browser
   - 1–5 typed right after a letter insert that suggestion; other digits type into the phrase (`nga 5 yauk`); Option+digit always types the digit (`m2`); arrow keys move the highlight (changed 2026-12-01 after user testing).
   - Anything else that ends the phrase (punctuation, Tab, Esc, shortcuts, clicking away) keeps what was typed in Latin letters. `.` and `,` typed right after a chosen word become ။ and ၊.
   - Space pressed when nothing is being composed inserts a normal space.
-  - Backspace edits the composition. The suggestion window is one compact horizontal row.
+  - Backspace edits the composition. ← → (and ↑ ↓) move the highlight. The suggestion window is one compact horizontal row, and the typed text is shown without an underline.
   - Caps Lock is left to macOS's own "switch to and from ABC" option; Myanglish does not watch it and asks for no Input Monitoring permission. If macOS leaves Myanglish out of that switch, the user switches from the menu bar (user's choice, 2026-12-01, replacing the earlier Input Monitoring watcher).
   - Digits typed when nothing is being composed pass through as ASCII digits (builder's call).
 
@@ -102,7 +102,7 @@ A web page (published as a private claude.ai artifact so it opens in any browser
 - Whole composition: Tab (above).
 - One word inside a phrase: prefix it with `\` (`\Htet ny kg lah` → Htet နေကောင်းလား).
 - Known English/slang words (ok, lol, bro, phone…) automatically also get mixed-script candidates (`ok ny kg lah` → "ok နေကောင်းလား" and "အိုကေ နေကောင်းလား").
-- Burmese candidates are always ranked above the as-typed text, since the user chose the Myanglish keyboard.
+- Common English words and phrases stay English (changed 2026-12-09 at the user's request): a word in the common-English list with no Myanglish reading stays as typed, and a phrase with no Myanglish-only word and at least one English-only word puts the typed text first. Words that are both (bite, pay, par) are still converted.
 
 The test page (phase 1) mimics all of the above keys so the user tests the real flow.
 - Installed by copying the built `.app` into `~/Library/Input Methods`, then enabling it.

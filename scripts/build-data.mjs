@@ -12,6 +12,11 @@ function dictionaryRows(relativePath) {
   }));
 }
 
+function englishWordList(keepLine) {
+  const lines = readFileSync(new URL('data/english-words.txt', root), 'utf8').split('\n').filter(keepLine);
+  return [...new Set(lines.join(' ').split(/\s+/).filter(word => word && word !== '!').map(word => word.toLowerCase()))];
+}
+
 const openDirectory = new URL('data/open/', root);
 const openFiles = existsSync(openDirectory) ? readdirSync(openDirectory) : [];
 
@@ -26,7 +31,9 @@ const data = {
     ...openFiles.filter(name => name.endsWith('.bigrams.tsv')).flatMap(name => read(`data/open/${name}`))
   ].map(([previous, next, weight]) => [previous, next, Number(weight)]),
   english: read('data/english.tsv').map(([latin, burmese]) => [latin.toLowerCase(), burmese === '-' ? '' : burmese]),
-  rules: { onsets: read('data/rules/onsets.tsv'), rhymes: read('data/rules/rhymes.tsv') }
+  rules: { onsets: read('data/rules/onsets.tsv'), rhymes: read('data/rules/rhymes.tsv') },
+  englishWords: englishWordList(line => !line.startsWith('#')),
+  strongEnglishWords: englishWordList(line => line.startsWith('!'))
 };
 
 mkdirSync(new URL('dist/', root), { recursive: true });

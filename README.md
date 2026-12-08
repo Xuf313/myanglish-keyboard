@@ -32,7 +32,8 @@ Type Myanglish; suggestions appear under the cursor.
 | 1–5 right after a letter | chooses that suggestion |
 | digits after a space or digit | type the digit (`nga 5 yauk`) |
 | Option + digit | always types the digit (`m2`) |
-| ↑ ↓ | moves the highlight |
+| ← → ↑ ↓ | move the highlight |
+| English words | common English words and sentences stay English (first suggestion = what you typed) |
 | anything else | if you don't choose, what you typed stays in English letters |
 | `.` `,` | right after a word you chose, become `။` / `၊` |
 | Esc | closes the suggestions, keeps what you typed |

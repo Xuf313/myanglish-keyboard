@@ -5,3 +5,5 @@
 - No openly licensed Burmese chat corpus was reachable from the build environment, so bigrams are hand-written only.
 - `data/open/myg2p-syllables.dictionary.tsv`: syllable spellings counted from the same myG2P data by `scripts/build-syllables.mjs` (how often each sounded syllable is written each way); CC BY-NC-SA 4.0 like its source.
 - `data/coverage-set.tsv` (tuned against) and `data/coverage-holdout.tsv` (written before tuning; only general rules were changed after seeing it): everyday chat words for measuring coverage.
+- `data/english-words.txt`: about 950 common English and chat words, written for this project; lines starting with `!` are always treated as English.
+- `data/english-set.tsv`: English chat sentences that must stay as typed.

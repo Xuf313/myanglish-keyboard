@@ -67,10 +67,11 @@ export function createConverter({ lexicon, rules }) {
       return [{ text: spanTokens[0].text, latin: true, source: 'fixed', logScore: 0 }];
     }
     const words = spanTokens.map(token => token.text);
-    const cacheKey = words.join(' ');
+    const cacheKey = spanTokens.map(token => token.original).join(' ');
     if (spanCache.has(cacheKey)) return spanCache.get(cacheKey);
     const options = dictionaryOptions(words);
     if (length === 1) {
+      if (wordKind(spanTokens[0]) === 'english') options.unshift({ text: spanTokens[0].original, latin: true, source: 'english', logScore: 0 });
       if (options.length === 0) {
         const split = splitOption(words[0]);
         if (split) options.push(split);
@@ -103,14 +104,40 @@ export function createConverter({ lexicon, rules }) {
   }
 
   function sourceOf(pieces) {
-    if (pieces.some(piece => piece.source === 'mixed')) return 'mixed';
+    if (pieces.some(piece => piece.source === 'mixed' || piece.source === 'english')) return 'mixed';
     if (pieces.some(piece => piece.source === 'rules')) return 'rules';
     return 'dictionary';
+  }
+
+  const kindCache = new Map();
+
+  function wordKind(token) {
+    if (token.keepLatin || token.isDigits) return 'neutral';
+    if (!kindCache.has(token.text)) kindCache.set(token.text, classifyWord(token.text));
+    return kindCache.get(token.text);
+  }
+
+  function classifyWord(word) {
+    if (lexicon.isStrongEnglish(word)) return 'english';
+    if (!lexicon.isCommonEnglish(word)) return 'myanglish';
+    return lexicon.lookup([word]).length > 0 ? 'both' : 'english';
+  }
+
+  function isEnglishPhrase(tokens) {
+    const kinds = tokens.map(wordKind);
+    return kinds.includes('english') && !kinds.includes('myanglish');
   }
 
   function convert(input) {
     const tokens = tokenize(input);
     if (tokens.length === 0) return [];
+    const ranked = convertTokens(tokens);
+    if (!isEnglishPhrase(tokens)) return ranked;
+    const typed = tokens.map(token => token.original).join(' ');
+    return [{ text: typed, score: 1, source: 'english' }, ...ranked.filter(candidate => candidate.text !== typed)].slice(0, MAX_CANDIDATES);
+  }
+
+  function convertTokens(tokens) {
     const states = Array.from({ length: tokens.length + 1 }, () => []);
     states[0].push({ pieces: [], logScore: 0 });
     for (let position = 0; position < tokens.length; position++) {

@@ -3,7 +3,8 @@ const LITERAL_DIGIT_KEY = /^Alt\+([0-9])$/;
 const ENDS_WITH_LETTER = /[A-Za-z]$/;
 const BURMESE_MARKS = { '.': '။', ',': '၊' };
 const LITERAL_KEY = /^[A-Za-z0-9\\']$/;
-const SWALLOWED_KEYS = ['ArrowLeft', 'ArrowRight', 'Home', 'End', 'Delete', 'PageUp', 'PageDown'];
+const SWALLOWED_KEYS = ['Home', 'End', 'Delete', 'PageUp', 'PageDown'];
+const BURMESE_LETTER = /[\u1000-\u109F]/;
 
 export function createComposer(engine) {
   let composition = '';
@@ -32,7 +33,7 @@ export function createComposer(engine) {
   }
 
   function pick(index) {
-    return index < candidates.length ? commit(candidates[index], false, true) : state();
+    return index < candidates.length ? commit(candidates[index], false, BURMESE_LETTER.test(candidates[index])) : state();
   }
 
   function flush() {
@@ -74,9 +75,11 @@ export function createComposer(engine) {
         composition = composition.slice(0, -1);
         refresh();
         return state();
+      case 'ArrowRight':
       case 'ArrowDown':
         highlight = Math.min(highlight + 1, Math.max(candidates.length - 1, 0));
         return state();
+      case 'ArrowLeft':
       case 'ArrowUp':
         highlight = Math.max(highlight - 1, 0);
         return state();

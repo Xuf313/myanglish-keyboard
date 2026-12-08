@@ -67,7 +67,7 @@ final class InputController: IMKInputController {
             client.setMarkedText("", selectionRange: NSRange(location: 0, length: 0), replacementRange: Self.notFoundRange)
         }
         if !state.composition.isEmpty {
-            let marked = NSAttributedString(string: state.composition, attributes: [.underlineStyle: NSUnderlineStyle.single.rawValue])
+            let marked = NSAttributedString(string: state.composition, attributes: [.underlineStyle: 0])
             client.setMarkedText(marked, selectionRange: NSRange(location: marked.length, length: 0), replacementRange: Self.notFoundRange)
         }
         if state.candidates.isEmpty || state.composition.isEmpty {

@@ -33,7 +33,7 @@ mac/release/uninstall.sh
 | 1–5 right after a letter | choose that suggestion | digit |
 | other digits | type into composition | digit |
 | Option + digit | type the digit | digit |
-| ↑ ↓ | move highlight | arrow |
+| ← → ↑ ↓ | move highlight | arrow |
 | anything else | keep what was typed, then the key | the key |
 | `.` `,` | keep what was typed, then the key | `။` / `၊` right after a chosen word, else `.` `,` |
 | other punctuation, ⌘/⌃ shortcuts | insert highlighted, then the key | the key |

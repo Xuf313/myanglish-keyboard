@@ -22,7 +22,7 @@ test('mixed english offered', () => {
   assert.ok(list.includes('ok နေကောင်းလား'), list.join(' / '));
   assert.ok(list.includes('အိုကေနေကောင်းလား') || list.includes('အိုကေ နေကောင်းလား'), list.join(' / '));
 });
-test('burmese ranks above latin', () => assert.equal(engine.convert('ok ny kg lah')[0].source === 'mixed', false));
+test('english word in a myanglish phrase stays english', () => assert.equal(top('ok ny kg lah'), 'ok နေကောင်းလား'));
 test('unknown never empty', () => assert.ok(engine.convert('xyzq').length > 0));
 test('digits pass through', () => assert.ok(top('2 yauk').startsWith('2')));
 test('empty', () => assert.deepEqual(engine.convert(''), []));
@@ -55,3 +55,10 @@ test('nh spelling is the hn onset', () => assert.equal(top('nhoe'), 'နှိ�
 test('int ending is င့်', () => assert.equal(top('phwint'), 'ဖွင့်'));
 test('verb then yin is if', () => assert.equal(top('lar yin'), 'လာရင်'));
 test('mee is မီး', () => assert.equal(top('mee'), 'မီး'));
+test('english phrase stays english first', () => assert.equal(top('hello how are you'), 'hello how are you'));
+test('i love you stays english', () => assert.equal(top('i love you'), 'i love you'));
+test('single english word stays english', () => assert.equal(top('hello'), 'hello'));
+test('english word still offers burmese below', () => assert.ok(texts('hello').length > 1));
+test('words that are both english and myanglish convert', () => assert.equal(top('pay par'), 'ပေးပါ'));
+test('english words inside myanglish stay english', () => assert.equal(top('i want htamin'), 'i want ထမင်း'));
+test('typed case is kept for english', () => assert.equal(top('Good Morning'), 'Good Morning'));
