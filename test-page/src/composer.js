@@ -33,8 +33,12 @@ export function createComposer(engine) {
     return state(text, passThrough);
   }
 
+  function spacedAfterBurmese(text) {
+    return startedAfterBurmese ? ` ${text}` : text;
+  }
+
   function keepTyped(passThrough = false) {
-    return commit(composition, passThrough);
+    return commit(spacedAfterBurmese(composition), passThrough);
   }
 
   function endWord(passThrough) {
@@ -50,11 +54,11 @@ export function createComposer(engine) {
   function finishWithSpace() {
     const chosen = candidates.length === 0 ? composition : candidates[highlight];
     if (BURMESE_LETTER.test(chosen)) return commit(chosen, false, true);
-    return commit(startedAfterBurmese ? ` ${chosen}` : chosen, true);
+    return commit(spacedAfterBurmese(chosen), true);
   }
 
   function flush() {
-    const result = composition === '' ? state() : keepTyped();
+    const result = composition === '' ? state() : commit(composition);
     history = [];
     return result;
   }

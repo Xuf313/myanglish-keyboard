@@ -89,7 +89,7 @@ public final class Composer {
     }
 
     public func flush() -> ComposerState {
-        let result = isComposing ? keepTyped() : state()
+        let result = isComposing ? commit(composition) : state()
         history = []
         return result
     }
@@ -104,8 +104,12 @@ public final class Composer {
         refresh()
     }
 
+    private func spacedAfterBurmese(_ text: String) -> String {
+        startedAfterBurmese ? " " + text : text
+    }
+
     private func keepTyped(passThrough: Bool = false) -> ComposerState {
-        commit(composition, passThrough: passThrough)
+        commit(spacedAfterBurmese(composition), passThrough: passThrough)
     }
 
     private func endWord(passThrough: Bool) -> ComposerState {
@@ -117,7 +121,7 @@ public final class Composer {
     private func finishWithSpace() -> ComposerState {
         let chosen = candidates.indices.contains(highlight) ? candidates[highlight] : composition
         if Self.containsBurmese(chosen) { return commit(chosen, chosen: true) }
-        return commit(startedAfterBurmese ? " " + chosen : chosen, passThrough: true)
+        return commit(spacedAfterBurmese(chosen), passThrough: true)
     }
 
     private func refresh() {

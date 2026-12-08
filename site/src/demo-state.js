@@ -40,7 +40,11 @@ export function createDemoState(engine) {
     }
     const chosen = candidates.length === 0 ? input.trim() : candidates[highlight];
     if (BURMESE_LETTER.test(chosen)) return insert(chosen, true);
-    return insert(`${justChoseBurmese ? ' ' : ''}${chosen} `, false, chosen);
+    return insert(`${spacedAfterBurmese(chosen)} `, false, chosen);
+  }
+
+  function spacedAfterBurmese(text) {
+    return justChoseBurmese ? ` ${text}` : text;
   }
 
   return {
@@ -55,11 +59,11 @@ export function createDemoState(engine) {
       return index < candidates.length ? insert(candidates[index], true) : view();
     },
     punctuate(mark) {
-      const text = input.trim() !== '' ? input + mark : justChoseBurmese ? BURMESE_MARKS[mark] : mark;
+      const text = input.trim() !== '' ? spacedAfterBurmese(input) + mark : justChoseBurmese ? BURMESE_MARKS[mark] : mark;
       return insert(text, false, null);
     },
     keepTyped() {
-      return insert(input);
+      return insert(spacedAfterBurmese(input), false, input);
     },
     typeLiteral(text) {
       output += text;

@@ -126,3 +126,11 @@ test('english word right after a burmese word gets a space before it', () => {
   demo.setInput('hello');
   assert.equal(demo.space().output, 'တယ် hello ');
 });
+
+test('enter on english right after a burmese word adds the space before it', () => {
+  const demo = createDemoState(engine);
+  demo.setInput('akhu');
+  demo.space();
+  demo.setInput('typing');
+  assert.equal(demo.keepTyped().output, 'အခု typing');
+});

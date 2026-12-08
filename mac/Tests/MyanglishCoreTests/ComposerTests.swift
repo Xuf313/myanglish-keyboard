@@ -114,3 +114,6 @@ func namedNonShortcutKeyKeepsComposition(key: String) {
 @Test func englishWordRightAfterBurmeseGetsLeadingSpace() { let composer = makeComposer(); typeAll(composer, "tl "); let state = typeAll(composer, "hello "); #expect(state.committed == " hello"); #expect(state.passThrough) }
 @Test func englishWordAfterTypedSpaceGetsNoExtraSpace() { let composer = makeComposer(); typeAll(composer, "tl  "); #expect(typeAll(composer, "hello ").committed == "hello") }
 @Test func twoWordEntryContinuesFromChosenFirstWord() { let composer = makeComposer(); typeAll(composer, "a "); #expect(typeAll(composer, "yan").candidates.first == "ရမ်း") }
+@Test func enterOnEnglishRightAfterBurmeseAddsLeadingSpace() { let composer = makeComposer(); typeAll(composer, "akhu "); typeAll(composer, "typing"); let state = composer.handleKey("Enter"); #expect(state.committed == " typing"); #expect(state.passThrough) }
+@Test func punctuationOnEnglishRightAfterBurmeseAddsLeadingSpace() { let composer = makeComposer(); typeAll(composer, "akhu "); typeAll(composer, "typing"); #expect(composer.handleKey("?").committed == " typing") }
+@Test func flushNeverAddsSpace() { let composer = makeComposer(); typeAll(composer, "akhu "); typeAll(composer, "typing"); #expect(composer.flush().committed == "typing") }

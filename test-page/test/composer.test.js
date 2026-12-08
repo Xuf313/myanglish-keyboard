@@ -62,3 +62,6 @@ test('space does not extend the word', () => { typeAll(composer, 'hello '); asse
 test('english word right after a burmese word gets a space before it', () => { typeAll(composer, 'tl '); const state = typeAll(composer, 'hello '); assert.equal(state.committed, ' hello'); assert.equal(state.passThrough, true); });
 test('english word after a typed space gets no extra space', () => { typeAll(composer, 'tl  '); assert.equal(typeAll(composer, 'hello ').committed, 'hello'); });
 test('two-word entry continues from the chosen first word', () => { typeAll(composer, 'a '); assert.equal(typeAll(composer, 'yan').candidates[0], 'ရမ်း'); });
+test('enter on english right after a burmese word adds the space before it', () => { typeAll(composer, 'akhu '); typeAll(composer, 'typing'); const state = composer.handleKey('Enter'); assert.equal(state.committed, ' typing'); assert.equal(state.passThrough, true); });
+test('punctuation on english right after a burmese word adds the space before it', () => { typeAll(composer, 'akhu '); typeAll(composer, 'typing'); assert.equal(composer.handleKey('?').committed, ' typing'); });
+test('flush never adds a space', () => { typeAll(composer, 'akhu '); typeAll(composer, 'typing'); assert.equal(composer.flush().committed, 'typing'); });
