@@ -71,3 +71,8 @@ test('myanglish words the dictionary now knows still convert', () => assert.equa
 test('a single letter alone still gets suggestions', () => assert.ok(engine.convert('k').length > 0));
 test('the article a does not stop english', () => assert.deepEqual(engine.convert('have a good day'), []));
 test('a before myanglish is still the prefix', () => assert.equal(top('a ko'), 'အကို'));
+test('previous burmese word guides the next word', () => assert.equal(engine.convert('kya', { previous: 'ဈေး' })[0].text, 'ကျ'));
+test('word valid in both languages after english stays english', () => assert.deepEqual(engine.convert('go', { previous: 'lets' }), []));
+test('single letter after english stays english', () => assert.deepEqual(engine.convert('a', { previous: 'have' }), []));
+test('myanglish word after english still converts', () => assert.equal(engine.convert('thwar', { previous: 'ok' })[0].text, 'သွား'));
+test('no previous behaves as before', () => assert.deepEqual(texts('go'), engine.convert('go', {}).map(candidate => candidate.text)));

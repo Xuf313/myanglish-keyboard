@@ -11,6 +11,7 @@ const TRANSLITERATION_SCORE = Math.log(0.5);
 const BIGRAM_SCALE = 50;
 const MIN_SPLIT_PIECE = 2;
 const SCORE_PRECISION = 1e6;
+const BURMESE_LETTER = /[\u1000-\u109F]/;
 
 function compareRanked([, first], [, second]) {
   return Math.round(second.logScore * SCORE_PRECISION) - Math.round(first.logScore * SCORE_PRECISION);
@@ -129,14 +130,18 @@ export function createConverter({ lexicon, rules, isEnglishWord = () => false })
     return kinds.includes('english') && !kinds.includes('myanglish');
   }
 
-  function convert(input) {
+  function convert(input, { previous = '' } = {}) {
     const tokens = tokenize(input);
     if (tokens.length === 0) return [];
     if (isEnglishPhrase(tokens)) return [];
+    const previousText = previous.trim();
+    if (BURMESE_LETTER.test(previousText)) return convertTokens(tokens, { text: previousText, latin: false });
+    const previousToken = tokenize(previousText).at(-1);
+    if (previousToken && isEnglishPhrase([previousToken, ...tokens])) return [];
     return convertTokens(tokens);
   }
 
-  function convertTokens(tokens) {
+  function convertTokens(tokens, previousPiece = null) {
     const states = Array.from({ length: tokens.length + 1 }, () => []);
     states[0].push({ pieces: [], logScore: 0 });
     for (let position = 0; position < tokens.length; position++) {
@@ -144,7 +149,7 @@ export function createConverter({ lexicon, rules, isEnglishWord = () => false })
       for (let length = 1; length <= MAX_SPAN && position + length <= tokens.length; length++) {
         const options = optionsForSpan(tokens, position, length);
         for (const state of current) {
-          const previous = state.pieces[state.pieces.length - 1];
+          const previous = state.pieces.at(-1) ?? previousPiece;
           for (const option of options) {
             states[position + length].push({
               pieces: [...state.pieces, option],
