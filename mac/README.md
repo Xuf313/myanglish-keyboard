@@ -28,10 +28,11 @@ mac/release/uninstall.sh
 | Key | While composing | Nothing composed |
 |---|---|---|
 | letters, `\`, `'` | typed straight into the app (no underline) | start composing |
-| Space | stays in composition | space |
-| Enter / click | choose highlighted (or clicked) suggestion | Enter |
+| Space | choose highlighted Burmese (no space); English: keep it and type the space | space |
+| Enter | keep the letters (English: also Enter) | Enter |
+| click | choose that suggestion | — |
 | 1–5 right after a letter | choose that suggestion | digit |
-| other digits | type into composition | digit |
+| other digits | typed after the word | digit |
 | Option + digit | type the digit | digit |
 | ← → ↑ ↓ | move highlight | arrow |
 | anything else | keep what was typed, then the key | the key |
@@ -41,7 +42,7 @@ mac/release/uninstall.sh
 | Backspace | edit composition | Backspace |
 | ← → Home End Delete PageUp PageDown | ignored | the key |
 
-`\Htet ny kg lah` keeps `Htet` in Latin letters.
+`\Htet` keeps `Htet` in Latin letters. The last three finished words guide the next one (`a` then `yan` → အရမ်း).
 
 ## Release
 

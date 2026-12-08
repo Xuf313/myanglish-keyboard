@@ -57,14 +57,14 @@ The user chose A.
 
 ### Typing rules (identical to Mac 1.5)
 
-- Letters, `\` and `'` start or extend the typed word; Space keeps a phrase together.
+- Letters, `\` and `'` start or extend the typed word. Typing is word by word (`2026-12-09-word-by-word-design.md`): Space chooses the highlighted Burmese word with no space, or keeps an English word and types the space; the last three words guide the next.
 - Typed letters go **straight into the document as plain text, with no underline**. Choosing a suggestion replaces exactly those letters with the Burmese. If the user doesn't choose, the letters stay.
-- Choose with **Enter** (the highlighted suggestion), **1–5** typed right after a letter, or a **click**. Enter on English (no suggestions) acts as a normal Enter.
-- Digits after a space or a digit are typed; **Alt + digit** always types the digit.
+- Choose with **Space** (the highlighted suggestion), **1–5** typed right after a letter, or a **click**. **Enter** keeps the letters; on English (no suggestions) it acts as a normal Enter.
+- Digits with nothing typed are typed; **Alt + digit** always types the digit.
 - **← → ↑ ↓** move the highlight. Home, End, Delete, Page Up and Page Down are ignored while a word is being typed.
 - **Backspace** deletes the last typed letter (the app deletes it; Myanglish updates its own copy).
 - Tab, Esc, punctuation, Ctrl/Win shortcuts and clicking elsewhere keep the typed text and then reach the app as usual. `.` and `,` typed right after a chosen Burmese word become ။ and ၊.
-- English words and phrases get no suggestion window at all; English words inside a Myanglish phrase stay English.
+- English words get no suggestion window at all; after an English word, words valid in both languages stay English too.
 - If the caret moves away mid-word (mouse click, another program changing the text), Myanglish stops composing and leaves the text alone; it must never replace text it didn't type.
 
 ### Writing into the document

@@ -88,9 +88,8 @@ A web page (published as a private claude.ai artifact so it opens in any browser
 - Typing flow:
   - Latin letters are typed straight into the app as plain text, with no underline (changed 2026-12-09 at the user's request); choosing a suggestion replaces the typed letters with the Burmese. Apps that can't report the cursor position fall back to underlined composing (marked text).
   - Suggestion window appears under the cursor with numbered candidates, updated on every keystroke.
-  - Space stays inside the composition (Myanglish uses spaces between syllables/words); it does not commit.
-  - Typing stays as typed unless the user chooses a suggestion (changed 2026-12-09 at the user's request). Choosing: Enter (highlighted, best guess by default), 1–5 right after a letter, or a click. A second Enter then reaches the app (e.g. sends a chat message).
-  - 1–5 typed right after a letter insert that suggestion; other digits type into the phrase (`nga 5 yauk`); Option+digit always types the digit (`m2`); arrow keys move the highlight (changed 2026-12-01 after user testing).
+  - Word by word (changed 2026-12-09 at the user's request, see `2026-12-09-word-by-word-design.md`): Space finishes the word. It chooses the highlighted Burmese suggestion with no space, or keeps an English word and types the space (adding one before it right after a chosen Burmese word). Enter keeps the letters. 1–5 right after a letter or a click choose. The last three finished words guide the next word's suggestions.
+  - 1–5 typed right after a letter insert that suggestion; digits with nothing typed are typed (`nga 5 yauk`); Option+digit always types the digit (`m2`); arrow keys move the highlight (changed 2026-12-01 after user testing).
   - Anything else that ends the phrase (punctuation, Tab, Esc, shortcuts, clicking away) keeps what was typed in Latin letters; those keys then reach the app as usual (Esc has no Myanglish role, changed 2026-12-09 at the user's request). `.` and `,` typed right after a chosen word become ။ and ၊.
   - Space pressed when nothing is being composed inserts a normal space.
   - Backspace edits the composition. ← → (and ↑ ↓) move the highlight. The suggestion window is one compact horizontal row, and the typed text is shown without an underline.

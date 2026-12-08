@@ -23,18 +23,19 @@ The app is free and not signed with a paid Apple certificate, which is why it in
 
 ## Use
 
-Type Myanglish; suggestions appear under the cursor.
+Type one Myanglish word at a time; suggestions appear under the cursor.
 
 | Key | Does |
 |---|---|
-| Space | keeps composing (spaces between words are fine) |
-| Enter / click | chooses the highlighted (or clicked) suggestion |
-| 1–5 right after a letter | chooses that suggestion |
-| digits after a space or digit | type the digit (`nga 5 yauk`) |
+| Space | chooses the highlighted Burmese word, with no space after it; after an English word, types the space (and adds one before it if it follows Burmese) |
+| Space again | a real space between Burmese words |
+| Enter | keeps the word in English letters (after English, a normal Enter) |
+| 1–5 right after a letter / click | chooses that suggestion |
+| digits with nothing typed | type the digit (`nga 5 yauk`) |
 | Option + digit | always types the digit (`m2`) |
 | ← → ↑ ↓ | move the highlight |
-| English words | English words and sentences stay English, with no suggestions shown |
-| anything else | if you don't choose, what you typed stays in English letters |
+| English words | stay English with no suggestions; after an English word, words like `go` or `me` stay English too |
+| Tab, Esc, other punctuation | keep the word in English letters |
 | `.` `,` | right after a word you chose, become `။` / `၊` |
 | Caps Lock | handled by macOS (see step 2 above) |
 | Ctrl + Space | switches between your last two keyboards, Myanglish included |

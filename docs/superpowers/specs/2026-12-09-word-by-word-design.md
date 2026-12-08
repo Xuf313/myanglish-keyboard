@@ -25,7 +25,7 @@ Typing a whole phrase before choosing is slow and the suggestion row changes und
   - Last word English → the English-phrase rule counts it: a word that is valid in both languages, or a single letter, gets no suggestions, so `so`, `to`, `a` after an English word stay English.
 - **Auto space:** an English word finished with Space right after a chosen Burmese word also gets a space before it (`တယ် hello `).
 - Measured (top-1, whole case typed with Space only): test-set 98.7% phrase → 84.5% word by word; holdout 92% → 76%; coverage 97.1% → 86.3%; english 100% → 93.3% (sentence-start `see`, `no`). Without the phrase context it was 63% / 52%. What's left is mostly the first word of a phrase (`kyay` → ကြေး before `zu` is typed), fixed by arrowing.
-- Multi-word dictionary entries no longer surface while typing (the engine still has them; phrase conversion still works for `convert` callers).
+- Multi-word dictionary entries surface only through the context rule, never as one whole-phrase suggestion.
 
 ## Where it changes
 
