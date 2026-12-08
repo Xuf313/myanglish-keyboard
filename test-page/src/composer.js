@@ -4,7 +4,7 @@ const ENDS_WITH_LETTER = /[A-Za-z]$/;
 const BURMESE_MARKS = { '.': '။', ',': '၊' };
 const LITERAL_KEY = /^[A-Za-z0-9\\']$/;
 const SWALLOWED_KEYS = ['Home', 'End', 'Delete', 'PageUp', 'PageDown'];
-const BURMESE_LETTER = /[\u1000-\u109F]/;
+const BURMESE_LETTER = /[က-႟]/;
 const ENDS_TYPING_KEYS = ['Shortcut', 'Tab', 'Escape'];
 
 export function createComposer(engine) {
@@ -12,9 +12,10 @@ export function createComposer(engine) {
   let candidates = [];
   let highlight = 0;
   let justChoseBurmese = false;
+  let previousWord = '';
 
   function refresh() {
-    candidates = composition.trim() === '' ? [] : engine.convert(composition).map(candidate => candidate.text);
+    candidates = composition === '' ? [] : engine.convert(composition, { previous: previousWord }).map(candidate => candidate.text);
     highlight = 0;
   }
 
@@ -24,6 +25,7 @@ export function createComposer(engine) {
 
   function commit(text, passThrough = false, chosen = false) {
     composition = '';
+    previousWord = text.trim();
     refresh();
     justChoseBurmese = chosen;
     return state(text, passThrough);
@@ -33,12 +35,27 @@ export function createComposer(engine) {
     return commit(composition, passThrough);
   }
 
+  function endWord(passThrough) {
+    const result = keepTyped(passThrough);
+    previousWord = '';
+    return result;
+  }
+
   function pick(index) {
     return index < candidates.length ? commit(candidates[index], false, BURMESE_LETTER.test(candidates[index])) : state();
   }
 
+  function finishWithSpace() {
+    if (candidates.length === 0) return keepTyped(true);
+    const chosen = candidates[highlight];
+    const burmese = BURMESE_LETTER.test(chosen);
+    return commit(chosen, !burmese, burmese);
+  }
+
   function flush() {
-    return composition === '' ? state() : keepTyped();
+    const result = composition === '' ? state() : keepTyped();
+    previousWord = '';
+    return result;
   }
 
   function handleKey(key) {
@@ -46,13 +63,15 @@ export function createComposer(engine) {
     if (composition === '') {
       const followsChoice = justChoseBurmese;
       justChoseBurmese = false;
-      if (followsChoice && BURMESE_MARKS[key]) return state(BURMESE_MARKS[key]);
-      if (literalDigit) return state(literalDigit[1]);
+      if (key === ' ') return state('', true);
       if (LITERAL_KEY.test(key) && !/^[0-9]$/.test(key)) {
         composition = key;
         refresh();
         return state();
       }
+      previousWord = '';
+      if (followsChoice && BURMESE_MARKS[key]) return state(BURMESE_MARKS[key]);
+      if (literalDigit) return state(literalDigit[1]);
       return state('', true);
     }
     if (literalDigit) {
@@ -63,7 +82,8 @@ export function createComposer(engine) {
     if (PICK_KEYS.includes(key) && ENDS_WITH_LETTER.test(composition)) {
       return pick(PICK_KEYS.indexOf(key));
     }
-    if (LITERAL_KEY.test(key) || key === ' ') {
+    if (key === ' ') return finishWithSpace();
+    if (LITERAL_KEY.test(key)) {
       composition += key;
       refresh();
       return state();
@@ -71,8 +91,7 @@ export function createComposer(engine) {
     if (SWALLOWED_KEYS.includes(key)) return state();
     switch (key) {
       case 'Enter':
-        if (candidates.length === 0 || candidates[highlight] === composition.trim()) return keepTyped(true);
-        return pick(highlight);
+        return candidates.length === 0 ? endWord(true) : keepTyped();
       case 'Backspace':
         composition = composition.slice(0, -1);
         refresh();
@@ -86,7 +105,7 @@ export function createComposer(engine) {
         highlight = Math.max(highlight - 1, 0);
         return state();
       default:
-        if (key.length === 1 || ENDS_TYPING_KEYS.includes(key)) return keepTyped(true);
+        if (key.length === 1 || ENDS_TYPING_KEYS.includes(key)) return endWord(true);
         return state('', true);
     }
   }

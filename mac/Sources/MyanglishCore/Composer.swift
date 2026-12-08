@@ -27,6 +27,7 @@ public final class Composer {
     private var candidates: [String] = []
     private var highlight = 0
     private var justChoseBurmese = false
+    private var previousWord = ""
 
     public init(source: CandidateSource) {
         self.source = source
@@ -39,13 +40,15 @@ public final class Composer {
         if composition.isEmpty {
             let followsChoice = justChoseBurmese
             justChoseBurmese = false
-            if followsChoice, let mark = Self.burmeseMarks[key] { return state(committed: mark) }
-            if let literalDigit { return state(committed: literalDigit) }
+            if key == " " { return state(passThrough: true) }
             if Self.isLiteral(key) && !Self.isDigit(key) {
                 composition = key
                 refresh()
                 return state()
             }
+            previousWord = ""
+            if followsChoice, let mark = Self.burmeseMarks[key] { return state(committed: mark) }
+            if let literalDigit { return state(committed: literalDigit) }
             return state(passThrough: true)
         }
         if let literalDigit {
@@ -56,7 +59,8 @@ public final class Composer {
         if let pickIndex = Self.pickKeys.firstIndex(of: key), Self.endsWithLetter(composition) {
             return pick(pickIndex)
         }
-        if Self.isLiteral(key) || key == " " {
+        if key == " " { return finishWithSpace() }
+        if Self.isLiteral(key) {
             composition += key
             refresh()
             return state()
@@ -64,8 +68,7 @@ public final class Composer {
         if Self.swallowedKeys.contains(key) { return state() }
         switch key {
         case "Enter":
-            if candidates.isEmpty || candidates[highlight] == composition.trimmingCharacters(in: .whitespaces) { return keepTyped(passThrough: true) }
-            return pick(highlight)
+            return candidates.isEmpty ? endWord(passThrough: true) : keepTyped()
         case "Backspace":
             composition.removeLast()
             refresh()
@@ -77,13 +80,15 @@ public final class Composer {
             highlight = max(highlight - 1, 0)
             return state()
         default:
-            if key.count == 1 || Self.endsTypingKeys.contains(key) { return keepTyped(passThrough: true) }
+            if key.count == 1 || Self.endsTypingKeys.contains(key) { return endWord(passThrough: true) }
             return state(passThrough: true)
         }
     }
 
     public func flush() -> ComposerState {
-        isComposing ? keepTyped() : state()
+        let result = isComposing ? keepTyped() : state()
+        previousWord = ""
+        return result
     }
 
     public func pick(_ index: Int) -> ComposerState {
@@ -92,6 +97,7 @@ public final class Composer {
 
     public func reset() {
         composition = ""
+        previousWord = ""
         refresh()
     }
 
@@ -99,9 +105,21 @@ public final class Composer {
         commit(composition, passThrough: passThrough)
     }
 
+    private func endWord(passThrough: Bool) -> ComposerState {
+        let result = keepTyped(passThrough: passThrough)
+        previousWord = ""
+        return result
+    }
+
+    private func finishWithSpace() -> ComposerState {
+        guard candidates.indices.contains(highlight) else { return keepTyped(passThrough: true) }
+        let chosen = candidates[highlight]
+        let burmese = Self.containsBurmese(chosen)
+        return commit(chosen, passThrough: !burmese, chosen: burmese)
+    }
+
     private func refresh() {
-        let trimmed = composition.trimmingCharacters(in: .whitespaces)
-        candidates = trimmed.isEmpty ? [] : source.candidates(for: composition)
+        candidates = composition.isEmpty ? [] : source.candidates(for: composition, previous: previousWord)
         highlight = 0
     }
 
@@ -111,6 +129,7 @@ public final class Composer {
 
     private func commit(_ text: String, passThrough: Bool = false, chosen: Bool = false) -> ComposerState {
         composition = ""
+        previousWord = text.trimmingCharacters(in: .whitespaces)
         refresh()
         justChoseBurmese = chosen
         return state(committed: text, passThrough: passThrough)

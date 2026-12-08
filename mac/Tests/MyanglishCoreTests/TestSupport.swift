@@ -24,5 +24,5 @@ func loadParity() throws -> [ParityEntry] {
 final class FixedSource: CandidateSource {
     let fixedCandidates: [String]
     init(_ fixedCandidates: [String]) { self.fixedCandidates = fixedCandidates }
-    func candidates(for input: String) -> [String] { input.isEmpty ? [] : fixedCandidates }
+    func candidates(for input: String, previous: String) -> [String] { input.isEmpty ? [] : fixedCandidates }
 }

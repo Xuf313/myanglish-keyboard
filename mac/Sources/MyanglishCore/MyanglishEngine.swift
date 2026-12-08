@@ -2,7 +2,11 @@ import Foundation
 import JavaScriptCore
 
 public protocol CandidateSource: AnyObject {
-    func candidates(for input: String) -> [String]
+    func candidates(for input: String, previous: String) -> [String]
+}
+
+public extension CandidateSource {
+    func candidates(for input: String) -> [String] { candidates(for: input, previous: "") }
 }
 
 public enum EngineError: Error {
@@ -45,9 +49,9 @@ public final class MyanglishEngine: CandidateSource {
         context.exceptionHandler = { [weak self] _, exception in self?.lastException = exception?.toString() }
     }
 
-    public func candidates(for input: String) -> [String] {
+    public func candidates(for input: String, previous: String) -> [String] {
         lastException = nil
-        guard let result = engine.invokeMethod("convert", withArguments: [input]), lastException == nil,
+        guard let result = engine.invokeMethod("convert", withArguments: [input, ["previous": previous]]), lastException == nil,
               let rows = result.toArray() as? [[String: Any]] else {
             if let lastException { NSLog("Myanglish convert failed: %@", lastException) }
             return []
