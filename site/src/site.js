@@ -44,11 +44,11 @@ field.addEventListener('input', () => {
   }
   if (/\s$/.test(field.value)) {
     const word = field.value.trim();
-    if (demo.view().input !== word) demo.setInput(word);
+    if (demo.view().input !== word) demo.editInput(word);
     render(demo.space());
     return;
   }
-  render(demo.setInput(field.value));
+  render(demo.editInput(field.value));
 });
 
 field.addEventListener('keydown', event => {
@@ -70,6 +70,11 @@ field.addEventListener('keydown', event => {
   if (event.key === '.' || event.key === ',') {
     event.preventDefault();
     render(demo.punctuate(event.key));
+    return;
+  }
+  if (field.value === '' && event.key === 'Backspace') {
+    event.preventDefault();
+    render(demo.backspace());
     return;
   }
   if (field.value.trim() === '') return;

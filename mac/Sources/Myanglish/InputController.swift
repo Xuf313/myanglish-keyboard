@@ -29,6 +29,9 @@ final class InputController: IMKInputController {
         if !composer.isComposing {
             let selection = client.selectedRange()
             typedStart = selection.location == NSNotFound ? nil : selection.location
+            if key == "Backspace", let reopenText = composer.reopenText, !textBeforeCursor(is: reopenText, selection: selection, client: client) {
+                composer.forgetFinishedWord()
+            }
         }
         let typedBefore = composer.composition
         let state = composer.handleKey(key)
@@ -89,6 +92,10 @@ final class InputController: IMKInputController {
             case .replaceTyped(let text):
                 guard let typedStart else { continue }
                 client.insertText(text, replacementRange: NSRange(location: typedStart, length: typedBefore.utf16.count))
+            case .replaceBeforeCursor(let count, let text):
+                guard let end = typedStart, end >= count else { continue }
+                client.insertText(text, replacementRange: NSRange(location: end - count, length: count))
+                typedStart = end - count
             case .letAppHandleKey:
                 break
             }
@@ -116,6 +123,12 @@ final class InputController: IMKInputController {
         } else {
             showCandidates(state, characterIndex: 0, client: client)
         }
+    }
+
+    private func textBeforeCursor(is expected: String, selection: NSRange, client: IMKTextInput) -> Bool {
+        let length = expected.utf16.count
+        guard selection.location != NSNotFound, selection.length == 0, selection.location >= length else { return false }
+        return client.attributedSubstring(from: NSRange(location: selection.location - length, length: length))?.string == expected
     }
 
     private func showCandidates(_ state: ComposerState, characterIndex: Int, client: IMKTextInput) {

@@ -25,6 +25,12 @@ private func state(committed: String = "", composition: String = "", passThrough
     #expect(InlinePlanner.edits(typedBefore: "b", key: "Backspace", state: state()) == [.letAppHandleKey])
 }
 
+@Test func reopeningReplacesTheFinishedWordBeforeTheCursor() {
+    let reopened = ComposerState(committed: "", composition: "zay", candidates: ["ဈေး"], highlight: 0, passThrough: false, reopened: "ဈေး")
+    #expect(InlinePlanner.edits(typedBefore: "", key: "Backspace", state: reopened) == [.replaceBeforeCursor(count: 3, text: "zay")])
+    #expect(!InlinePlanner.keyGoesToApp(edits: [.replaceBeforeCursor(count: 3, text: "zay")], state: reopened))
+}
+
 @Test func choosingBurmeseReplacesTheTypedText() {
     #expect(InlinePlanner.edits(typedBefore: "bite sr dl", key: "Enter", state: state(committed: "ဗိုက်ဆာတယ်")) == [.replaceTyped("ဗိုက်ဆာတယ်")])
 }

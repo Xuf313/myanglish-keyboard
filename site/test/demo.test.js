@@ -134,3 +134,57 @@ test('enter on english right after a burmese word adds the space before it', () 
   demo.setInput('typing');
   assert.equal(demo.keepTyped().output, 'အခု typing');
 });
+
+test('backspace right after space picks brings back the letters', () => {
+  const demo = createDemoState(engine);
+  demo.setInput('zay');
+  demo.space();
+  const view = demo.backspace();
+  assert.equal(view.output, '');
+  assert.equal(view.input, 'zay');
+  assert.equal(view.candidates[0], 'ဈေး');
+});
+
+test('backspace after a burmese word and a space deletes the space first', () => {
+  const demo = createDemoState(engine);
+  demo.setInput('zay');
+  demo.space();
+  demo.space();
+  assert.equal(demo.backspace().output, 'ဈေး');
+  assert.equal(demo.backspace().input, 'zay');
+});
+
+test('backspace after an english word reopens it', () => {
+  const demo = createDemoState(engine);
+  demo.setInput('hello');
+  demo.space();
+  const view = demo.backspace();
+  assert.equal(view.output, '');
+  assert.equal(view.input, 'hello');
+});
+
+test('backspace with no finished word deletes a character', () => {
+  const demo = createDemoState(engine);
+  demo.typeLiteral('ab');
+  assert.equal(demo.backspace().output, 'a');
+});
+
+test('deleting a new word to nothing lets backspace reopen the word before', () => {
+  const demo = createDemoState(engine);
+  demo.setInput('zay');
+  demo.space();
+  demo.editInput('k');
+  demo.editInput('');
+  assert.equal(demo.backspace().input, 'zay');
+});
+
+test('a reopened word deleted to nothing lets backspace reopen the word before it', () => {
+  const demo = createDemoState(engine);
+  demo.setInput('akhu');
+  demo.space();
+  demo.editInput('kyanor');
+  demo.space();
+  demo.backspace();
+  demo.editInput('');
+  assert.equal(demo.backspace().input, 'akhu');
+});

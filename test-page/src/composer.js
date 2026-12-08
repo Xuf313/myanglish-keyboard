@@ -15,17 +15,20 @@ export function createComposer(engine) {
   let justChoseBurmese = false;
   let history = [];
   let startedAfterBurmese = false;
+  let finished = null;
+  let finishedBeforeWord = null;
 
   function refresh() {
     candidates = composition === '' ? [] : engine.convert(composition, { history }).map(candidate => candidate.text);
     highlight = 0;
   }
 
-  function state(committed = '', passThrough = false) {
-    return { committed, composition, candidates: [...candidates], highlight, passThrough };
+  function state(committed = '', passThrough = false, reopened = '') {
+    return { committed, composition, candidates: [...candidates], highlight, passThrough, reopened };
   }
 
   function commit(text, passThrough = false, chosen = false) {
+    finished = { typed: composition, text: startedAfterBurmese && text.startsWith(' ') ? text.slice(1) : text, trailing: '', history, before: finishedBeforeWord };
     history = [...history, { typed: composition, chosen: text.trim() }].slice(-HISTORY_WORDS);
     composition = '';
     refresh();
@@ -54,13 +57,52 @@ export function createComposer(engine) {
   function finishWithSpace() {
     const chosen = candidates.length === 0 ? composition : candidates[highlight];
     if (BURMESE_LETTER.test(chosen)) return commit(chosen, false, true);
-    return commit(spacedAfterBurmese(chosen), true);
+    const result = commit(spacedAfterBurmese(chosen), true);
+    addTrailing(' ');
+    return result;
   }
 
   function flush() {
     const result = composition === '' ? state() : commit(composition);
     history = [];
+    finished = null;
     return result;
+  }
+
+  function addTrailing(text) {
+    if (finished) finished = { ...finished, trailing: finished.trailing + text };
+  }
+
+  function deletesTrailingFirst() {
+    return finished.trailing.length > 1 || (finished.trailing !== '' && BURMESE_LETTER.test(finished.text));
+  }
+
+  function reopenText() {
+    return finished && !deletesTrailingFirst() ? finished.text + finished.trailing : null;
+  }
+
+  function forgetFinishedWord() {
+    finished = null;
+  }
+
+  function forgetAfter(result) {
+    finished = null;
+    return result;
+  }
+
+  function backspaceIntoFinished() {
+    if (deletesTrailingFirst()) {
+      finished = { ...finished, trailing: finished.trailing.slice(0, -1) };
+      return state('', true);
+    }
+    const reopened = finished.text + finished.trailing;
+    composition = finished.typed;
+    history = finished.history;
+    finishedBeforeWord = finished.before;
+    finished = null;
+    startedAfterBurmese = false;
+    refresh();
+    return state('', false, reopened);
   }
 
   function handleKey(key) {
@@ -68,16 +110,27 @@ export function createComposer(engine) {
     if (composition === '') {
       const followsChoice = justChoseBurmese;
       justChoseBurmese = false;
-      if (key === ' ') return state('', true);
+      if (key === 'Backspace' && finished) return backspaceIntoFinished();
+      if (key === ' ') {
+        addTrailing(' ');
+        return state('', true);
+      }
       if (LITERAL_KEY.test(key) && !/^[0-9]$/.test(key)) {
+        finishedBeforeWord = finished;
+        finished = null;
         startedAfterBurmese = followsChoice;
         composition = key;
         refresh();
         return state();
       }
       history = [];
-      if (followsChoice && BURMESE_MARKS[key]) return state(BURMESE_MARKS[key]);
-      if (literalDigit) return state(literalDigit[1]);
+      const inserted = followsChoice && BURMESE_MARKS[key] ? BURMESE_MARKS[key] : literalDigit ? literalDigit[1] : '';
+      if (inserted !== '') {
+        addTrailing(inserted);
+        return state(inserted);
+      }
+      if (key.length === 1) addTrailing(key);
+      else finished = null;
       return state('', true);
     }
     if (literalDigit) {
@@ -97,9 +150,14 @@ export function createComposer(engine) {
     if (SWALLOWED_KEYS.includes(key)) return state();
     switch (key) {
       case 'Enter':
-        return candidates.length === 0 ? endWord(true) : keepTyped();
+        if (candidates.length > 0) return keepTyped();
+        return forgetAfter(endWord(true));
       case 'Backspace':
         composition = composition.slice(0, -1);
+        if (composition === '') {
+          finished = finishedBeforeWord;
+          justChoseBurmese = startedAfterBurmese;
+        }
         refresh();
         return state();
       case 'ArrowRight':
@@ -111,10 +169,15 @@ export function createComposer(engine) {
         highlight = Math.max(highlight - 1, 0);
         return state();
       default:
-        if (key.length === 1 || ENDS_TYPING_KEYS.includes(key)) return endWord(true);
+        if (key.length === 1) {
+          const result = endWord(true);
+          addTrailing(key);
+          return result;
+        }
+        if (ENDS_TYPING_KEYS.includes(key)) return forgetAfter(endWord(true));
         return state('', true);
     }
   }
 
-  return { handleKey, pick, flush };
+  return { handleKey, pick, flush, reopenText, forgetFinishedWord };
 }

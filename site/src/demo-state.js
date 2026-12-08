@@ -1,7 +1,7 @@
 const PICK_KEYS = ['1', '2', '3', '4', '5'];
 const ENDS_WITH_LETTER = /[A-Za-z]$/;
 const BURMESE_MARKS = { '.': '။', ',': '၊' };
-const BURMESE_LETTER = /[\u1000-\u109F]/;
+const BURMESE_LETTER = /[က-႟]/;
 const HISTORY_WORDS = 3;
 
 export function pickIndexFor(key, input) {
@@ -15,6 +15,8 @@ export function createDemoState(engine) {
   let highlight = 0;
   let justChoseBurmese = false;
   let history = [];
+  let finished = null;
+  let finishedBeforeWord = null;
 
   const view = () => ({ output, input, candidates: [...candidates], highlight });
 
@@ -25,54 +27,103 @@ export function createDemoState(engine) {
     return view();
   }
 
-  function insert(text, chosen = false, word = text) {
-    output += text;
+  function editInput(text) {
+    if (input === '' && text !== '') {
+      finishedBeforeWord = finished;
+      finished = null;
+    } else if (input !== '' && text === '') {
+      finished = finishedBeforeWord;
+    }
+    return setInput(text);
+  }
+
+  function finishWord(word, { prefix = '', trailing = '', chosen = false } = {}) {
+    const typed = input.trim();
+    finished = { typed, text: word, trailing, history, before: finishedBeforeWord };
+    output += prefix + word + trailing;
     justChoseBurmese = chosen;
-    history = word === null ? [] : [...history, { typed: input.trim(), chosen: word.trim() }].slice(-HISTORY_WORDS);
+    history = [...history, { typed, chosen: word }].slice(-HISTORY_WORDS);
     return setInput('');
+  }
+
+  function addText(text) {
+    output += text;
+    if (finished) finished = { ...finished, trailing: finished.trailing + text };
+    return setInput('');
+  }
+
+  function spacePrefix() {
+    return justChoseBurmese ? ' ' : '';
+  }
+
+  function deletesTrailingFirst() {
+    return finished.trailing.length > 1 || (finished.trailing !== '' && BURMESE_LETTER.test(finished.text));
   }
 
   function space() {
     if (input.trim() === '') {
-      output += ' ';
       justChoseBurmese = false;
-      return setInput('');
+      return addText(' ');
     }
     const chosen = candidates.length === 0 ? input.trim() : candidates[highlight];
-    if (BURMESE_LETTER.test(chosen)) return insert(chosen, true);
-    return insert(`${spacedAfterBurmese(chosen)} `, false, chosen);
+    if (BURMESE_LETTER.test(chosen)) return finishWord(chosen, { chosen: true });
+    return finishWord(chosen, { prefix: spacePrefix(), trailing: ' ' });
   }
 
-  function spacedAfterBurmese(text) {
-    return justChoseBurmese ? ` ${text}` : text;
+  function backspace() {
+    if (!finished) {
+      output = output.slice(0, -1);
+      return view();
+    }
+    if (deletesTrailingFirst()) {
+      output = output.slice(0, -1);
+      finished = { ...finished, trailing: finished.trailing.slice(0, -1) };
+      return view();
+    }
+    output = output.slice(0, -(finished.text.length + finished.trailing.length));
+    history = finished.history;
+    const typed = finished.typed;
+    finishedBeforeWord = finished.before;
+    finished = null;
+    justChoseBurmese = false;
+    return setInput(typed);
   }
 
   return {
     view,
     setInput,
+    editInput,
     move(delta) {
       highlight = Math.min(Math.max(highlight + delta, 0), Math.max(candidates.length - 1, 0));
       return view();
     },
     space,
+    backspace,
     pick(index) {
-      return index < candidates.length ? insert(candidates[index], true) : view();
+      return index < candidates.length ? finishWord(candidates[index], { chosen: true }) : view();
     },
     punctuate(mark) {
-      const text = input.trim() !== '' ? spacedAfterBurmese(input) + mark : justChoseBurmese ? BURMESE_MARKS[mark] : mark;
-      return insert(text, false, null);
+      if (input.trim() !== '') {
+        const result = finishWord(input.trim(), { prefix: spacePrefix(), trailing: mark });
+        history = [];
+        return result;
+      }
+      const text = justChoseBurmese ? BURMESE_MARKS[mark] : mark;
+      justChoseBurmese = false;
+      history = [];
+      return addText(text);
     },
     keepTyped() {
-      return insert(spacedAfterBurmese(input), false, input);
+      return finishWord(input.trim(), { prefix: spacePrefix() });
     },
     typeLiteral(text) {
-      output += text;
       justChoseBurmese = false;
-      return setInput('');
+      return addText(text);
     },
     clearOutput() {
       output = '';
       history = [];
+      finished = null;
       return view();
     }
   };

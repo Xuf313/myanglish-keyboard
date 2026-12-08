@@ -33,6 +33,7 @@ Type one Myanglish word at a time; suggestions appear under the cursor.
 | 1–5 right after a letter / click | chooses that suggestion |
 | digits with nothing typed | type the digit (`nga 5 yauk`) |
 | Option + digit | always types the digit (`m2`) |
+| Backspace back into a word | reopens it with its suggestions (after a pick it brings back the letters you typed) |
 | ← → ↑ ↓ | move the highlight |
 | English words | stay English with no suggestions; after an English word, words like `go` or `me` stay English too |
 | Tab, Esc, other punctuation | keep the word in English letters |

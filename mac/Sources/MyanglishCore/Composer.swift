@@ -5,13 +5,31 @@ public struct ComposerState: Equatable {
     public let candidates: [String]
     public let highlight: Int
     public let passThrough: Bool
+    public let reopened: String
 
-    public init(committed: String, composition: String, candidates: [String], highlight: Int, passThrough: Bool) {
+    public init(committed: String, composition: String, candidates: [String], highlight: Int, passThrough: Bool, reopened: String = "") {
         self.committed = committed
         self.composition = composition
         self.candidates = candidates
         self.highlight = highlight
         self.passThrough = passThrough
+        self.reopened = reopened
+    }
+}
+
+private final class FinishedWord {
+    let typed: String
+    let text: String
+    var trailing: String
+    let history: [TypedWord]
+    let before: FinishedWord?
+
+    init(typed: String, text: String, history: [TypedWord], before: FinishedWord?) {
+        self.typed = typed
+        self.text = text
+        self.trailing = ""
+        self.history = history
+        self.before = before
     }
 }
 
@@ -30,6 +48,8 @@ public final class Composer {
     private var justChoseBurmese = false
     private var history: [TypedWord] = []
     private var startedAfterBurmese = false
+    private var finished: FinishedWord?
+    private var finishedBeforeWord: FinishedWord?
 
     public init(source: CandidateSource) {
         self.source = source
@@ -42,16 +62,25 @@ public final class Composer {
         if composition.isEmpty {
             let followsChoice = justChoseBurmese
             justChoseBurmese = false
-            if key == " " { return state(passThrough: true) }
+            if key == "Backspace", finished != nil { return backspaceIntoFinished() }
+            if key == " " {
+                addTrailing(" ")
+                return state(passThrough: true)
+            }
             if Self.isLiteral(key) && !Self.isDigit(key) {
+                finishedBeforeWord = finished
+                finished = nil
                 startedAfterBurmese = followsChoice
                 composition = key
                 refresh()
                 return state()
             }
             history = []
-            if followsChoice, let mark = Self.burmeseMarks[key] { return state(committed: mark) }
-            if let literalDigit { return state(committed: literalDigit) }
+            if let inserted = (followsChoice ? Self.burmeseMarks[key] : nil) ?? literalDigit {
+                addTrailing(inserted)
+                return state(committed: inserted)
+            }
+            if key.count == 1 { addTrailing(key) } else { finished = nil }
             return state(passThrough: true)
         }
         if let literalDigit {
@@ -71,9 +100,14 @@ public final class Composer {
         if Self.swallowedKeys.contains(key) { return state() }
         switch key {
         case "Enter":
-            return candidates.isEmpty ? endWord(passThrough: true) : keepTyped()
+            if !candidates.isEmpty { return keepTyped() }
+            return forgetAfter(endWord(passThrough: true))
         case "Backspace":
             composition.removeLast()
+            if composition.isEmpty {
+                finished = finishedBeforeWord
+                justChoseBurmese = startedAfterBurmese
+            }
             refresh()
             return state()
         case "ArrowRight", "ArrowDown":
@@ -83,7 +117,12 @@ public final class Composer {
             highlight = max(highlight - 1, 0)
             return state()
         default:
-            if key.count == 1 || Self.endsTypingKeys.contains(key) { return endWord(passThrough: true) }
+            if key.count == 1 {
+                let result = endWord(passThrough: true)
+                addTrailing(key)
+                return result
+            }
+            if Self.endsTypingKeys.contains(key) { return forgetAfter(endWord(passThrough: true)) }
             return state(passThrough: true)
         }
     }
@@ -91,7 +130,17 @@ public final class Composer {
     public func flush() -> ComposerState {
         let result = isComposing ? commit(composition) : state()
         history = []
+        finished = nil
         return result
+    }
+
+    public var reopenText: String? {
+        guard let finished, !deletesTrailingFirst(finished) else { return nil }
+        return finished.text + finished.trailing
+    }
+
+    public func forgetFinishedWord() {
+        finished = nil
     }
 
     public func pick(_ index: Int) -> ComposerState {
@@ -101,7 +150,36 @@ public final class Composer {
     public func reset() {
         composition = ""
         history = []
+        finished = nil
         refresh()
+    }
+
+    private func forgetAfter(_ result: ComposerState) -> ComposerState {
+        finished = nil
+        return result
+    }
+
+    private func addTrailing(_ text: String) {
+        finished?.trailing += text
+    }
+
+    private func deletesTrailingFirst(_ word: FinishedWord) -> Bool {
+        word.trailing.count > 1 || (!word.trailing.isEmpty && Self.containsBurmese(word.text))
+    }
+
+    private func backspaceIntoFinished() -> ComposerState {
+        guard let word = finished else { return state(passThrough: true) }
+        if deletesTrailingFirst(word) {
+            word.trailing.removeLast()
+            return state(passThrough: true)
+        }
+        composition = word.typed
+        history = word.history
+        finishedBeforeWord = word.before
+        finished = nil
+        startedAfterBurmese = false
+        refresh()
+        return state(reopened: word.text + word.trailing)
     }
 
     private func spacedAfterBurmese(_ text: String) -> String {
@@ -121,7 +199,9 @@ public final class Composer {
     private func finishWithSpace() -> ComposerState {
         let chosen = candidates.indices.contains(highlight) ? candidates[highlight] : composition
         if Self.containsBurmese(chosen) { return commit(chosen, chosen: true) }
-        return commit(spacedAfterBurmese(chosen), passThrough: true)
+        let result = commit(spacedAfterBurmese(chosen), passThrough: true)
+        addTrailing(" ")
+        return result
     }
 
     private func refresh() {
@@ -129,11 +209,12 @@ public final class Composer {
         highlight = 0
     }
 
-    private func state(committed: String = "", passThrough: Bool = false) -> ComposerState {
-        ComposerState(committed: committed, composition: composition, candidates: candidates, highlight: highlight, passThrough: passThrough)
+    private func state(committed: String = "", passThrough: Bool = false, reopened: String = "") -> ComposerState {
+        ComposerState(committed: committed, composition: composition, candidates: candidates, highlight: highlight, passThrough: passThrough, reopened: reopened)
     }
 
     private func commit(_ text: String, passThrough: Bool = false, chosen: Bool = false) -> ComposerState {
+        finished = FinishedWord(typed: composition, text: startedAfterBurmese && text.hasPrefix(" ") ? String(text.dropFirst()) : text, history: history, before: finishedBeforeWord)
         history = Array((history + [TypedWord(typed: composition, chosen: text.trimmingCharacters(in: .whitespaces))]).suffix(Self.historyWords))
         composition = ""
         refresh()

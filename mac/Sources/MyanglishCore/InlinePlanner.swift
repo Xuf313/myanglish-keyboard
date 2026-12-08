@@ -1,12 +1,14 @@
 public enum InlineEdit: Equatable {
     case insert(String)
     case replaceTyped(String)
+    case replaceBeforeCursor(count: Int, text: String)
     case letAppHandleKey
 }
 
 public enum InlinePlanner {
     public static func edits(typedBefore: String, key: String, state: ComposerState) -> [InlineEdit] {
         if typedBefore.isEmpty {
+            if !state.reopened.isEmpty { return [.replaceBeforeCursor(count: state.reopened.utf16.count, text: state.composition)] }
             if !state.composition.isEmpty { return [.insert(state.composition)] }
             if !state.committed.isEmpty { return [.insert(state.committed)] }
             return []
