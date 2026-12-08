@@ -1,14 +1,17 @@
 public enum InlineEdit: Equatable {
     case insert(String)
     case replaceTyped(String)
-    case replaceBeforeCursor(count: Int, text: String)
+    case reopenAfterAppBackspace(count: Int, rewriteTo: String?)
     case letAppHandleKey
 }
 
 public enum InlinePlanner {
     public static func edits(typedBefore: String, key: String, state: ComposerState) -> [InlineEdit] {
         if typedBefore.isEmpty {
-            if !state.reopened.isEmpty { return [.replaceBeforeCursor(count: state.reopened.utf16.count, text: state.composition)] }
+            if !state.reopened.isEmpty {
+                let lettersAlreadyThere = String(state.reopened.dropLast()) == state.composition
+                return [.reopenAfterAppBackspace(count: state.reopened.utf16.count, rewriteTo: lettersAlreadyThere ? nil : state.composition)]
+            }
             if !state.composition.isEmpty { return [.insert(state.composition)] }
             if !state.committed.isEmpty { return [.insert(state.committed)] }
             return []
@@ -25,6 +28,11 @@ public enum InlinePlanner {
     }
 
     public static func keyGoesToApp(edits: [InlineEdit], state: ComposerState) -> Bool {
-        state.passThrough || edits.contains(.letAppHandleKey)
+        state.passThrough || edits.contains { edit in
+            switch edit {
+            case .letAppHandleKey, .reopenAfterAppBackspace: return true
+            default: return false
+            }
+        }
     }
 }

@@ -69,6 +69,16 @@ final class InputController: IMKInputController {
         super.deactivateServer(sender)
     }
 
+    private func rewriteAfterAppBackspace(start: Int, oldLength: Int, letters: String, client: IMKTextInput) {
+        DispatchQueue.main.async { [weak self] in
+            guard let self, self.typedStart == start, self.composer?.composition == letters else { return }
+            let caret = client.selectedRange().location
+            let remaining = caret != NSNotFound && caret > start && caret < start + oldLength ? caret - start : oldLength - 1
+            client.insertText(letters, replacementRange: NSRange(location: start, length: remaining))
+            self.backspacesLeftToApp = 0
+        }
+    }
+
     private func caretIsAtTypedEnd(typedStart: Int, client: IMKTextInput) -> Bool {
         guard let composer else { return false }
         let expected = typedStart + composer.composition.utf16.count
@@ -107,10 +117,12 @@ final class InputController: IMKInputController {
             case .replaceTyped(let text):
                 guard let typedStart else { continue }
                 client.insertText(text, replacementRange: NSRange(location: typedStart, length: typedBefore.utf16.count))
-            case .replaceBeforeCursor(let count, let text):
+            case .reopenAfterAppBackspace(let count, let rewriteTo):
                 guard let end = typedStart, end >= count else { continue }
-                client.insertText(text, replacementRange: NSRange(location: end - count, length: count))
-                typedStart = end - count
+                let start = end - count
+                typedStart = start
+                backspacesLeftToApp += 1
+                if let rewriteTo { rewriteAfterAppBackspace(start: start, oldLength: count, letters: rewriteTo, client: client) }
             case .letAppHandleKey:
                 backspacesLeftToApp += 1
             }

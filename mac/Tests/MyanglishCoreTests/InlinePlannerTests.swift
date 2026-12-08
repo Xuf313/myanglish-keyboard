@@ -25,10 +25,21 @@ private func state(committed: String = "", composition: String = "", passThrough
     #expect(InlinePlanner.edits(typedBefore: "b", key: "Backspace", state: state()) == [.letAppHandleKey])
 }
 
-@Test func reopeningReplacesTheFinishedWordBeforeTheCursor() {
+@Test func reopeningAPickLetsTheAppDeleteThenRewritesToTheLetters() {
     let reopened = ComposerState(committed: "", composition: "zay", candidates: ["ဈေး"], highlight: 0, passThrough: false, reopened: "ဈေး")
-    #expect(InlinePlanner.edits(typedBefore: "", key: "Backspace", state: reopened) == [.replaceBeforeCursor(count: 3, text: "zay")])
-    #expect(!InlinePlanner.keyGoesToApp(edits: [.replaceBeforeCursor(count: 3, text: "zay")], state: reopened))
+    let edits = InlinePlanner.edits(typedBefore: "", key: "Backspace", state: reopened)
+    #expect(edits == [.reopenAfterAppBackspace(count: 3, rewriteTo: "zay")])
+    #expect(InlinePlanner.keyGoesToApp(edits: edits, state: reopened))
+}
+
+@Test func reopeningAKeptWordOnlyLetsTheAppDeleteTheMark() {
+    let reopened = ComposerState(committed: "", composition: "kyanor", candidates: ["ကျွန်တော်"], highlight: 0, passThrough: false, reopened: "kyanor=")
+    #expect(InlinePlanner.edits(typedBefore: "", key: "Backspace", state: reopened) == [.reopenAfterAppBackspace(count: 7, rewriteTo: nil)])
+}
+
+@Test func reopeningABackslashWordRewritesIt() {
+    let reopened = ComposerState(committed: "", composition: "\\Htet", candidates: ["Htet"], highlight: 0, passThrough: false, reopened: "Htet ")
+    #expect(InlinePlanner.edits(typedBefore: "", key: "Backspace", state: reopened) == [.reopenAfterAppBackspace(count: 5, rewriteTo: "\\Htet")])
 }
 
 @Test func choosingBurmeseReplacesTheTypedText() {
