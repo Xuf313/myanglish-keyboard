@@ -19,6 +19,7 @@ public final class Composer {
     private static let pickKeys = ["1", "2", "3", "4", "5"]
     private static let literalDigitPrefix = "Alt+"
     private static let burmeseMarks = [".": "။", ",": "၊"]
+    private static let endsTypingKeys: Set<String> = ["Shortcut", "Tab", "Escape"]
     private static let swallowedKeys: Set<String> = ["Home", "End", "Delete", "PageUp", "PageDown"]
 
     private let source: CandidateSource
@@ -65,7 +66,6 @@ public final class Composer {
         case "Enter":
             if candidates.isEmpty || candidates[highlight] == composition.trimmingCharacters(in: .whitespaces) { return keepTyped(passThrough: true) }
             return pick(highlight)
-        case "Escape": return keepTyped()
         case "Backspace":
             composition.removeLast()
             refresh()
@@ -77,7 +77,7 @@ public final class Composer {
             highlight = max(highlight - 1, 0)
             return state()
         default:
-            if key.count == 1 || key == "Shortcut" || key == "Tab" { return keepTyped(passThrough: true) }
+            if key.count == 1 || Self.endsTypingKeys.contains(key) { return keepTyped(passThrough: true) }
             return state(passThrough: true)
         }
     }

@@ -36,7 +36,6 @@ Type Myanglish; suggestions appear under the cursor.
 | English words | English words and sentences stay English, with no suggestions shown |
 | anything else | if you don't choose, what you typed stays in English letters |
 | `.` `,` | right after a word you chose, become `။` / `၊` |
-| Esc | closes the suggestions, keeps what you typed |
 | Caps Lock | handled by macOS (see step 2 above) |
 | Ctrl + Space | switches between your last two keyboards, Myanglish included |
 | `\word` | keeps that word in English letters |

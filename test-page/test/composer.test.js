@@ -38,7 +38,7 @@ for (const key of ['Shift', 'CapsLock', 'Dead', 'Process', 'Unidentified']) {
   test(`${key} keeps composition`, () => { typeAll(composer, '\\'); const state = composer.handleKey(key); assert.equal(state.composition, '\\'); assert.equal(state.committed, ''); });
 }
 test('tab leaves typing as typed and passes through', () => { typeAll(composer, 'bite'); const state = composer.handleKey('Tab'); assert.equal(state.committed, 'bite'); assert.equal(state.passThrough, true); });
-test('escape keeps typing as typed', () => { typeAll(composer, 'bite'); const state = composer.handleKey('Escape'); assert.equal(state.committed, 'bite'); assert.equal(state.composition, ''); assert.equal(state.passThrough, false); });
+test('escape keeps typing and goes to the app', () => { typeAll(composer, 'bite'); const state = composer.handleKey('Escape'); assert.equal(state.committed, 'bite'); assert.equal(state.composition, ''); assert.equal(state.passThrough, true); });
 test('period without choosing keeps typing then passes through', () => { typeAll(composer, 'ny kg lah'); const state = composer.handleKey('.'); assert.equal(state.committed, 'ny kg lah'); assert.equal(state.passThrough, true); });
 test('other punctuation keeps typing then passes through', () => { typeAll(composer, 'ny kg lah'); const state = composer.handleKey('?'); assert.equal(state.committed, 'ny kg lah'); assert.equal(state.passThrough, true); });
 test('shortcut keeps typing then passes through', () => { typeAll(composer, 'bite sr dl'); const state = composer.handleKey('Shortcut'); assert.equal(state.committed, 'bite sr dl'); assert.equal(state.passThrough, true); });

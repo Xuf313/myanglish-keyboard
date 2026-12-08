@@ -90,7 +90,7 @@ func namedNonShortcutKeyKeepsComposition(key: String) {
 }
 
 @Test func tabLeavesTypingAsTyped() { let composer = makeComposer(); typeAll(composer, "bite"); let state = composer.handleKey("Tab"); #expect(state.committed == "bite"); #expect(state.passThrough) }
-@Test func escapeKeepsTypingAsTyped() { let composer = makeComposer(); typeAll(composer, "bite"); let state = composer.handleKey("Escape"); #expect(state.committed == "bite"); #expect(state.composition == ""); #expect(!state.passThrough) }
+@Test func escapeKeepsTypingAndGoesToApp() { let composer = makeComposer(); typeAll(composer, "bite"); let state = composer.handleKey("Escape"); #expect(state.committed == "bite"); #expect(state.composition == ""); #expect(state.passThrough) }
 @Test func periodWithoutChoosingKeepsTyping() { let composer = makeComposer(); typeAll(composer, "ny kg lah"); let state = composer.handleKey("."); #expect(state.committed == "ny kg lah"); #expect(state.passThrough) }
 @Test func otherPunctuationKeepsTyping() { let composer = makeComposer(); typeAll(composer, "ny kg lah"); let state = composer.handleKey("?"); #expect(state.committed == "ny kg lah"); #expect(state.passThrough) }
 @Test func shortcutKeepsTyping() { let composer = makeComposer(); typeAll(composer, "bite sr dl"); let state = composer.handleKey("Shortcut"); #expect(state.committed == "bite sr dl"); #expect(state.passThrough) }

@@ -37,7 +37,6 @@ mac/release/uninstall.sh
 | anything else | keep what was typed, then the key | the key |
 | `.` `,` | keep what was typed, then the key | `။` / `၊` right after a chosen word, else `.` `,` |
 | other punctuation, ⌘/⌃ shortcuts | insert highlighted, then the key | the key |
-| Esc | keep what was typed | Esc |
 | Caps Lock | handled by macOS; switching keyboards inserts the highlighted suggestion first | handled by macOS |
 | Backspace | edit composition | Backspace |
 | ← → Home End Delete PageUp PageDown | ignored | the key |

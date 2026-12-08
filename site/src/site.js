@@ -73,8 +73,7 @@ field.addEventListener('keydown', event => {
     ArrowRight: () => demo.move(1),
     ArrowDown: () => demo.move(1),
     ArrowLeft: () => demo.move(-1),
-    ArrowUp: () => demo.move(-1),
-    Escape: () => demo.keepTyped()
+    ArrowUp: () => demo.move(-1)
   };
   const action = actions[event.key];
   if (!action) return;

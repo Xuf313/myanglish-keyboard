@@ -5,6 +5,7 @@ const BURMESE_MARKS = { '.': '။', ',': '၊' };
 const LITERAL_KEY = /^[A-Za-z0-9\\']$/;
 const SWALLOWED_KEYS = ['Home', 'End', 'Delete', 'PageUp', 'PageDown'];
 const BURMESE_LETTER = /[\u1000-\u109F]/;
+const ENDS_TYPING_KEYS = ['Shortcut', 'Tab', 'Escape'];
 
 export function createComposer(engine) {
   let composition = '';
@@ -72,7 +73,6 @@ export function createComposer(engine) {
       case 'Enter':
         if (candidates.length === 0 || candidates[highlight] === composition.trim()) return keepTyped(true);
         return pick(highlight);
-      case 'Escape': return keepTyped();
       case 'Backspace':
         composition = composition.slice(0, -1);
         refresh();
@@ -86,7 +86,7 @@ export function createComposer(engine) {
         highlight = Math.max(highlight - 1, 0);
         return state();
       default:
-        if (key.length === 1 || key === 'Shortcut' || key === 'Tab') return keepTyped(true);
+        if (key.length === 1 || ENDS_TYPING_KEYS.includes(key)) return keepTyped(true);
         return state('', true);
     }
   }
