@@ -59,3 +59,5 @@ test('period after a space-chosen word is the burmese full stop', () => { typeAl
 test('period after a space following a chosen word stays a period', () => { typeAll(composer, 'zay  '); assert.equal(composer.handleKey('.').passThrough, true); });
 test('period after an english word stays a period', () => { typeAll(composer, 'hello '); assert.equal(composer.handleKey('.').passThrough, true); });
 test('space does not extend the word', () => { typeAll(composer, 'hello '); assert.equal(composer.handleKey('a').composition, 'a'); });
+test('english word right after a burmese word gets a space before it', () => { typeAll(composer, 'tl '); const state = typeAll(composer, 'hello '); assert.equal(state.committed, ' hello'); assert.equal(state.passThrough, true); });
+test('english word after a typed space gets no extra space', () => { typeAll(composer, 'tl  '); assert.equal(typeAll(composer, 'hello ').committed, 'hello'); });

@@ -42,12 +42,17 @@ field.addEventListener('input', () => {
     render(demo.typeLiteral(field.value));
     return;
   }
+  if (/\s$/.test(field.value)) {
+    const word = field.value.trim();
+    if (demo.view().input !== word) demo.setInput(word);
+    render(demo.space());
+    return;
+  }
   render(demo.setInput(field.value));
 });
 
 field.addEventListener('keydown', event => {
   if (!demo || event.isComposing || event.metaKey || event.ctrlKey) return;
-  const view = demo.view();
   if (event.altKey) {
     const digit = /^Digit([0-9])$/.exec(event.code);
     if (digit) {
@@ -69,7 +74,7 @@ field.addEventListener('keydown', event => {
   }
   if (field.value.trim() === '') return;
   const actions = {
-    Enter: () => (view.candidates.length > 0 ? demo.pick(view.highlight) : demo.keepTyped()),
+    Enter: () => demo.keepTyped(),
     ArrowRight: () => demo.move(1),
     ArrowDown: () => demo.move(1),
     ArrowLeft: () => demo.move(-1),

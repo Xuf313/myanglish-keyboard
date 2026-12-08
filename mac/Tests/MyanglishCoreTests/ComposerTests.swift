@@ -111,3 +111,5 @@ func namedNonShortcutKeyKeepsComposition(key: String) {
 @Test func periodAfterSpaceFollowingChosenWordStaysPeriod() { let composer = makeComposer(); typeAll(composer, "zay  "); #expect(composer.handleKey(".").passThrough) }
 @Test func periodAfterEnglishWordStaysPeriod() { let composer = makeComposer(); typeAll(composer, "hello "); #expect(composer.handleKey(".").passThrough) }
 @Test func spaceDoesNotExtendWord() { let composer = makeComposer(); typeAll(composer, "hello "); #expect(composer.handleKey("a").composition == "a") }
+@Test func englishWordRightAfterBurmeseGetsLeadingSpace() { let composer = makeComposer(); typeAll(composer, "tl "); let state = typeAll(composer, "hello "); #expect(state.committed == " hello"); #expect(state.passThrough) }
+@Test func englishWordAfterTypedSpaceGetsNoExtraSpace() { let composer = makeComposer(); typeAll(composer, "tl  "); #expect(typeAll(composer, "hello ").committed == "hello") }

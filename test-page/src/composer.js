@@ -13,6 +13,7 @@ export function createComposer(engine) {
   let highlight = 0;
   let justChoseBurmese = false;
   let previousWord = '';
+  let startedAfterBurmese = false;
 
   function refresh() {
     candidates = composition === '' ? [] : engine.convert(composition, { previous: previousWord }).map(candidate => candidate.text);
@@ -46,10 +47,9 @@ export function createComposer(engine) {
   }
 
   function finishWithSpace() {
-    if (candidates.length === 0) return keepTyped(true);
-    const chosen = candidates[highlight];
-    const burmese = BURMESE_LETTER.test(chosen);
-    return commit(chosen, !burmese, burmese);
+    const chosen = candidates.length === 0 ? composition : candidates[highlight];
+    if (BURMESE_LETTER.test(chosen)) return commit(chosen, false, true);
+    return commit(startedAfterBurmese ? ` ${chosen}` : chosen, true);
   }
 
   function flush() {
@@ -65,6 +65,7 @@ export function createComposer(engine) {
       justChoseBurmese = false;
       if (key === ' ') return state('', true);
       if (LITERAL_KEY.test(key) && !/^[0-9]$/.test(key)) {
+        startedAfterBurmese = followsChoice;
         composition = key;
         refresh();
         return state();

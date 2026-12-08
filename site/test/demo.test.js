@@ -9,14 +9,14 @@ const engine = createEngine(loadBuiltData());
 
 test('typing shows candidates best first', () => {
   const demo = createDemoState(engine);
-  assert.equal(demo.setInput('ny kg lah').candidates[0], 'နေကောင်းလား');
+  assert.equal(demo.setInput('bite').candidates[0], 'ဗိုက်');
 });
 
 test('enter inserts the highlighted candidate and clears the input', () => {
   const demo = createDemoState(engine);
-  demo.setInput('bite sr dl');
+  demo.setInput('bite');
   const view = demo.pick(demo.view().highlight);
-  assert.equal(view.output, 'ဗိုက်ဆာတယ်');
+  assert.equal(view.output, 'ဗိုက်');
   assert.equal(view.input, '');
 });
 
@@ -29,15 +29,15 @@ test('arrow moves the highlight within the list', () => {
 
 test('period without choosing keeps the typing', () => {
   const demo = createDemoState(engine);
-  demo.setInput('ny kg lah');
-  assert.equal(demo.punctuate('.').output, 'ny kg lah.');
+  demo.setInput('bite');
+  assert.equal(demo.punctuate('.').output, 'bite.');
 });
 
 test('period right after a chosen word is the burmese full stop', () => {
   const demo = createDemoState(engine);
-  demo.setInput('ny kg lah');
+  demo.setInput('bite');
   demo.pick(0);
-  assert.equal(demo.punctuate('.').output, 'နေကောင်းလား။');
+  assert.equal(demo.punctuate('.').output, 'ဗိုက်။');
 });
 
 test('period after a space stays a period', () => {
@@ -78,4 +78,51 @@ test('page install command matches the readme', () => {
 test('english typing shows no suggestions', () => {
   const demo = createDemoState(engine);
   assert.deepEqual(demo.setInput('like testing').candidates, []);
+});
+
+test('space chooses the highlighted burmese word', () => {
+  const demo = createDemoState(engine);
+  demo.setInput('zay');
+  assert.equal(demo.space().output, 'ဈေး');
+});
+
+test('space keeps english with a space', () => {
+  const demo = createDemoState(engine);
+  demo.setInput('hello');
+  assert.equal(demo.space().output, 'hello ');
+});
+
+test('previous word guides the demo', () => {
+  const demo = createDemoState(engine);
+  demo.setInput('zay');
+  demo.space();
+  assert.equal(demo.setInput('kya').candidates[0], 'ကျ');
+});
+
+test('english context keeps both-language words english in the demo', () => {
+  const demo = createDemoState(engine);
+  demo.setInput('lets');
+  demo.space();
+  assert.deepEqual(demo.setInput('go').candidates, []);
+});
+
+test('enter keeps the letters', () => {
+  const demo = createDemoState(engine);
+  demo.setInput('zay');
+  assert.equal(demo.keepTyped().output, 'zay');
+});
+
+test('space with nothing typed adds a space', () => {
+  const demo = createDemoState(engine);
+  demo.setInput('zay');
+  demo.space();
+  assert.equal(demo.space().output, 'ဈေး ');
+});
+
+test('english word right after a burmese word gets a space before it', () => {
+  const demo = createDemoState(engine);
+  demo.setInput('tl');
+  demo.space();
+  demo.setInput('hello');
+  assert.equal(demo.space().output, 'တယ် hello ');
 });

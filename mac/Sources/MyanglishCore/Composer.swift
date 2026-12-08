@@ -28,6 +28,7 @@ public final class Composer {
     private var highlight = 0
     private var justChoseBurmese = false
     private var previousWord = ""
+    private var startedAfterBurmese = false
 
     public init(source: CandidateSource) {
         self.source = source
@@ -42,6 +43,7 @@ public final class Composer {
             justChoseBurmese = false
             if key == " " { return state(passThrough: true) }
             if Self.isLiteral(key) && !Self.isDigit(key) {
+                startedAfterBurmese = followsChoice
                 composition = key
                 refresh()
                 return state()
@@ -112,10 +114,9 @@ public final class Composer {
     }
 
     private func finishWithSpace() -> ComposerState {
-        guard candidates.indices.contains(highlight) else { return keepTyped(passThrough: true) }
-        let chosen = candidates[highlight]
-        let burmese = Self.containsBurmese(chosen)
-        return commit(chosen, passThrough: !burmese, chosen: burmese)
+        let chosen = candidates.indices.contains(highlight) ? candidates[highlight] : composition
+        if Self.containsBurmese(chosen) { return commit(chosen, chosen: true) }
+        return commit(startedAfterBurmese ? " " + chosen : chosen, passThrough: true)
     }
 
     private func refresh() {

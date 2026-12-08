@@ -188,15 +188,13 @@ kbd { font: 500 0.82rem/1 var(--font-mono); padding: 0.2em 0.45em; border: 1px s
           </div>
           <div class="compose">
             <label for="demo-input">Myanglish</label>
-            <input id="demo-input" type="text" value="bite sr dl" autocomplete="off" autocapitalize="off" spellcheck="false" disabled>
+            <input id="demo-input" type="text" value="bite" autocomplete="off" autocapitalize="off" spellcheck="false" disabled>
           </div>
           <ol class="candidates" id="demo-candidates" aria-label="Suggestions">
-            <li><button class="candidate is-highlighted" type="button" tabindex="-1"><span class="number">1</span><span class="text">ဗိုက်ဆာတယ်</span></button></li>
-            <li><button class="candidate" type="button" tabindex="-1"><span class="number">2</span><span class="text">ဗိုက်ဆာတာလဲ</span></button></li>
-            <li><button class="candidate" type="button" tabindex="-1"><span class="number">3</span><span class="text">ဗိုက်စားတယ်</span></button></li>
+            <li><button class="candidate is-highlighted" type="button" tabindex="-1"><span class="number">1</span><span class="text">ဗိုက်</span></button></li>
           </ol>
           <p class="status" id="demo-status">Loading the dictionary…</p>
-          <p class="hints"><span><kbd>Enter</kbd> or <kbd>1</kbd>–<kbd>5</kbd> or click: choose</span><span><kbd>←</kbd><kbd>→</kbd> move</span><span>Don't choose and it stays as typed. English stays English.</span></p>
+          <p class="hints"><span><kbd>Space</kbd>, <kbd>1</kbd>–<kbd>5</kbd> or click: choose</span><span><kbd>←</kbd><kbd>→</kbd> move</span><span><kbd>Enter</kbd>: keep the letters. English stays English.</span></p>
         </div>
       </div>
     </div>
@@ -378,21 +376,21 @@ kbd { font: 500 0.82rem/1 var(--font-mono); padding: 0.2em 0.45em; border: 1px s
       <div class="section-head">
         <p class="eyebrow">Keys</p>
         <h2 id="keys-title">Built for chat speed.</h2>
-        <p>Spaces stay inside a phrase, so you can type a whole sentence before choosing.</p>
+        <p>One word at a time: type it, press Space, keep going.</p>
       </div>
       <div class="keys-scroll">
         <table class="keys">
           <thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead>
           <tbody>
-            <tr><td><kbd>Space</kbd></td><td>Keeps composing; spaces between words are fine.</td></tr>
-            <tr><td><kbd>Enter</kbd></td><td>Chooses the highlighted suggestion. Press again to send.</td></tr>
-            <tr><td><kbd>1</kbd>–<kbd>5</kbd> or a click</td><td>Right after a letter, chooses that suggestion. After a space, types the number (<code>nga 5 yauk</code>).</td></tr>
+            <tr><td><kbd>Space</kbd></td><td>Chooses the highlighted Burmese word, with no space after it. After an English word, types the space as usual. Press it again for a real space between Burmese words.</td></tr>
+            <tr><td><kbd>Enter</kbd></td><td>Keeps a Myanglish word in English letters (press again to send). After an English word it is a normal Enter.</td></tr>
+            <tr><td><kbd>1</kbd>–<kbd>5</kbd> or a click</td><td>Right after a letter, chooses that suggestion. With nothing typed, types the number (<code>nga 5 yauk</code>).</td></tr>
             <tr><td><kbd>⌥</kbd> + digit</td><td>Always types the digit (<code>m2</code>).</td></tr>
             <tr><td><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></td><td>Move the highlight along the suggestions.</td></tr>
-            <tr><td>English words</td><td>English words and sentences stay in English, with no suggestions shown.</td></tr>
+            <tr><td>English words</td><td>English words stay English, with no suggestions shown. After an English word, words like <code>go</code> or <code>me</code> stay English too.</td></tr>
             <tr><td><kbd>.</kbd> <kbd>,</kbd></td><td>Right after a word you chose, become <span class="my">။</span> and <span class="my">၊</span>.</td></tr>
-            <tr><td>Anything else</td><td>If you don't choose a suggestion, what you typed stays in English letters.</td></tr>
-            <tr><td><kbd>\</kbd>word</td><td>Keeps that word in English letters (<code>\Htet ny kg lah</code>).</td></tr>
+            <tr><td>Anything else</td><td>Tab, Esc and other punctuation keep the word in English letters.</td></tr>
+            <tr><td><kbd>\</kbd>word</td><td>Keeps that word in English letters (<code>\Htet</code>).</td></tr>
           </tbody>
         </table>
       </div>
