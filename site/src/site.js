@@ -62,15 +62,17 @@ field.addEventListener('keydown', event => {
     render(demo.pick(pickIndex));
     return;
   }
+  if (event.key === '.' || event.key === ',') {
+    event.preventDefault();
+    render(demo.punctuate(event.key));
+    return;
+  }
   if (field.value.trim() === '') return;
   const actions = {
-    Enter: () => demo.pick(view.highlight),
+    Enter: () => (view.candidates.length > 0 ? demo.pick(view.highlight) : demo.keepTyped()),
     ArrowDown: () => demo.move(1),
     ArrowUp: () => demo.move(-1),
-    Tab: () => demo.keepTyped(),
-    Escape: () => demo.setInput(''),
-    '.': () => demo.punctuate('.'),
-    ',': () => demo.punctuate(',')
+    Escape: () => demo.keepTyped()
   };
   const action = actions[event.key];
   if (!action) return;

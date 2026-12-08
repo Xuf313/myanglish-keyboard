@@ -27,13 +27,29 @@ test('arrow moves the highlight within the list', () => {
   assert.equal(demo.move(-5).highlight, 0);
 });
 
-test('punctuation inserts the candidate with the burmese mark', () => {
+test('period without choosing keeps the typing', () => {
   const demo = createDemoState(engine);
   demo.setInput('ny kg lah');
+  assert.equal(demo.punctuate('.').output, 'ny kg lah.');
+});
+
+test('period right after a chosen word is the burmese full stop', () => {
+  const demo = createDemoState(engine);
+  demo.setInput('ny kg lah');
+  demo.pick(0);
   assert.equal(demo.punctuate('.').output, 'နေကောင်းလား။');
 });
 
-test('tab keeps what was typed', () => {
+test('period after a space stays a period', () => {
+  const demo = createDemoState(engine);
+  demo.setInput('bite');
+  demo.pick(0);
+  demo.typeLiteral(' ');
+  assert.equal(demo.punctuate('.').output, 'ဗိုက် .');
+});
+
+
+test('escape keeps what was typed', () => {
   const demo = createDemoState(engine);
   demo.setInput('bite');
   assert.equal(demo.keepTyped().output, 'bite');

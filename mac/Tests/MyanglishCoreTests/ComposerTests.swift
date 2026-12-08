@@ -23,20 +23,7 @@ private let idle = ComposerState(committed: "", composition: "", candidates: [],
 @Test func optionDigitAfterLetterIsTyped() { let composer = makeComposer(); typeAll(composer, "m"); let state = composer.handleKey("Alt+2"); #expect(state.composition == "m2"); #expect(state.committed == "") }
 @Test func digitWhileComposingIsTyped() { let composer = makeComposer(); typeAll(composer, "nga "); let state = composer.handleKey("5"); #expect(state.composition == "nga 5"); #expect(state.committed == "") }
 @Test func optionDigitWithEmptyCompositionInsertsDigit() { let state = makeComposer().handleKey("Alt+1"); #expect(state.committed == "1"); #expect(!state.passThrough) }
-@Test func tabCommitsAsTyped() { let composer = makeComposer(); typeAll(composer, "bite"); #expect(composer.handleKey("Tab").committed == "bite") }
 @Test func tabWithEmptyCompositionPassesThrough() { #expect(makeComposer().handleKey("Tab").passThrough) }
-@Test func periodAddsBurmeseFullStop() { let composer = makeComposer(); typeAll(composer, "ny kg lah"); #expect(composer.handleKey(".").committed == "နေကောင်းလား။") }
-@Test func commaAddsBurmeseComma() { let composer = makeComposer(); typeAll(composer, "bite sr dl"); #expect(composer.handleKey(",").committed == "ဗိုက်ဆာတယ်၊") }
-
-@Test func escapeCancels() {
-    let composer = makeComposer()
-    typeAll(composer, "bite")
-    let state = composer.handleKey("Escape")
-    #expect(state.composition == "")
-    #expect(state.committed == "")
-    #expect(!state.passThrough)
-}
-
 @Test func backspaceEdits() { let composer = makeComposer(); typeAll(composer, "bite"); #expect(composer.handleKey("Backspace").composition == "bit") }
 @Test func backspaceWithEmptyCompositionPassesThrough() { #expect(makeComposer().handleKey("Backspace").passThrough) }
 
@@ -51,14 +38,6 @@ private let idle = ComposerState(committed: "", composition: "", candidates: [],
 @Test func spaceWithEmptyCompositionPassesThrough() { #expect(makeComposer().handleKey(" ").passThrough) }
 @Test func digitWithEmptyCompositionPassesThrough() { #expect(makeComposer().handleKey("3").passThrough) }
 
-@Test func otherPunctuationCommitsThenPassesThrough() {
-    let composer = makeComposer()
-    typeAll(composer, "ny kg lah")
-    let state = composer.handleKey("?")
-    #expect(state.committed == "နေကောင်းလား")
-    #expect(state.passThrough)
-}
-
 @Test func backslashWordStaysLatin() { let composer = makeComposer(); typeAll(composer, "\\Htet ny kg lah"); #expect(composer.handleKey("Enter").committed == "Htet နေကောင်းလား") }
 @Test func suggestionsStayWhileStartingNewWord() { #expect(!typeAll(makeComposer(), "ny k").candidates.isEmpty) }
 
@@ -72,28 +51,8 @@ func caretKeySwallowedWhileComposing(key: String) {
     #expect(!state.passThrough)
 }
 
-@Test func shortcutCommitsHighlightedThenPassesThrough() {
-    let composer = makeComposer()
-    typeAll(composer, "bite sr dl")
-    let state = composer.handleKey("Shortcut")
-    #expect(state.committed == "ဗိုက်ဆာတယ်")
-    #expect(state.passThrough)
-    #expect(state.composition == "")
-}
-
 @Test func shortcutWithEmptyCompositionPassesThrough() { #expect(makeComposer().handleKey("Shortcut").passThrough) }
 @Test func arrowLeftWithEmptyCompositionPassesThrough() { #expect(makeComposer().handleKey("ArrowLeft").passThrough) }
-
-@Test func flushCommitsHighlighted() {
-    let composer = makeComposer()
-    typeAll(composer, "bite")
-    _ = composer.handleKey("ArrowDown")
-    let state = composer.flush()
-    #expect(state.committed == sharedEngine.candidates(for: "bite")[1])
-    #expect(state.composition == "")
-    #expect(!state.passThrough)
-    #expect(!composer.isComposing)
-}
 
 @Test func flushWhenIdle() { #expect(makeComposer().flush() == idle) }
 
@@ -130,3 +89,14 @@ func namedNonShortcutKeyKeepsComposition(key: String) {
     #expect(composer.handleKey("x").composition == "x")
 }
 
+@Test func tabLeavesTypingAsTyped() { let composer = makeComposer(); typeAll(composer, "bite"); let state = composer.handleKey("Tab"); #expect(state.committed == "bite"); #expect(state.passThrough) }
+@Test func escapeKeepsTypingAsTyped() { let composer = makeComposer(); typeAll(composer, "bite"); let state = composer.handleKey("Escape"); #expect(state.committed == "bite"); #expect(state.composition == ""); #expect(!state.passThrough) }
+@Test func periodWithoutChoosingKeepsTyping() { let composer = makeComposer(); typeAll(composer, "ny kg lah"); let state = composer.handleKey("."); #expect(state.committed == "ny kg lah"); #expect(state.passThrough) }
+@Test func otherPunctuationKeepsTyping() { let composer = makeComposer(); typeAll(composer, "ny kg lah"); let state = composer.handleKey("?"); #expect(state.committed == "ny kg lah"); #expect(state.passThrough) }
+@Test func shortcutKeepsTyping() { let composer = makeComposer(); typeAll(composer, "bite sr dl"); let state = composer.handleKey("Shortcut"); #expect(state.committed == "bite sr dl"); #expect(state.passThrough) }
+@Test func periodRightAfterChosenWordIsBurmeseFullStop() { let composer = makeComposer(); typeAll(composer, "ny kg lah"); _ = composer.handleKey("Enter"); let state = composer.handleKey("."); #expect(state.committed == "။"); #expect(!state.passThrough) }
+@Test func commaRightAfterPickedWordIsBurmeseComma() { let composer = makeComposer(); typeAll(composer, "bite"); _ = composer.handleKey("1"); #expect(composer.handleKey(",").committed == "၊") }
+@Test func periodAfterTypingLeftAsTypedStaysPeriod() { let composer = makeComposer(); typeAll(composer, "bite"); _ = composer.handleKey("Tab"); #expect(composer.handleKey(".").passThrough) }
+@Test func periodAfterSpaceFollowingChosenWordStaysPeriod() { let composer = makeComposer(); typeAll(composer, "bite"); _ = composer.handleKey("Enter"); _ = composer.handleKey(" "); #expect(composer.handleKey(".").passThrough) }
+@Test func flushKeepsTypingAsTyped() { let composer = makeComposer(); typeAll(composer, "bite"); _ = composer.handleKey("ArrowDown"); let state = composer.flush(); #expect(state.committed == "bite"); #expect(state.composition == "") }
+@Test func pickByIndexChoosesThatCandidate() { let composer = makeComposer(); typeAll(composer, "bite"); #expect(composer.pick(1).committed == sharedEngine.candidates(for: "bite")[1]) }

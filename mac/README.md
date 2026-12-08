@@ -29,15 +29,15 @@ mac/release/uninstall.sh
 |---|---|---|
 | letters, `\`, `'` | add to underlined composition | start composition |
 | Space | stays in composition | space |
-| Enter | insert highlighted suggestion | Enter |
-| 1–5 right after a letter | insert that suggestion | digit |
+| Enter / click | choose highlighted (or clicked) suggestion | Enter |
+| 1–5 right after a letter | choose that suggestion | digit |
 | other digits | type into composition | digit |
 | Option + digit | type the digit | digit |
 | ↑ ↓ | move highlight | arrow |
-| Tab | insert exactly what was typed | Tab |
-| `.` `,` | insert highlighted + `။` / `၊` | `.` `,` |
+| anything else | keep what was typed, then the key | the key |
+| `.` `,` | keep what was typed, then the key | `။` / `၊` right after a chosen word, else `.` `,` |
 | other punctuation, ⌘/⌃ shortcuts | insert highlighted, then the key | the key |
-| Esc | cancel | Esc |
+| Esc | keep what was typed | Esc |
 | Caps Lock | handled by macOS; switching keyboards inserts the highlighted suggestion first | handled by macOS |
 | Backspace | edit composition | Backspace |
 | ← → Home End Delete PageUp PageDown | ignored | the key |

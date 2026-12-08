@@ -1,7 +1,7 @@
 const PICK_KEYS = ['1', '2', '3', '4', '5'];
 const LITERAL_DIGIT_KEY = /^Alt\+([0-9])$/;
 const ENDS_WITH_LETTER = /[A-Za-z]$/;
-const COMMIT_SUFFIX = { '.': '။', ',': '၊' };
+const BURMESE_MARKS = { '.': '။', ',': '၊' };
 const LITERAL_KEY = /^[A-Za-z0-9\\']$/;
 const SWALLOWED_KEYS = ['ArrowLeft', 'ArrowRight', 'Home', 'End', 'Delete', 'PageUp', 'PageDown'];
 
@@ -9,6 +9,7 @@ export function createComposer(engine) {
   let composition = '';
   let candidates = [];
   let highlight = 0;
+  let justChoseBurmese = false;
 
   function refresh() {
     candidates = composition.trim() === '' ? [] : engine.convert(composition).map(candidate => candidate.text);
@@ -19,19 +20,31 @@ export function createComposer(engine) {
     return { committed, composition, candidates: [...candidates], highlight, passThrough };
   }
 
-  function commit(text, passThrough = false) {
+  function commit(text, passThrough = false, chosen = false) {
     composition = '';
     refresh();
+    justChoseBurmese = chosen;
     return state(text, passThrough);
   }
 
-  function selected() {
-    return candidates[highlight] ?? composition;
+  function keepTyped(passThrough = false) {
+    return commit(composition, passThrough);
+  }
+
+  function pick(index) {
+    return index < candidates.length ? commit(candidates[index], false, true) : state();
+  }
+
+  function flush() {
+    return composition === '' ? state() : keepTyped();
   }
 
   function handleKey(key) {
     const literalDigit = LITERAL_DIGIT_KEY.exec(key);
     if (composition === '') {
+      const followsChoice = justChoseBurmese;
+      justChoseBurmese = false;
+      if (followsChoice && BURMESE_MARKS[key]) return state(BURMESE_MARKS[key]);
       if (literalDigit) return state(literalDigit[1]);
       if (LITERAL_KEY.test(key) && !/^[0-9]$/.test(key)) {
         composition = key;
@@ -46,8 +59,7 @@ export function createComposer(engine) {
       return state();
     }
     if (PICK_KEYS.includes(key) && ENDS_WITH_LETTER.test(composition)) {
-      const picked = candidates[PICK_KEYS.indexOf(key)];
-      return picked === undefined ? state() : commit(picked);
+      return pick(PICK_KEYS.indexOf(key));
     }
     if (LITERAL_KEY.test(key) || key === ' ') {
       composition += key;
@@ -56,9 +68,8 @@ export function createComposer(engine) {
     }
     if (SWALLOWED_KEYS.includes(key)) return state();
     switch (key) {
-      case 'Enter': return commit(selected());
-      case 'Tab': return commit(composition);
-      case 'Escape': return commit('');
+      case 'Enter': return candidates.length > 0 ? pick(highlight) : keepTyped();
+      case 'Escape': return keepTyped();
       case 'Backspace':
         composition = composition.slice(0, -1);
         refresh();
@@ -70,11 +81,10 @@ export function createComposer(engine) {
         highlight = Math.max(highlight - 1, 0);
         return state();
       default:
-        if (COMMIT_SUFFIX[key]) return commit(selected() + COMMIT_SUFFIX[key]);
-        if (key.length === 1 || key === 'Shortcut') return commit(selected(), true);
+        if (key.length === 1 || key === 'Shortcut' || key === 'Tab') return keepTyped(true);
         return state('', true);
     }
   }
 
-  return { handleKey };
+  return { handleKey, pick, flush };
 }

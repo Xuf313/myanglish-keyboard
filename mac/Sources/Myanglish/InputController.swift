@@ -45,6 +45,11 @@ final class InputController: IMKInputController {
         super.deactivateServer(sender)
     }
 
+    private func pickCandidate(_ index: Int) {
+        guard let composer, composer.isComposing, let client = self.client() as IMKTextInput? else { return }
+        apply(composer.pick(index), wasComposing: true, client: client)
+    }
+
     private func flush(client sender: Any!) {
         guard let composer, composer.isComposing else { return }
         guard let client = (sender as? IMKTextInput) ?? (self.client() as IMKTextInput?) else {
@@ -68,7 +73,9 @@ final class InputController: IMKInputController {
         if state.candidates.isEmpty || state.composition.isEmpty {
             CandidatePanel.shared.hide()
         } else {
-            CandidatePanel.shared.show(candidates: state.candidates, highlight: state.highlight, cursorRect: cursorRect(client: client))
+            CandidatePanel.shared.show(candidates: state.candidates, highlight: state.highlight, cursorRect: cursorRect(client: client)) { [weak self] index in
+                self?.pickCandidate(index)
+            }
         }
     }
 

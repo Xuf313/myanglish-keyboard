@@ -89,12 +89,11 @@ A web page (published as a private claude.ai artifact so it opens in any browser
   - Latin letters go into an underlined composition (inline, marked text).
   - Suggestion window appears under the cursor with numbered candidates, updated on every keystroke.
   - Space stays inside the composition (Myanglish uses spaces between syllables/words); it does not commit.
-  - Enter inserts the highlighted suggestion (best guess by default). A second Enter then reaches the app (e.g. sends a chat message).
+  - Typing stays as typed unless the user chooses a suggestion (changed 2026-12-09 at the user's request). Choosing: Enter (highlighted, best guess by default), 1–5 right after a letter, or a click. A second Enter then reaches the app (e.g. sends a chat message).
   - 1–5 typed right after a letter insert that suggestion; other digits type into the phrase (`nga 5 yauk`); Option+digit always types the digit (`m2`); arrow keys move the highlight (changed 2026-12-01 after user testing).
-  - Tab inserts exactly what was typed, unconverted.
-  - Punctuation commits the highlighted suggestion and adds the Burmese mark: `.` → ။, `,` → ၊.
+  - Anything else that ends the phrase (punctuation, Tab, Esc, shortcuts, clicking away) keeps what was typed in Latin letters. `.` and `,` typed right after a chosen word become ။ and ၊.
   - Space pressed when nothing is being composed inserts a normal space.
-  - Escape cancels the composition; Backspace edits it.
+  - Backspace edits the composition. The suggestion window is one compact horizontal row.
   - Caps Lock is left to macOS's own "switch to and from ABC" option; Myanglish does not watch it and asks for no Input Monitoring permission. If macOS leaves Myanglish out of that switch, the user switches from the menu bar (user's choice, 2026-12-01, replacing the earlier Input Monitoring watcher).
   - Digits typed when nothing is being composed pass through as ASCII digits (builder's call).
 

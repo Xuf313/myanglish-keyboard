@@ -5,52 +5,49 @@ final class CandidatePanel {
     static let shared = CandidatePanel()
 
     private let panel: NSPanel
-    private let rowStack: NSStackView
-    private let rowFont = NSFont.systemFont(ofSize: 16)
+    private let cellStack: NSStackView
+    private let wordFont = NSFont.systemFont(ofSize: 14)
+    private let numberFont = NSFont.monospacedDigitSystemFont(ofSize: 10, weight: .medium)
+    private var onPick: ((Int) -> Void)?
 
     private init() {
         panel = NSPanel(contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: true)
         panel.level = .popUpMenu
         panel.hidesOnDeactivate = false
+        panel.becomesKeyOnlyIfNeeded = true
         panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
         panel.isOpaque = false
         panel.backgroundColor = .clear
         panel.hasShadow = true
         let background = NSVisualEffectView()
-        background.material = .menu
+        background.material = .popover
         background.state = .active
         background.wantsLayer = true
-        background.layer?.cornerRadius = 6
+        background.layer?.cornerRadius = 7
         background.layer?.masksToBounds = true
-        rowStack = NSStackView()
-        rowStack.orientation = .vertical
-        rowStack.alignment = .leading
-        rowStack.spacing = 0
-        rowStack.edgeInsets = NSEdgeInsets(top: 4, left: 4, bottom: 4, right: 4)
-        rowStack.translatesAutoresizingMaskIntoConstraints = false
-        background.addSubview(rowStack)
+        cellStack = NSStackView()
+        cellStack.orientation = .horizontal
+        cellStack.alignment = .centerY
+        cellStack.spacing = 2
+        cellStack.edgeInsets = NSEdgeInsets(top: 3, left: 3, bottom: 3, right: 3)
+        cellStack.translatesAutoresizingMaskIntoConstraints = false
+        background.addSubview(cellStack)
         NSLayoutConstraint.activate([
-            rowStack.leadingAnchor.constraint(equalTo: background.leadingAnchor),
-            rowStack.trailingAnchor.constraint(equalTo: background.trailingAnchor),
-            rowStack.topAnchor.constraint(equalTo: background.topAnchor),
-            rowStack.bottomAnchor.constraint(equalTo: background.bottomAnchor)
+            cellStack.leadingAnchor.constraint(equalTo: background.leadingAnchor),
+            cellStack.trailingAnchor.constraint(equalTo: background.trailingAnchor),
+            cellStack.topAnchor.constraint(equalTo: background.topAnchor),
+            cellStack.bottomAnchor.constraint(equalTo: background.bottomAnchor)
         ])
         panel.contentView = background
     }
 
-    func show(candidates: [String], highlight: Int, cursorRect: NSRect) {
-        layoutRows(candidates.enumerated().map { "\($0.offset + 1)  \($0.element)" }, highlight: highlight, cursorRect: cursorRect)
-    }
-
-    private func layoutRows(_ texts: [String], highlight: Int, cursorRect: NSRect) {
-        rowStack.arrangedSubviews.forEach { $0.removeFromSuperview() }
-        for (index, text) in texts.enumerated() {
-            rowStack.addArrangedSubview(makeRow(text: text, isHighlighted: index == highlight))
+    func show(candidates: [String], highlight: Int, cursorRect: NSRect, onPick: @escaping (Int) -> Void) {
+        self.onPick = onPick
+        cellStack.arrangedSubviews.forEach { $0.removeFromSuperview() }
+        for (index, candidate) in candidates.enumerated() {
+            cellStack.addArrangedSubview(makeCell(number: index + 1, word: candidate, index: index, isHighlighted: index == highlight))
         }
-        for row in rowStack.arrangedSubviews {
-            row.widthAnchor.constraint(equalTo: rowStack.widthAnchor, constant: -8).isActive = true
-        }
-        let panelSize = rowStack.fittingSize
+        let panelSize = cellStack.fittingSize
         let screenFrame = screen(containing: cursorRect).visibleFrame
         let origin = PanelPlacement.origin(cursorRect: cursorRect, panelSize: panelSize, screenFrame: screenFrame)
         panel.setFrame(NSRect(origin: origin, size: panelSize), display: true)
@@ -58,29 +55,57 @@ final class CandidatePanel {
     }
 
     func hide() {
+        onPick = nil
         panel.orderOut(nil)
     }
 
-    private func makeRow(text: String, isHighlighted: Bool) -> NSView {
-        let label = NSTextField(labelWithString: text)
-        label.font = rowFont
-        label.textColor = isHighlighted ? .alternateSelectedControlTextColor : .labelColor
-        let row = NSView()
-        row.wantsLayer = true
-        row.layer?.cornerRadius = 4
-        row.layer?.backgroundColor = isHighlighted ? NSColor.selectedContentBackgroundColor.cgColor : NSColor.clear.cgColor
+    private func makeCell(number: Int, word: String, index: Int, isHighlighted: Bool) -> NSView {
+        let text = NSMutableAttributedString(string: "\(number) ", attributes: [.font: numberFont, .foregroundColor: NSColor.tertiaryLabelColor, .baselineOffset: 1])
+        text.append(NSAttributedString(string: word, attributes: [.font: wordFont, .foregroundColor: NSColor.labelColor]))
+        let label = NSTextField(labelWithAttributedString: text)
+        let cell = CandidateCell(index: index) { [weak self] pickedIndex in self?.onPick?(pickedIndex) }
+        cell.wantsLayer = true
+        cell.layer?.cornerRadius = 5
+        cell.layer?.backgroundColor = isHighlighted ? NSColor.controlAccentColor.withAlphaComponent(0.18).cgColor : NSColor.clear.cgColor
         label.translatesAutoresizingMaskIntoConstraints = false
-        row.addSubview(label)
+        cell.addSubview(label)
         NSLayoutConstraint.activate([
-            label.leadingAnchor.constraint(equalTo: row.leadingAnchor, constant: 8),
-            label.trailingAnchor.constraint(lessThanOrEqualTo: row.trailingAnchor, constant: -8),
-            label.topAnchor.constraint(equalTo: row.topAnchor, constant: 3),
-            label.bottomAnchor.constraint(equalTo: row.bottomAnchor, constant: -3)
+            label.leadingAnchor.constraint(equalTo: cell.leadingAnchor, constant: 7),
+            label.trailingAnchor.constraint(equalTo: cell.trailingAnchor, constant: -7),
+            label.topAnchor.constraint(equalTo: cell.topAnchor, constant: 1),
+            label.bottomAnchor.constraint(equalTo: cell.bottomAnchor, constant: -1)
         ])
-        return row
+        return cell
     }
 
     private func screen(containing rect: NSRect) -> NSScreen {
         NSScreen.screens.first { $0.frame.contains(rect.origin) } ?? NSScreen.main ?? NSScreen.screens[0]
+    }
+}
+
+private final class CandidateCell: NSView {
+    private let index: Int
+    private let onClick: (Int) -> Void
+
+    init(index: Int, onClick: @escaping (Int) -> Void) {
+        self.index = index
+        self.onClick = onClick
+        super.init(frame: .zero)
+    }
+
+    required init?(coder: NSCoder) {
+        nil
+    }
+
+    override func acceptsFirstMouse(for event: NSEvent?) -> Bool {
+        true
+    }
+
+    override func hitTest(_ point: NSPoint) -> NSView? {
+        frame.contains(point) ? self : nil
+    }
+
+    override func mouseDown(with event: NSEvent) {
+        onClick(index)
     }
 }

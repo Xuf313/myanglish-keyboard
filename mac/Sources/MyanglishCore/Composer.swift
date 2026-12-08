@@ -18,13 +18,14 @@ public struct ComposerState: Equatable {
 public final class Composer {
     private static let pickKeys = ["1", "2", "3", "4", "5"]
     private static let literalDigitPrefix = "Alt+"
-    private static let commitSuffix = [".": "။", ",": "၊"]
+    private static let burmeseMarks = [".": "။", ",": "၊"]
     private static let swallowedKeys: Set<String> = ["ArrowLeft", "ArrowRight", "Home", "End", "Delete", "PageUp", "PageDown"]
 
     private let source: CandidateSource
     private var composition = ""
     private var candidates: [String] = []
     private var highlight = 0
+    private var justChoseBurmese = false
 
     public init(source: CandidateSource) {
         self.source = source
@@ -35,6 +36,9 @@ public final class Composer {
     public func handleKey(_ key: String) -> ComposerState {
         let literalDigit = Self.literalDigit(in: key)
         if composition.isEmpty {
+            let followsChoice = justChoseBurmese
+            justChoseBurmese = false
+            if followsChoice, let mark = Self.burmeseMarks[key] { return state(committed: mark) }
             if let literalDigit { return state(committed: literalDigit) }
             if Self.isLiteral(key) && !Self.isDigit(key) {
                 composition = key
@@ -49,7 +53,7 @@ public final class Composer {
             return state()
         }
         if let pickIndex = Self.pickKeys.firstIndex(of: key), Self.endsWithLetter(composition) {
-            return pickIndex < candidates.count ? commit(candidates[pickIndex]) : state()
+            return pick(pickIndex)
         }
         if Self.isLiteral(key) || key == " " {
             composition += key
@@ -58,9 +62,8 @@ public final class Composer {
         }
         if Self.swallowedKeys.contains(key) { return state() }
         switch key {
-        case "Enter": return commit(selected)
-        case "Tab": return commit(composition)
-        case "Escape": return commit("")
+        case "Enter": return candidates.isEmpty ? keepTyped() : pick(highlight)
+        case "Escape": return keepTyped()
         case "Backspace":
             composition.removeLast()
             refresh()
@@ -72,14 +75,17 @@ public final class Composer {
             highlight = max(highlight - 1, 0)
             return state()
         default:
-            if let suffix = Self.commitSuffix[key] { return commit(selected + suffix) }
-            if key.count == 1 || key == "Shortcut" { return commit(selected, passThrough: true) }
+            if key.count == 1 || key == "Shortcut" || key == "Tab" { return keepTyped(passThrough: true) }
             return state(passThrough: true)
         }
     }
 
     public func flush() -> ComposerState {
-        isComposing ? commit(selected) : state()
+        isComposing ? keepTyped() : state()
+    }
+
+    public func pick(_ index: Int) -> ComposerState {
+        index < candidates.count ? commit(candidates[index], chosen: true) : state()
     }
 
     public func reset() {
@@ -87,8 +93,8 @@ public final class Composer {
         refresh()
     }
 
-    private var selected: String {
-        highlight < candidates.count ? candidates[highlight] : composition
+    private func keepTyped(passThrough: Bool = false) -> ComposerState {
+        commit(composition, passThrough: passThrough)
     }
 
     private func refresh() {
@@ -101,9 +107,10 @@ public final class Composer {
         ComposerState(committed: committed, composition: composition, candidates: candidates, highlight: highlight, passThrough: passThrough)
     }
 
-    private func commit(_ text: String, passThrough: Bool = false) -> ComposerState {
+    private func commit(_ text: String, passThrough: Bool = false, chosen: Bool = false) -> ComposerState {
         composition = ""
         refresh()
+        justChoseBurmese = chosen
         return state(committed: text, passThrough: passThrough)
     }
 

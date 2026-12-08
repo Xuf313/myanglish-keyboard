@@ -11,6 +11,7 @@ export function createDemoState(engine) {
   let input = '';
   let candidates = [];
   let highlight = 0;
+  let justChoseBurmese = false;
 
   const view = () => ({ output, input, candidates: [...candidates], highlight });
 
@@ -21,8 +22,9 @@ export function createDemoState(engine) {
     return view();
   }
 
-  function insert(text) {
+  function insert(text, chosen = false) {
     output += text;
+    justChoseBurmese = chosen;
     return setInput('');
   }
 
@@ -34,10 +36,11 @@ export function createDemoState(engine) {
       return view();
     },
     pick(index) {
-      return index < candidates.length ? insert(candidates[index]) : view();
+      return index < candidates.length ? insert(candidates[index], true) : view();
     },
     punctuate(mark) {
-      return insert((candidates[highlight] ?? input) + BURMESE_MARKS[mark]);
+      if (input.trim() !== '') return insert(input + mark);
+      return insert(justChoseBurmese ? BURMESE_MARKS[mark] : mark);
     },
     keepTyped() {
       return insert(input);

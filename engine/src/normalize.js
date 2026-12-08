@@ -38,8 +38,14 @@ function collapseDoubles(word) {
   return word.replace(/([a-z])\1+/g, '$1');
 }
 
+const DOUBLED_VOWELS = [[/ee/g, 'i'], [/oo/g, 'u']];
+
+function collapseWithVowels(word) {
+  return collapseDoubles(DOUBLED_VOWELS.reduce((current, [pattern, replacement]) => current.replace(pattern, replacement), word));
+}
+
 function canonical(word) {
-  return VARIANT_RULES.reduce((current, [pattern, replacement]) => current.replace(pattern, replacement), collapseDoubles(word));
+  return VARIANT_RULES.reduce((current, [pattern, replacement]) => current.replace(pattern, replacement), collapseWithVowels(word));
 }
 
 function expandShorthand(word) {
@@ -56,7 +62,7 @@ export function normalizeToken(token) {
   const add = key => { if (key && !keys.includes(key)) keys.push(key); };
   const lower = token.toLowerCase();
   add(lower);
-  const collapsed = collapseDoubles(lower);
+  const collapsed = collapseWithVowels(lower);
   for (const form of [lower, collapsed]) {
     add(form);
     for (const expansion of expandShorthand(form)) add(expansion);

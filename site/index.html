@@ -84,13 +84,24 @@ kbd { font: 500 0.82rem/1 var(--font-mono); padding: 0.2em 0.45em; border: 1px s
 .compose label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; }
 .compose input { width: 100%; font: 500 1.25rem/1.3 var(--font-mono); color: var(--ink); background: var(--ground); border: 1.5px solid var(--line); border-radius: 10px; padding: 12px 14px; text-decoration: underline; text-decoration-color: var(--saffron); text-underline-offset: 5px; }
 .compose input:focus { border-color: var(--jade); outline: none; }
-.candidates { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; min-height: 12.5rem; align-content: start; }
-.candidate { width: 100%; display: flex; align-items: center; gap: 14px; padding: 6px 12px; border: 0; border-radius: 9px; background: transparent; color: var(--ink); text-align: left; cursor: pointer; font: inherit; }
-.candidate .number { font: 500 0.85rem/1 var(--font-mono); color: var(--muted); width: 1ch; }
-.candidate .text { font: 400 1.25rem/1.9 var(--font-burmese); }
-.candidate:hover { background: var(--jade-soft); }
-.candidate.is-highlighted { background: var(--jade); color: var(--ground); }
-.candidate.is-highlighted .number { color: inherit; opacity: 0.8; }
+.candidates { list-style: none; margin: 0; padding: 4px; display: flex; flex-wrap: wrap; gap: 2px; min-height: 2.9rem; align-items: center; border: 1px solid var(--line); border-radius: 10px; background: var(--ground); }
+.candidate { display: inline-flex; align-items: baseline; gap: 5px; padding: 1px 9px; border: 0; border-radius: 7px; background: transparent; color: var(--ink); cursor: pointer; font: inherit; }
+.candidate .number { font: 500 0.68rem/1 var(--font-mono); color: var(--muted); }
+.candidate .text { font: 400 1.02rem/1.9 var(--font-burmese); }
+.candidate:hover { background: var(--surface); }
+.candidate.is-highlighted { background: var(--jade-soft); }
+.candidate.is-highlighted .text { color: var(--jade); }
+.guide { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 28px; }
+.guide-block { display: grid; gap: 12px; align-content: start; min-width: 0; }
+.guide-block h3 { font-size: 1.1rem; }
+.guide-wide { grid-column: 1 / -1; }
+.guide-scroll { overflow-x: auto; }
+.guide-table { width: 100%; border-collapse: collapse; }
+.guide-table th, .guide-table td { text-align: left; padding: 7px 12px; border-bottom: 1px solid var(--line); vertical-align: baseline; }
+.guide-table th { font: 600 0.72rem/1 var(--font-body); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.guide-table td.my { font-size: 1.15rem; white-space: nowrap; }
+.guide-table td:first-child { white-space: nowrap; }
+.shortcuts { display: flex; flex-wrap: wrap; gap: 8px; }
 .hints { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
 .status { font-size: 0.85rem; color: var(--saffron); }
 
@@ -147,6 +158,7 @@ kbd { font: 500 0.82rem/1 var(--font-mono); padding: 0.2em 0.45em; border: 1px s
     <a class="wordmark" href="#top"><span class="seal" aria-hidden="true">မ</span>Myanglish</a>
     <nav aria-label="Sections">
       <a href="#install">Install</a>
+      <a href="#spelling">Spelling</a>
       <a href="#keys">Keys</a>
       <a href="https://github.com/Xuf313/myanglish-keyboard">GitHub</a>
     </nav>
@@ -184,7 +196,7 @@ kbd { font: 500 0.82rem/1 var(--font-mono); padding: 0.2em 0.45em; border: 1px s
             <li><button class="candidate" type="button" tabindex="-1"><span class="number">3</span><span class="text">ဗိုက်စားတယ်</span></button></li>
           </ol>
           <p class="status" id="demo-status">Loading the dictionary…</p>
-          <p class="hints"><span><kbd>Enter</kbd> insert</span><span><kbd>1</kbd>–<kbd>5</kbd> pick</span><span><kbd>↑</kbd><kbd>↓</kbd> choose</span><span><kbd>.</kbd> adds ။</span><span><kbd>Tab</kbd> keep as typed</span></p>
+          <p class="hints"><span><kbd>Enter</kbd> or <kbd>1</kbd>–<kbd>5</kbd> or click: choose</span><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span>Don't choose and it stays as typed</span></p>
         </div>
       </div>
     </div>
@@ -216,6 +228,112 @@ kbd { font: 500 0.82rem/1 var(--font-mono); padding: 0.2em 0.45em; border: 1px s
           <div class="pieces"><span class="piece"><b>br</b><span>ဘာ</span></span><span class="piece"><b>srr</b><span>စား</span></span><span class="piece"><b>ma</b><span>မ</span></span><span class="piece"><b>ll</b><span>လဲ</span></span></div>
           <p class="gloss">What shall we eat?</p>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band" id="spelling" aria-labelledby="spelling-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Spelling guide</p>
+        <h2 id="spelling-title">Type the sound you hear.</h2>
+        <p>Spell each syllable the way it sounds: a starting sound, then a vowel or ending. You don't type tones. Where a sound has several spellings, the suggestions offer each one, best guess first.</p>
+      </div>
+      <div class="guide">
+        <div class="guide-block">
+          <h3>Starting sounds</h3>
+          <div class="guide-scroll"><table class="guide-table">
+            <thead><tr><th scope="col">Type</th><th scope="col">Burmese</th><th scope="col">Example</th></tr></thead>
+            <tbody>
+              <tr><td><code>k</code></td><td class="my">က</td><td><code>ko</code> <span class="my">ကို</span></td></tr>
+              <tr><td><code>kh</code></td><td class="my">ခ</td><td><code>khaw</code> <span class="my">ခေါ်</span></td></tr>
+              <tr><td><code>g</code></td><td class="my">ဂ · က</td><td><code>gita</code> <span class="my">ဂီတ</span></td></tr>
+              <tr><td><code>ng</code></td><td class="my">င</td><td><code>ngar</code> <span class="my">ငါ</span></td></tr>
+              <tr><td><code>s</code></td><td class="my">စ · ဆ</td><td><code>sate</code> <span class="my">စိတ်</span></td></tr>
+              <tr><td><code>hs</code></td><td class="my">ဆ</td><td><code>hsay</code> <span class="my">ဆေး</span></td></tr>
+              <tr><td><code>z</code></td><td class="my">ဇ · ဈ</td><td><code>zay</code> <span class="my">ဈေး</span></td></tr>
+              <tr><td><code>ny</code></td><td class="my">ည</td><td><code>nyi</code> <span class="my">ညီ</span></td></tr>
+              <tr><td><code>t</code></td><td class="my">တ</td><td><code>tit</code> <span class="my">တစ်</span></td></tr>
+              <tr><td><code>ht</code></td><td class="my">ထ</td><td><code>htaing</code> <span class="my">ထိုင်</span></td></tr>
+              <tr><td><code>d</code></td><td class="my">ဒ</td><td><code>dar</code> <span class="my">ဒါ</span></td></tr>
+              <tr><td><code>n</code></td><td class="my">န</td><td><code>nay</code> <span class="my">နေ</span></td></tr>
+              <tr><td><code>p</code></td><td class="my">ပ</td><td><code>pay</code> <span class="my">ပေး</span></td></tr>
+              <tr><td><code>ph</code> · <code>f</code></td><td class="my">ဖ</td><td><code>phoh</code> <span class="my">ဖို့</span></td></tr>
+              <tr><td><code>b</code></td><td class="my">ဗ · ဘ</td><td><code>bite</code> <span class="my">ဗိုက်</span>, <code>buu</code> <span class="my">ဘူး</span></td></tr>
+              <tr><td><code>m</code></td><td class="my">မ</td><td><code>ma</code> <span class="my">မ</span></td></tr>
+              <tr><td><code>y</code> · <code>r</code></td><td class="my">ယ · ရ</td><td><code>yin</code> <span class="my">ရင်</span></td></tr>
+              <tr><td><code>l</code></td><td class="my">လ</td><td><code>lar</code> <span class="my">လား</span></td></tr>
+              <tr><td><code>w</code></td><td class="my">ဝ</td><td><code>wann</code> <span class="my">ဝမ်း</span></td></tr>
+              <tr><td><code>th</code></td><td class="my">သ</td><td><code>thu</code> <span class="my">သူ</span></td></tr>
+              <tr><td><code>h</code></td><td class="my">ဟ</td><td><code>hote</code> <span class="my">ဟုတ်</span></td></tr>
+              <tr><td>vowel first</td><td class="my">အ</td><td><code>ain</code> <span class="my">အိမ်</span>, <code>a ko</code> <span class="my">အကို</span></td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div class="guide-block">
+          <h3>Joined sounds</h3>
+          <div class="guide-scroll"><table class="guide-table">
+            <thead><tr><th scope="col">Type</th><th scope="col">Burmese</th><th scope="col">Example</th></tr></thead>
+            <tbody>
+              <tr><td><code>ky</code></td><td class="my">ကျ · ကြ</td><td><code>gyi</code> <span class="my">ကြီး</span></td></tr>
+              <tr><td><code>ch</code></td><td class="my">ချ · ခြ</td><td><code>chit</code> <span class="my">ချစ်</span></td></tr>
+              <tr><td><code>gy</code> · <code>j</code></td><td class="my">ဂျ · ကျ</td><td><code>gyi</code> <span class="my">ကြီး</span></td></tr>
+              <tr><td><code>sh</code></td><td class="my">ရှ · လျှ</td><td><code>shi</code> <span class="my">ရှိ</span></td></tr>
+              <tr><td><code>my</code> · <code>py</code></td><td class="my">မြ · ပြ</td><td><code>pyaw</code> <span class="my">ပြော</span></td></tr>
+              <tr><td><code>hm</code> · <code>mh</code></td><td class="my">မှ</td><td><code>hmar</code> <span class="my">မှာ</span></td></tr>
+              <tr><td><code>hn</code> · <code>nh</code></td><td class="my">နှ</td><td><code>hnit</code> <span class="my">နှစ်</span></td></tr>
+              <tr><td><code>hl</code> · <code>lh</code></td><td class="my">လှ</td><td><code>hla</code> <span class="my">လှ</span></td></tr>
+              <tr><td><code>w</code> after a sound</td><td class="my">◌ွ</td><td><code>thwar</code> <span class="my">သွား</span></td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div class="guide-block guide-wide">
+          <h3>Vowels and endings</h3>
+          <div class="guide-scroll"><table class="guide-table">
+            <thead><tr><th scope="col">Type</th><th scope="col">Burmese</th><th scope="col">Example</th></tr></thead>
+            <tbody>
+              <tr><td><code>a</code></td><td class="my">◌ · ◌ာ</td><td><code>ma</code> <span class="my">မ</span></td></tr>
+              <tr><td><code>ar</code> · <code>ah</code> · <code>r</code></td><td class="my">◌ာ · ◌ား</td><td><code>lar</code> <span class="my">လား</span>, <code>br</code> <span class="my">ဘာ</span></td></tr>
+              <tr><td><code>ay</code> · <code>ei</code></td><td class="my">◌ေ · ◌ေး · ◌ေ့</td><td><code>nay</code> <span class="my">နေ</span>, <code>lay</code> <span class="my">လေး</span></td></tr>
+              <tr><td><code>el</code> · <code>ae</code> · <code>l</code></td><td class="my">◌ဲ · ◌ယ်</td><td><code>lel</code> <span class="my">လဲ</span>, <code>tal</code> <span class="my">တယ်</span></td></tr>
+              <tr><td><code>i</code> · <code>ee</code></td><td class="my">◌ီ · ◌ီး · ◌ိ</td><td><code>nyi</code> <span class="my">ညီ</span>, <code>mee</code> <span class="my">မီး</span></td></tr>
+              <tr><td><code>u</code> · <code>oo</code></td><td class="my">◌ူ · ◌ူး · ◌ု</td><td><code>thu</code> <span class="my">သူ</span>, <code>buu</code> <span class="my">ဘူး</span></td></tr>
+              <tr><td><code>o</code> · <code>oh</code> · <code>oe</code></td><td class="my">◌ို · ◌ိုး · ◌ို့</td><td><code>ko</code> <span class="my">ကို</span>, <code>phoh</code> <span class="my">ဖို့</span></td></tr>
+              <tr><td><code>aw</code> · <code>or</code></td><td class="my">◌ော် · ◌ော · ◌ော့</td><td><code>naw</code> <span class="my">နော်</span>, <code>tot</code> <span class="my">တော့</span></td></tr>
+              <tr><td><code>an</code> · <code>ann</code></td><td class="my">◌န် · ◌မ် · ◌ံ · ◌န်း</td><td><code>myan</code> <span class="my">မြန်</span></td></tr>
+              <tr><td><code>in</code> · <code>int</code></td><td class="my">◌င် · ◌င်း · ◌င့်</td><td><code>yin</code> <span class="my">ရင်</span>, <code>phwint</code> <span class="my">ဖွင့်</span></td></tr>
+              <tr><td><code>ain</code> · <code>ein</code></td><td class="my">◌ိန် · ◌ိမ်</td><td><code>ain</code> <span class="my">အိမ်</span></td></tr>
+              <tr><td><code>one</code> · <code>ohn</code></td><td class="my">◌ုန် · ◌ုန်း · ◌ုံ · ◌ုံး</td><td><code>sone</code> <span class="my">ဆုံး</span>, <code>kone</code> <span class="my">ကုန်</span></td></tr>
+              <tr><td><code>aung</code> · <code>g</code></td><td class="my">◌ောင် · ◌ောင်း</td><td><code>kaung</code> / <code>kg</code> <span class="my">ကောင်း</span></td></tr>
+              <tr><td><code>ine</code> · <code>ai</code></td><td class="my">◌ိုင် · ◌ိုင်း</td><td><code>htaing</code> <span class="my">ထိုင်</span></td></tr>
+              <tr><td><code>ite</code></td><td class="my">◌ိုက်</td><td><code>bite</code> <span class="my">ဗိုက်</span></td></tr>
+              <tr><td><code>ate</code> · <code>eik</code></td><td class="my">◌ိတ် · ◌ိပ်</td><td><code>sate</code> <span class="my">စိတ်</span></td></tr>
+              <tr><td><code>et</code> · <code>at</code></td><td class="my">◌က် · ◌တ် · ◌ပ်</td><td><code>tet</code> <span class="my">တက်</span></td></tr>
+              <tr><td><code>it</code></td><td class="my">◌စ်</td><td><code>tit</code> <span class="my">တစ်</span></td></tr>
+              <tr><td><code>out</code> · <code>auk</code></td><td class="my">◌ောက်</td><td><code>nout</code> <span class="my">နောက်</span></td></tr>
+              <tr><td><code>ote</code> · <code>oke</code></td><td class="my">◌ုတ် · ◌ုပ်</td><td><code>lote</code> <span class="my">လုပ်</span>, <code>hote</code> <span class="my">ဟုတ်</span></td></tr>
+              <tr><td><code>un</code> · <code>wan</code></td><td class="my">◌ွန် · ◌ွမ်း</td><td><code>lwan</code> <span class="my">လွမ်း</span></td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div class="guide-block guide-wide">
+          <h3>Chat shortcuts</h3>
+          <p class="shortcuts">
+            <span class="piece"><b>ny</b><span>နေ</span></span>
+            <span class="piece"><b>kg</b><span>ကောင်း</span></span>
+            <span class="piece"><b>dl · tl</b><span>တယ်</span></span>
+            <span class="piece"><b>ll</b><span>လဲ</span></span>
+            <span class="piece"><b>ml</b><span>မယ်</span></span>
+            <span class="piece"><b>br</b><span>ဘာ</span></span>
+            <span class="piece"><b>pr</b><span>ပါ</span></span>
+            <span class="piece"><b>sr</b><span>စား · ဆာ</span></span>
+            <span class="piece"><b>lah · lr</b><span>လား</span></span>
+            <span class="piece"><b>bu</b><span>ဘူး</span></span>
+            <span class="piece"><b>b · p</b><span>ပြီ</span></span>
+            <span class="piece"><b>p b</b><span>ပြီးပြီ</span></span>
+            <span class="piece"><b>tok · tot</b><span>တော့</span></span>
+          </p>
+        </div>
       </div>
     </div>
   </section>
@@ -267,14 +385,14 @@ kbd { font: 500 0.82rem/1 var(--font-mono); padding: 0.2em 0.45em; border: 1px s
           <thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead>
           <tbody>
             <tr><td><kbd>Space</kbd></td><td>Keeps composing; spaces between words are fine.</td></tr>
-            <tr><td><kbd>Enter</kbd></td><td>Inserts the highlighted suggestion. Press again to send.</td></tr>
-            <tr><td><kbd>1</kbd>–<kbd>5</kbd></td><td>Right after a letter, inserts that suggestion. After a space, types the number (<code>nga 5 yauk</code>).</td></tr>
+            <tr><td><kbd>Enter</kbd></td><td>Chooses the highlighted suggestion. Press again to send.</td></tr>
+            <tr><td><kbd>1</kbd>–<kbd>5</kbd> or a click</td><td>Right after a letter, chooses that suggestion. After a space, types the number (<code>nga 5 yauk</code>).</td></tr>
             <tr><td><kbd>⌥</kbd> + digit</td><td>Always types the digit (<code>m2</code>).</td></tr>
             <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Moves the highlight.</td></tr>
-            <tr><td><kbd>.</kbd> <kbd>,</kbd></td><td>Inserts the suggestion with <span class="my">။</span> or <span class="my">၊</span>.</td></tr>
-            <tr><td><kbd>Tab</kbd></td><td>Inserts exactly what you typed.</td></tr>
+            <tr><td><kbd>.</kbd> <kbd>,</kbd></td><td>Right after a word you chose, become <span class="my">။</span> and <span class="my">၊</span>.</td></tr>
+            <tr><td>Anything else</td><td>If you don't choose a suggestion, what you typed stays in English letters.</td></tr>
             <tr><td><kbd>\</kbd>word</td><td>Keeps that word in English letters (<code>\Htet ny kg lah</code>).</td></tr>
-            <tr><td><kbd>Esc</kbd></td><td>Cancels.</td></tr>
+            <tr><td><kbd>Esc</kbd></td><td>Closes the suggestions and keeps what you typed.</td></tr>
           </tbody>
         </table>
       </div>

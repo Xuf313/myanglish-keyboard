@@ -28,14 +28,14 @@ Type Myanglish; suggestions appear under the cursor.
 | Key | Does |
 |---|---|
 | Space | keeps composing (spaces between words are fine) |
-| Enter | inserts the highlighted suggestion |
-| 1–5 right after a letter | inserts that suggestion |
+| Enter / click | chooses the highlighted (or clicked) suggestion |
+| 1–5 right after a letter | chooses that suggestion |
 | digits after a space or digit | type the digit (`nga 5 yauk`) |
 | Option + digit | always types the digit (`m2`) |
 | ↑ ↓ | moves the highlight |
-| Tab | inserts exactly what you typed |
-| `.` `,` | inserts the suggestion plus `။` / `၊` |
-| Esc | cancels |
+| anything else | if you don't choose, what you typed stays in English letters |
+| `.` `,` | right after a word you chose, become `။` / `၊` |
+| Esc | closes the suggestions, keeps what you typed |
 | Caps Lock | handled by macOS (see step 2 above) |
 | Ctrl + Space | switches between your last two keyboards, Myanglish included |
 | `\word` | keeps that word in English letters |
