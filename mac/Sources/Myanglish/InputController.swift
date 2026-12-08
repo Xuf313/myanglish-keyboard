@@ -89,6 +89,8 @@ final class InputController: IMKInputController {
             case .replaceTyped(let text):
                 guard let typedStart else { continue }
                 client.insertText(text, replacementRange: NSRange(location: typedStart, length: typedBefore.utf16.count))
+            case .letAppHandleKey:
+                break
             }
         }
         if state.composition.isEmpty {

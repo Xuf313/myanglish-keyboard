@@ -17,16 +17,12 @@ private func state(committed: String = "", composition: String = "", passThrough
     #expect(InlinePlanner.edits(typedBefore: "bite", key: " ", state: state(composition: "bite ")) == [.insert(" ")])
 }
 
-@Test func backspaceRewritesTheTypedWordItself() {
-    #expect(InlinePlanner.edits(typedBefore: "bite", key: "Backspace", state: state(composition: "bit")) == [.replaceTyped("bit")])
+@Test func backspaceIsLeftToTheApp() {
+    #expect(InlinePlanner.edits(typedBefore: "bite", key: "Backspace", state: state(composition: "bit")) == [.letAppHandleKey])
 }
 
-@Test func backspaceOnLastLetterDeletesItItself() {
-    #expect(InlinePlanner.edits(typedBefore: "b", key: "Backspace", state: state()) == [.replaceTyped("")])
-}
-
-@Test func backspaceNeverGoesToTheAppWhileTyping() {
-    #expect(!InlinePlanner.keyGoesToApp(edits: [.replaceTyped("bit")], state: state(composition: "bit")))
+@Test func backspaceOnLastLetterIsLeftToTheApp() {
+    #expect(InlinePlanner.edits(typedBefore: "b", key: "Backspace", state: state()) == [.letAppHandleKey])
 }
 
 @Test func choosingBurmeseReplacesTheTypedText() {
@@ -49,7 +45,8 @@ private func state(committed: String = "", composition: String = "", passThrough
     #expect(InlinePlanner.edits(typedBefore: "", key: "Enter", state: state(passThrough: true)).isEmpty)
 }
 
-@Test func appGetsTheKeyOnlyOnPassThrough() {
+@Test func appKeepsKeyWhenPlannerLetsAppHandleIt() {
+    #expect(InlinePlanner.keyGoesToApp(edits: [.letAppHandleKey], state: state()))
     #expect(InlinePlanner.keyGoesToApp(edits: [], state: state(passThrough: true)))
     #expect(!InlinePlanner.keyGoesToApp(edits: [.insert("b")], state: state(composition: "b")))
 }
