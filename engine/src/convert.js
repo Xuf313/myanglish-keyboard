@@ -12,6 +12,7 @@ const BIGRAM_SCALE = 50;
 const MIN_SPLIT_PIECE = 2;
 const SCORE_PRECISION = 1e6;
 const BURMESE_LETTER = /[\u1000-\u109F]/;
+const CONTEXT_WORDS = 3;
 
 function compareRanked([, first], [, second]) {
   return Math.round(second.logScore * SCORE_PRECISION) - Math.round(first.logScore * SCORE_PRECISION);
@@ -130,15 +131,35 @@ export function createConverter({ lexicon, rules, isEnglishWord = () => false })
     return kinds.includes('english') && !kinds.includes('myanglish');
   }
 
-  function convert(input, { previous = '' } = {}) {
+  function convert(input, { history = [] } = {}) {
     const tokens = tokenize(input);
     if (tokens.length === 0) return [];
     if (isEnglishPhrase(tokens)) return [];
-    const previousText = previous.trim();
-    if (BURMESE_LETTER.test(previousText)) return convertTokens(tokens, { text: previousText, latin: false });
-    const previousToken = tokenize(previousText).at(-1);
-    if (previousToken && isEnglishPhrase([previousToken, ...tokens])) return [];
-    return convertTokens(tokens);
+    const last = history.at(-1);
+    if (!last || !BURMESE_LETTER.test(last.chosen)) {
+      const previousToken = last ? tokenize(last.chosen).at(-1) : undefined;
+      if (previousToken && isEnglishPhrase([previousToken, ...tokens])) return [];
+      return convertTokens(tokens);
+    }
+    const own = convertTokens(tokens, { text: last.chosen, latin: false });
+    const merged = new Map();
+    for (const candidate of [...continuations(input, history), ...own]) {
+      if (!merged.has(candidate.text)) merged.set(candidate.text, candidate);
+    }
+    return [...merged.values()].slice(0, MAX_CANDIDATES);
+  }
+
+  function continuations(input, history) {
+    for (let count = Math.min(CONTEXT_WORDS, history.length); count >= 1; count--) {
+      const recent = history.slice(-count);
+      if (!recent.every(word => BURMESE_LETTER.test(word.chosen))) continue;
+      const chosenSoFar = recent.map(word => word.chosen).join('');
+      const found = convert([...recent.map(word => word.typed), input].join(' '))
+        .filter(candidate => candidate.text.startsWith(chosenSoFar) && BURMESE_LETTER.test(candidate.text.slice(chosenSoFar.length)))
+        .map(candidate => ({ ...candidate, text: candidate.text.slice(chosenSoFar.length), source: 'context' }));
+      if (found.length > 0) return found;
+    }
+    return [];
   }
 
   function convertTokens(tokens, previousPiece = null) {

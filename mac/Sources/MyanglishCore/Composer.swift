@@ -20,6 +20,7 @@ public final class Composer {
     private static let literalDigitPrefix = "Alt+"
     private static let burmeseMarks = [".": "။", ",": "၊"]
     private static let endsTypingKeys: Set<String> = ["Shortcut", "Tab", "Escape"]
+    private static let historyWords = 3
     private static let swallowedKeys: Set<String> = ["Home", "End", "Delete", "PageUp", "PageDown"]
 
     private let source: CandidateSource
@@ -27,7 +28,7 @@ public final class Composer {
     private var candidates: [String] = []
     private var highlight = 0
     private var justChoseBurmese = false
-    private var previousWord = ""
+    private var history: [TypedWord] = []
     private var startedAfterBurmese = false
 
     public init(source: CandidateSource) {
@@ -48,7 +49,7 @@ public final class Composer {
                 refresh()
                 return state()
             }
-            previousWord = ""
+            history = []
             if followsChoice, let mark = Self.burmeseMarks[key] { return state(committed: mark) }
             if let literalDigit { return state(committed: literalDigit) }
             return state(passThrough: true)
@@ -89,7 +90,7 @@ public final class Composer {
 
     public func flush() -> ComposerState {
         let result = isComposing ? keepTyped() : state()
-        previousWord = ""
+        history = []
         return result
     }
 
@@ -99,7 +100,7 @@ public final class Composer {
 
     public func reset() {
         composition = ""
-        previousWord = ""
+        history = []
         refresh()
     }
 
@@ -109,7 +110,7 @@ public final class Composer {
 
     private func endWord(passThrough: Bool) -> ComposerState {
         let result = keepTyped(passThrough: passThrough)
-        previousWord = ""
+        history = []
         return result
     }
 
@@ -120,7 +121,7 @@ public final class Composer {
     }
 
     private func refresh() {
-        candidates = composition.isEmpty ? [] : source.candidates(for: composition, previous: previousWord)
+        candidates = composition.isEmpty ? [] : source.candidates(for: composition, history: history)
         highlight = 0
     }
 
@@ -129,8 +130,8 @@ public final class Composer {
     }
 
     private func commit(_ text: String, passThrough: Bool = false, chosen: Bool = false) -> ComposerState {
+        history = Array((history + [TypedWord(typed: composition, chosen: text.trimmingCharacters(in: .whitespaces))]).suffix(Self.historyWords))
         composition = ""
-        previousWord = text.trimmingCharacters(in: .whitespaces)
         refresh()
         justChoseBurmese = chosen
         return state(committed: text, passThrough: passThrough)

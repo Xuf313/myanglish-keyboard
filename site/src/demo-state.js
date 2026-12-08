@@ -2,6 +2,7 @@ const PICK_KEYS = ['1', '2', '3', '4', '5'];
 const ENDS_WITH_LETTER = /[A-Za-z]$/;
 const BURMESE_MARKS = { '.': '။', ',': '၊' };
 const BURMESE_LETTER = /[\u1000-\u109F]/;
+const HISTORY_WORDS = 3;
 
 export function pickIndexFor(key, input) {
   return PICK_KEYS.includes(key) && ENDS_WITH_LETTER.test(input) ? PICK_KEYS.indexOf(key) : -1;
@@ -13,13 +14,13 @@ export function createDemoState(engine) {
   let candidates = [];
   let highlight = 0;
   let justChoseBurmese = false;
-  let previous = '';
+  let history = [];
 
   const view = () => ({ output, input, candidates: [...candidates], highlight });
 
   function setInput(text) {
     input = text;
-    candidates = text.trim() === '' ? [] : engine.convert(text, { previous }).map(candidate => candidate.text);
+    candidates = text.trim() === '' ? [] : engine.convert(text, { history }).map(candidate => candidate.text);
     highlight = 0;
     return view();
   }
@@ -27,7 +28,7 @@ export function createDemoState(engine) {
   function insert(text, chosen = false, word = text) {
     output += text;
     justChoseBurmese = chosen;
-    previous = word.trim();
+    history = word === null ? [] : [...history, { typed: input.trim(), chosen: word.trim() }].slice(-HISTORY_WORDS);
     return setInput('');
   }
 
@@ -55,17 +56,19 @@ export function createDemoState(engine) {
     },
     punctuate(mark) {
       const text = input.trim() !== '' ? input + mark : justChoseBurmese ? BURMESE_MARKS[mark] : mark;
-      return insert(text, false, '');
+      return insert(text, false, null);
     },
     keepTyped() {
       return insert(input);
     },
     typeLiteral(text) {
-      return insert(text, false, previous);
+      output += text;
+      justChoseBurmese = false;
+      return setInput('');
     },
     clearOutput() {
       output = '';
-      previous = '';
+      history = [];
       return view();
     }
   };

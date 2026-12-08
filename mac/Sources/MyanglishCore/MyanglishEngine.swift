@@ -1,12 +1,22 @@
 import Foundation
 import JavaScriptCore
 
+public struct TypedWord: Equatable {
+    public let typed: String
+    public let chosen: String
+
+    public init(typed: String, chosen: String) {
+        self.typed = typed
+        self.chosen = chosen
+    }
+}
+
 public protocol CandidateSource: AnyObject {
-    func candidates(for input: String, previous: String) -> [String]
+    func candidates(for input: String, history: [TypedWord]) -> [String]
 }
 
 public extension CandidateSource {
-    func candidates(for input: String) -> [String] { candidates(for: input, previous: "") }
+    func candidates(for input: String) -> [String] { candidates(for: input, history: []) }
 }
 
 public enum EngineError: Error {
@@ -49,9 +59,10 @@ public final class MyanglishEngine: CandidateSource {
         context.exceptionHandler = { [weak self] _, exception in self?.lastException = exception?.toString() }
     }
 
-    public func candidates(for input: String, previous: String) -> [String] {
+    public func candidates(for input: String, history: [TypedWord]) -> [String] {
         lastException = nil
-        guard let result = engine.invokeMethod("convert", withArguments: [input, ["previous": previous]]), lastException == nil,
+        let options = ["history": history.map { ["typed": $0.typed, "chosen": $0.chosen] }]
+        guard let result = engine.invokeMethod("convert", withArguments: [input, options]), lastException == nil,
               let rows = result.toArray() as? [[String: Any]] else {
             if let lastException { NSLog("Myanglish convert failed: %@", lastException) }
             return []

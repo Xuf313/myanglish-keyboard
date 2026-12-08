@@ -61,3 +61,4 @@ test('period after an english word stays a period', () => { typeAll(composer, 'h
 test('space does not extend the word', () => { typeAll(composer, 'hello '); assert.equal(composer.handleKey('a').composition, 'a'); });
 test('english word right after a burmese word gets a space before it', () => { typeAll(composer, 'tl '); const state = typeAll(composer, 'hello '); assert.equal(state.committed, ' hello'); assert.equal(state.passThrough, true); });
 test('english word after a typed space gets no extra space', () => { typeAll(composer, 'tl  '); assert.equal(typeAll(composer, 'hello ').committed, 'hello'); });
+test('two-word entry continues from the chosen first word', () => { typeAll(composer, 'a '); assert.equal(typeAll(composer, 'yan').candidates[0], 'ရမ်း'); });

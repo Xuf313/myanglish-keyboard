@@ -20,20 +20,21 @@ Typing a whole phrase before choosing is slow and the suggestion row changes und
 - **Space** with nothing being typed types a space, so a second Space after a Burmese word spaces words apart.
 - **Enter** keeps the letters. With no suggestions it also reaches the app (new line / send); with suggestions it only keeps the letters.
 - 1–5 after a letter, click, ←→↑↓, Backspace, Alt+digit, swallowed keys, Tab/Esc/punctuation/shortcuts: unchanged.
-- **Previous word hint:** the composer remembers the last word it finished (chosen or kept) and passes it to the engine as `convert(word, { previous })`. It survives Space; any other key that reaches the app, a cursor move, or focus loss forgets it.
-  - Previous word Burmese → its word-pair (bigram) bonus applies to the new word's options.
-  - Previous word English → the English-phrase rule counts it: a word that is valid in both languages, or a single letter, gets no suggestions, so `so`, `to`, `a` after an English word stay English.
+- **Context:** the composer remembers the last three words it finished (what was typed and what was chosen) and passes them as `convert(word, { history: [{ typed, chosen }] })`. It survives Space; any other key that reaches the app, a cursor move, or focus loss forgets it.
+  - Last word Burmese → its word-pair (bigram) bonus applies, and the engine also converts the last 1–3 typed words plus the new one as a phrase; when that phrase starts with what was already chosen, the rest is offered first (`a` → အ, then `yan` → ရမ်း; `thu ngal chin` → ချင်း).
+  - Last word English → the English-phrase rule counts it: a word that is valid in both languages, or a single letter, gets no suggestions, so `so`, `to`, `a` after an English word stay English.
+- **Auto space:** an English word finished with Space right after a chosen Burmese word also gets a space before it (`တယ် hello `).
+- Measured (top-1, whole case typed with Space only): test-set 98.7% phrase → 84.5% word by word; holdout 92% → 76%; coverage 97.1% → 86.3%; english 100% → 93.3% (sentence-start `see`, `no`). Without the phrase context it was 63% / 52%. What's left is mostly the first word of a phrase (`kyay` → ကြေး before `zu` is typed), fixed by arrowing.
 - Multi-word dictionary entries no longer surface while typing (the engine still has them; phrase conversion still works for `convert` callers).
 
 ## Where it changes
 
-- Engine: `convert(input, { previous } = {})`.
+- Engine: `convert(input, { history } = {})`.
 - Shared composer `test-page/src/composer.js`, Mac `Composer.swift` + `CandidateSource`, website demo (`site/src/demo-state.js`, `site/src/site.js`).
 - Docs: README, mac/README, website keys table and hints, the main design spec, and the Windows design's key rules.
 - Mac release 1.6.
 
 ## Builder's calls
 
-- `previous` is the finished word's text, trimmed; classified with the same `wordKind` as any token.
 - A word-by-word evaluation mode in `scripts/evaluate.mjs` (each case split on spaces, Space-picks with the previous hint, then compared) to measure the change against phrase mode.
 - Punctuation after a typed word keeps the letters as today; making `.` choose the Burmese suggestion is a possible follow-up, not part of this change.

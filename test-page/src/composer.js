@@ -6,17 +6,18 @@ const LITERAL_KEY = /^[A-Za-z0-9\\']$/;
 const SWALLOWED_KEYS = ['Home', 'End', 'Delete', 'PageUp', 'PageDown'];
 const BURMESE_LETTER = /[က-႟]/;
 const ENDS_TYPING_KEYS = ['Shortcut', 'Tab', 'Escape'];
+const HISTORY_WORDS = 3;
 
 export function createComposer(engine) {
   let composition = '';
   let candidates = [];
   let highlight = 0;
   let justChoseBurmese = false;
-  let previousWord = '';
+  let history = [];
   let startedAfterBurmese = false;
 
   function refresh() {
-    candidates = composition === '' ? [] : engine.convert(composition, { previous: previousWord }).map(candidate => candidate.text);
+    candidates = composition === '' ? [] : engine.convert(composition, { history }).map(candidate => candidate.text);
     highlight = 0;
   }
 
@@ -25,8 +26,8 @@ export function createComposer(engine) {
   }
 
   function commit(text, passThrough = false, chosen = false) {
+    history = [...history, { typed: composition, chosen: text.trim() }].slice(-HISTORY_WORDS);
     composition = '';
-    previousWord = text.trim();
     refresh();
     justChoseBurmese = chosen;
     return state(text, passThrough);
@@ -38,7 +39,7 @@ export function createComposer(engine) {
 
   function endWord(passThrough) {
     const result = keepTyped(passThrough);
-    previousWord = '';
+    history = [];
     return result;
   }
 
@@ -54,7 +55,7 @@ export function createComposer(engine) {
 
   function flush() {
     const result = composition === '' ? state() : keepTyped();
-    previousWord = '';
+    history = [];
     return result;
   }
 
@@ -70,7 +71,7 @@ export function createComposer(engine) {
         refresh();
         return state();
       }
-      previousWord = '';
+      history = [];
       if (followsChoice && BURMESE_MARKS[key]) return state(BURMESE_MARKS[key]);
       if (literalDigit) return state(literalDigit[1]);
       return state('', true);
