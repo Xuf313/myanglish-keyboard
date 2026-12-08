@@ -91,7 +91,7 @@ public final class Composer {
             refresh()
             return state()
         }
-        if let pickIndex = Self.pickKeys.firstIndex(of: key), Self.endsWithLetter(composition) {
+        if let pickIndex = Self.pickKeys.firstIndex(of: key), pickIndex < candidates.count, Self.endsWithLetter(composition) {
             return pick(pickIndex)
         }
         if key == " " { return finishWithSpace() }

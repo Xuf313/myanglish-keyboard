@@ -4,8 +4,9 @@ const BURMESE_MARKS = { '.': '။', ',': '၊' };
 const BURMESE_LETTER = /[က-႟]/;
 const HISTORY_WORDS = 3;
 
-export function pickIndexFor(key, input) {
-  return PICK_KEYS.includes(key) && ENDS_WITH_LETTER.test(input) ? PICK_KEYS.indexOf(key) : -1;
+export function pickIndexFor(key, input, candidateCount = PICK_KEYS.length) {
+  const index = PICK_KEYS.indexOf(key);
+  return index >= 0 && index < candidateCount && ENDS_WITH_LETTER.test(input) ? index : -1;
 }
 
 export function createDemoState(engine) {

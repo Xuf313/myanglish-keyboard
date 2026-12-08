@@ -57,14 +57,15 @@ func caretKeySwallowedWhileComposing(key: String) {
     #expect(composer.isComposing)
 }
 
-@Test func pickBeyondCandidatesIgnored() {
+@Test func digitBeyondCandidatesIsTyped() {
     let composer = Composer(source: FixedSource(["ဗိုက်", "ဘိုက်"]))
     _ = composer.handleKey("b")
     let state = composer.handleKey("4")
     #expect(state.committed == "")
-    #expect(state.composition == "b")
+    #expect(state.composition == "b4")
     #expect(!state.passThrough)
 }
+@Test func digitAfterEnglishWordIsTyped() { let composer = makeComposer(); typeAll(composer, "hello"); let state = composer.handleKey("1"); #expect(state.composition == "hello1"); #expect(state.committed == "") }
 
 @Test(arguments: ["Shift", "CapsLock", "Dead", "Process", "Unidentified"])
 func namedNonShortcutKeyKeepsComposition(key: String) {

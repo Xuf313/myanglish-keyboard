@@ -30,7 +30,7 @@ Type one Myanglish word at a time; suggestions appear under the cursor.
 | Space | chooses the highlighted Burmese word, with no space after it; after an English word, types the space (and adds one before it if it follows Burmese) |
 | Space again | a real space between Burmese words |
 | Enter | keeps the word in English letters (after English, a normal Enter) |
-| 1–5 right after a letter / click | chooses that suggestion |
+| 1–5 right after a letter / click | chooses that suggestion (no such suggestion, e.g. after English: types the digit, `hello1`) |
 | digits with nothing typed | type the digit (`nga 5 yauk`) |
 | Option + digit | always types the digit (`m2`) |
 | Backspace back into a word | reopens it with its suggestions (after a pick it brings back the letters you typed) |

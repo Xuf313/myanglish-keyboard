@@ -61,7 +61,7 @@ field.addEventListener('keydown', event => {
     }
     return;
   }
-  const pickIndex = pickIndexFor(event.key, field.value);
+  const pickIndex = pickIndexFor(event.key, field.value, demo.view().candidates.length);
   if (pickIndex >= 0) {
     event.preventDefault();
     render(demo.pick(pickIndex));

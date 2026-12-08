@@ -145,7 +145,7 @@ export function createComposer(engine) {
       refresh();
       return state();
     }
-    if (PICK_KEYS.includes(key) && ENDS_WITH_LETTER.test(composition)) {
+    if (PICK_KEYS.indexOf(key) >= 0 && PICK_KEYS.indexOf(key) < candidates.length && ENDS_WITH_LETTER.test(composition)) {
       return pick(PICK_KEYS.indexOf(key));
     }
     if (key === ' ') return finishWithSpace();

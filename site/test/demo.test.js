@@ -67,6 +67,8 @@ test('digit right after a letter picks, otherwise it is typed', () => {
   assert.equal(pickIndexFor('2', 'nga '), -1);
   assert.equal(pickIndexFor('7', 'bite'), -1);
   assert.equal(pickIndexFor('2', ''), -1);
+  assert.equal(pickIndexFor('1', 'hello', 0), -1);
+  assert.equal(pickIndexFor('3', 'bite', 2), -1);
 });
 
 test('page install command matches the readme', () => {

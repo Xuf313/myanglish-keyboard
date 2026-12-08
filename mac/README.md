@@ -31,7 +31,7 @@ mac/release/uninstall.sh
 | Space | choose highlighted Burmese (no space); English: keep it and type the space | space |
 | Enter | keep the letters (English: also Enter) | Enter |
 | click | choose that suggestion | — |
-| 1–5 right after a letter | choose that suggestion | digit |
+| 1–5 right after a letter | choose that suggestion if it exists, else type the digit | digit |
 | other digits | typed after the word | digit |
 | Option + digit | type the digit | digit |
 | ← → ↑ ↓ | move highlight | arrow |
