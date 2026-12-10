@@ -1,4 +1,4 @@
-#include "SpellCheck.h"
+#include "EnglishSpellCheck.h"
 #include <windows.h>
 #include <spellcheck.h>
 

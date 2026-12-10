@@ -5,7 +5,7 @@
 #include <nlohmann/json.hpp>
 #include "Dist.h"
 #include "JsHost.h"
-#include "SpellCheck.h"
+#include "EnglishSpellCheck.h"
 
 namespace {
 JsHost& plainHost() {
