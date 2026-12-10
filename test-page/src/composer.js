@@ -193,5 +193,5 @@ export function createComposer(engine) {
     }
   }
 
-  return { handleKey, pick, flush, reopenText, forgetFinishedWord, noteTextBeforeCursor };
+  return { handleKey, pick, flush, reopenText, forgetFinishedWord, noteTextBeforeCursor, typed: () => composition };
 }
