@@ -1,155 +1,182 @@
 <title>Myanglish Keyboard</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="A free Mac keyboard that turns Myanglish into Burmese as you type. Offline, private, no account.">
+<meta name="description" content="A free keyboard for Mac and Windows that turns Myanglish into Burmese as you type. Offline, private, no account.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Myanmar:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Myanmar:wght@400;500&display=swap">
 <style>
-/* Layout: one column of bands; hero pairs the pitch with a live keyboard window that wraps under it on phones. */
 :root {
-  --ground: #f3f6f3;
-  --surface: #ffffff;
-  --ink: #13211c;
-  --muted: #56675f;
-  --line: #d7e0da;
-  --jade: #1d6b58;
-  --jade-soft: #e1efe9;
-  --saffron: #c4601b;
-  --saffron-soft: #fbeadd;
-  --font-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
-  --font-body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
-  --font-burmese: "Noto Sans Myanmar", "Myanmar Sangam MN", "Myanmar MN", "Padauk", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
-  --radius: 14px;
+  --page: #f7f4ee;
+  --card: #fdfbf7;
+  --raised: #efe9df;
+  --text: #1f1b16;
+  --text-2: #5e554a;
+  --text-3: #7b7266;
+  --line: rgba(31, 27, 22, 0.09);
+  --line-strong: rgba(31, 27, 22, 0.16);
+  --accent: #1d6b58;
+  --accent-text: #175a4a;
+  --accent-soft: rgba(29, 107, 88, 0.1);
+  --on-accent: #ffffff;
+  --float: 0 1px 2px rgba(31, 27, 22, 0.05), 0 16px 40px rgba(31, 27, 22, 0.08);
+  --font-ui: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --font-burmese: "Noto Sans Myanmar", "Myanmar Text", "Myanmar Sangam MN", "Myanmar MN", "Padauk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Menlo, monospace;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --ground: #0e1613; --surface: #15201c; --ink: #e6eee9; --muted: #98a9a1; --line: #263530;
-    --jade: #55b99c; --jade-soft: #173029; --saffron: #ec9452; --saffron-soft: #33231a;
+    --page: #161513; --card: #1c1a18; --raised: #262421;
+    --text: #efe9de; --text-2: #aaa398; --text-3: #8a847a;
+    --line: rgba(239, 233, 222, 0.08); --line-strong: rgba(239, 233, 222, 0.14);
+    --accent: #55b99c; --accent-text: #6cc7ab; --accent-soft: rgba(85, 185, 156, 0.14); --on-accent: #0f1a16;
+    --float: 0 16px 40px rgba(0, 0, 0, 0.35);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --ground: #0e1613; --surface: #15201c; --ink: #e6eee9; --muted: #98a9a1; --line: #263530;
-  --jade: #55b99c; --jade-soft: #173029; --saffron: #ec9452; --saffron-soft: #33231a;
+  --page: #161513; --card: #1c1a18; --raised: #262421;
+  --text: #efe9de; --text-2: #aaa398; --text-3: #8a847a;
+  --line: rgba(239, 233, 222, 0.08); --line-strong: rgba(239, 233, 222, 0.14);
+  --accent: #55b99c; --accent-text: #6cc7ab; --accent-soft: rgba(85, 185, 156, 0.14); --on-accent: #0f1a16;
+  --float: 0 16px 40px rgba(0, 0, 0, 0.35);
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
-body { background: var(--ground); color: var(--ink); font: 400 1rem/1.6 var(--font-body); }
-.band { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.wrap { max-width: 1080px; margin: 0 auto; }
-.my { font-family: var(--font-burmese); line-height: 1.9; }
-h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
-h2 { font-size: clamp(1.6rem, 3.2vw, 2.2rem); font-weight: 700; }
-p { margin: 0; }
-a { color: var(--jade); text-underline-offset: 3px; }
-a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--saffron); outline-offset: 2px; }
-.eyebrow { font: 600 0.78rem/1 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--saffron); }
-code { font: 0.9em/1.4 var(--font-mono); background: var(--jade-soft); padding: 0.1em 0.4em; border-radius: 5px; overflow-wrap: anywhere; }
-kbd { font: 500 0.82rem/1 var(--font-mono); padding: 0.2em 0.45em; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; background: var(--surface); white-space: nowrap; }
+body { margin: 0; background: var(--page); color: var(--text); font: 400 16px/1.6 var(--font-ui); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, p, ol, ul { margin: 0; }
+h1, h2, h3, h4 { font-weight: 500; text-wrap: balance; }
+a { color: var(--accent-text); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.band { padding-inline: max(24px, env(safe-area-inset-left, 0px)) max(24px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1120px; margin: 0 auto; }
+.my { font-family: var(--font-burmese); line-height: 1.8; }
+.label { font-size: 14px; font-weight: 500; color: var(--text-2); }
+code { font: 400 0.9em/1.4 var(--font-mono); background: var(--raised); color: var(--text); padding: 1px 6px; border-radius: 4px; overflow-wrap: anywhere; }
+kbd { font: 500 12px/1 var(--font-mono); color: var(--text); padding: 3px 6px; border: 1px solid var(--line-strong); border-bottom-width: 2px; border-radius: 4px; background: var(--card); white-space: nowrap; }
 
-.topbar { padding-block: 18px; }
-.topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.wordmark { display: flex; align-items: center; gap: 10px; font: 800 1.15rem/1 var(--font-display); color: var(--ink); text-decoration: none; }
-.wordmark .seal { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--jade); color: var(--ground); font: 600 1.15rem/1 var(--font-burmese); padding-bottom: 2px; }
-.topbar nav { display: flex; gap: 20px; font-weight: 500; }
-.topbar nav a { color: var(--muted); text-decoration: none; }
-.topbar nav a:hover { color: var(--ink); }
+.topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; flex-wrap: wrap; }
+.wordmark { display: inline-flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 600; color: var(--text); text-decoration: none; }
+.seal { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); font: 500 16px/1 var(--font-burmese); padding-bottom: 2px; }
+.topbar nav { display: flex; gap: 24px; font-size: 15px; }
+.topbar nav a { color: var(--text-2); text-decoration: none; transition: color 150ms var(--ease); }
+.topbar nav a:hover { color: var(--text); }
 
-.hero { padding-block: 32px 72px; }
-.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 48px; align-items: center; }
-.pitch { display: grid; gap: 22px; }
-.pitch h1 { font-size: clamp(2.4rem, 5.4vw, 4rem); font-weight: 800; line-height: 1.02; }
-.pitch h1 .turn { color: var(--jade); }
-.pitch .lede { font-size: 1.15rem; color: var(--muted); max-width: 34ch; }
-.pitch .lede .my, .pitch .lede code { white-space: nowrap; }
-.actions { display: flex; gap: 12px; flex-wrap: wrap; }
-.button { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; font: 600 1rem/1 var(--font-body); text-decoration: none; border: 1.5px solid var(--ink); color: var(--ink); background: transparent; cursor: pointer; }
-.button.primary { background: var(--ink); color: var(--ground); }
-.button.primary:hover { background: var(--jade); border-color: var(--jade); }
-.button:not(.primary):hover { border-color: var(--jade); color: var(--jade); }
-.facts { display: flex; gap: 8px 18px; flex-wrap: wrap; color: var(--muted); font-size: 0.92rem; }
-.facts span::before { content: "✓ "; color: var(--jade); font-weight: 600; }
+.hero { padding-block: 64px 96px; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 64px; align-items: center; }
+.pitch h1 { margin-top: 16px; font-size: clamp(40px, 5.6vw, 64px); line-height: 1.04; letter-spacing: -0.03em; max-width: 11ch; }
+.lede { margin-top: 24px; font-size: 19px; line-height: 30px; color: var(--text-2); max-width: 34rem; }
+.lede code, .lede .my { white-space: nowrap; }
+.actions { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border-radius: 8px; font: 500 15px/1 var(--font-ui); text-decoration: none; border: 1px solid var(--line-strong); background: var(--card); color: var(--text); cursor: pointer; transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease), transform 120ms var(--ease); }
+.button:hover { background: var(--raised); }
+.button:active { transform: scale(0.98); }
+.button.primary { background: var(--text); border-color: var(--text); color: var(--page); }
+.button.primary:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.facts { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; color: var(--text-3); }
 
-.window { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 24px 60px -32px rgba(19, 33, 28, 0.35); overflow: hidden; min-width: 0; }
-.window-bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
-.window-bar i { width: 11px; height: 11px; border-radius: 50%; background: var(--line); }
-.window-bar span { margin-left: 8px; font-size: 0.85rem; color: var(--muted); }
-.window-body { padding: 22px; display: grid; gap: 16px; }
-.output { min-height: 3.6rem; font-size: 1.7rem; overflow-wrap: anywhere; }
-.output[data-empty="true"]::before { content: attr(data-placeholder); color: var(--muted); font: 400 1rem/1.6 var(--font-body); }
-.output-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-.clear { border: 0; background: none; color: var(--muted); font: 500 0.85rem var(--font-body); cursor: pointer; padding: 4px; }
-.clear:hover { color: var(--ink); }
-.compose label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; }
-.compose input { width: 100%; font: 500 1.25rem/1.3 var(--font-mono); color: var(--ink); background: var(--ground); border: 1.5px solid var(--line); border-radius: 10px; padding: 12px 14px; }
-.compose input:focus { border-color: var(--jade); outline: none; }
-.candidates { list-style: none; margin: 0; padding: 4px; display: flex; flex-wrap: wrap; gap: 2px; min-height: 2.9rem; align-items: center; border: 1px solid var(--line); border-radius: 10px; background: var(--ground); }
-.candidate { display: inline-flex; align-items: baseline; gap: 5px; padding: 1px 9px; border: 0; border-radius: 7px; background: transparent; color: var(--ink); cursor: pointer; font: inherit; }
-.candidate .number { font: 500 0.68rem/1 var(--font-mono); color: var(--muted); }
-.candidate .text { font: 400 1.02rem/1.9 var(--font-burmese); }
-.candidate:hover { background: var(--surface); }
-.candidate.is-highlighted { background: var(--jade-soft); }
-.candidate.is-highlighted .text { color: var(--jade); }
-.guide { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 28px; }
-.guide-block { display: grid; gap: 12px; align-content: start; min-width: 0; }
-.guide-block h3 { font-size: 1.1rem; }
-.guide-wide { grid-column: 1 / -1; }
-.guide-scroll { overflow-x: auto; }
-.guide-table { width: 100%; border-collapse: collapse; }
-.guide-table th, .guide-table td { text-align: left; padding: 7px 12px; border-bottom: 1px solid var(--line); vertical-align: baseline; }
-.guide-table th { font: 600 0.72rem/1 var(--font-body); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
-.guide-table td.my { font-size: 1.15rem; white-space: nowrap; }
+.demo { background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--float); min-width: 0; overflow: hidden; }
+.demo-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; border-bottom: 1px solid var(--line); }
+.demo-bar p { font-size: 14px; font-weight: 500; }
+.clear { border: 0; background: none; color: var(--text-3); font: 500 14px var(--font-ui); cursor: pointer; padding: 4px 8px; border-radius: 6px; transition: color 150ms var(--ease), background-color 150ms var(--ease); }
+.clear:hover { color: var(--text); background: var(--raised); }
+.demo-body { padding: 20px; display: grid; gap: 12px; }
+.thread { min-height: 168px; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; padding-bottom: 8px; }
+.incoming { align-self: flex-start; max-width: 80%; background: var(--raised); color: var(--text); font-size: 20px; padding: 6px 16px; border-radius: 20px 20px 20px 4px; }
+.incoming small { display: block; font: 400 12px/1.4 var(--font-ui); color: var(--text-3); padding-bottom: 4px; }
+.output { align-self: flex-end; max-width: 100%; overflow-wrap: anywhere; }
+.output[data-empty="false"] { background: var(--accent); color: var(--on-accent); font-size: 24px; line-height: 1.7; padding: 8px 16px; border-radius: 20px 20px 4px 20px; }
+.output[data-empty="true"]::before { content: attr(data-placeholder); color: var(--text-3); font: 400 15px/1.6 var(--font-ui); }
+.candidates { list-style: none; padding: 4px; display: flex; flex-wrap: wrap; gap: 4px; min-height: 48px; align-items: center; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--card); }
+.candidate { display: inline-flex; align-items: baseline; gap: 6px; padding: 2px 10px; border: 0; border-radius: 6px; background: transparent; color: var(--text); cursor: pointer; font: inherit; transition: background-color 120ms var(--ease); }
+.candidate .number { font: 400 11px/1 var(--font-mono); color: var(--text-3); }
+.candidate .text { font: 400 17px/1.9 var(--font-burmese); }
+.candidate:hover { background: var(--raised); }
+.candidate.is-highlighted { background: var(--accent-soft); }
+.candidate.is-highlighted .text { color: var(--accent-text); }
+.compose label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.compose input { width: 100%; height: 48px; font: 400 18px/1 var(--font-mono); color: var(--text); background: var(--raised); border: 1px solid var(--line); border-radius: 10px; padding: 0 16px; transition: border-color 150ms var(--ease), box-shadow 150ms var(--ease); }
+.compose input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); outline: none; }
+.status { font-size: 13px; color: var(--text-3); }
+.hints { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13px; color: var(--text-3); padding-top: 12px; border-top: 1px solid var(--line); }
+
+.section { padding-block: 96px; border-top: 1px solid var(--line); }
+.section-head { max-width: 44rem; margin-bottom: 40px; }
+.section-head h2 { margin-top: 12px; font-size: 36px; line-height: 1.15; letter-spacing: -0.02em; }
+.section-head p { margin-top: 16px; font-size: 17px; line-height: 28px; color: var(--text-2); }
+
+.examples { list-style: none; padding: 0; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+.example { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 0.8fr); gap: 24px; align-items: center; padding: 24px; }
+.example + .example { border-top: 1px solid var(--line); }
+.typed { font: 400 15px/1.4 var(--font-mono); color: var(--text-2); margin-bottom: 12px; }
+.words { display: flex; flex-wrap: wrap; gap: 8px; }
+.word { display: inline-flex; align-items: baseline; gap: 8px; padding: 2px 10px; border-radius: 6px; background: var(--raised); font-size: 15px; }
+.word b { font: 400 12px/1 var(--font-mono); color: var(--text-3); }
+.result { font-size: 28px; }
+.gloss { font-size: 15px; color: var(--text-3); }
+
+.chart-group + .chart-group { margin-top: 48px; }
+.chart-group h3 { font-size: 20px; margin-bottom: 16px; }
+.chart { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 12px; }
+.tile { display: grid; gap: 4px; align-content: start; padding: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; min-width: 0; }
+.tile .glyph { font-size: 32px; line-height: 1.5; color: var(--text); }
+.tile .key { font: 500 14px/1.4 var(--font-mono); color: var(--accent-text); }
+.tile .key code { background: none; padding: 0; color: inherit; font-size: inherit; }
+.tile .sample { font-size: 13px; color: var(--text-2); }
+.tile .sample code { background: none; padding: 0; color: var(--text-3); }
+.table-scroll { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.guide-table, .keys { width: 100%; border-collapse: collapse; }
+.guide-table th, .guide-table td, .keys th, .keys td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: baseline; }
+.guide-table tr:last-child td, .keys tr:last-child td { border-bottom: 0; }
+.guide-table th, .keys th { font-size: 13px; font-weight: 500; color: var(--text-3); }
+.guide-table td.my { font-size: 18px; white-space: nowrap; }
 .guide-table td:first-child { white-space: nowrap; }
 .shortcuts { display: flex; flex-wrap: wrap; gap: 8px; }
-.hints { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
-.status { font-size: 0.85rem; color: var(--saffron); }
 
-.section { padding-block: 64px; border-top: 1px solid var(--line); }
-.section-head { display: grid; gap: 10px; margin-bottom: 32px; max-width: 60ch; }
-.section-head p { color: var(--muted); }
-
-.pairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
-.pair { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; display: grid; gap: 12px; align-content: start; }
-.pair .latin { font: 500 1.05rem/1.3 var(--font-mono); color: var(--saffron); }
-.pair .burmese { font-size: 1.6rem; }
-.pair .gloss { font-size: 0.9rem; color: var(--muted); }
-.pieces { display: flex; flex-wrap: wrap; gap: 6px; }
-.piece { display: inline-flex; align-items: baseline; gap: 6px; padding: 2px 10px; border-radius: 999px; background: var(--jade-soft); font-size: 0.85rem; }
-.piece b { font: 500 0.8rem var(--font-mono); color: var(--jade); }
-.piece span { font-family: var(--font-burmese); }
-
-.steps { display: grid; gap: 16px; counter-reset: step; }
-.step { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
-.step::before { counter-increment: step; content: counter(step); width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--saffron-soft); color: var(--saffron); font: 700 1rem/1 var(--font-display); }
-.step h3 { font-size: 1.15rem; margin-bottom: 6px; }
-.step p { color: var(--muted); }
-.step .path { color: var(--ink); font-weight: 500; }
+.platforms { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.platform { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 32px; min-width: 0; scroll-margin-top: 24px; }
+.platform h3 { font-size: 24px; display: flex; align-items: center; gap: 12px; }
+.tag { font: 500 12px/1 var(--font-ui); color: var(--text-2); background: var(--raised); padding: 4px 8px; border-radius: 4px; }
+.platform-meta { margin-top: 8px; font-size: 15px; color: var(--text-2); }
+.steps { list-style: none; padding: 0; margin-top: 32px; display: grid; gap: 28px; }
+.step { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 16px; align-items: start; }
+.step-number { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 6px; background: var(--raised); font: 500 13px/1 var(--font-mono); color: var(--text-2); }
+.step h4 { font-size: 17px; line-height: 28px; }
+.step p { margin-top: 4px; font-size: 15px; color: var(--text-2); }
+.path { color: var(--text); font-weight: 500; }
 .command { margin-top: 12px; display: flex; gap: 8px; align-items: stretch; min-width: 0; }
-.command code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; font: 400 0.88rem/1.5 var(--font-mono); background: var(--ground); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
-.copy { flex: none; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 10px; padding: 0 14px; font: 600 0.85rem var(--font-body); cursor: pointer; }
-.copy:hover { border-color: var(--jade); color: var(--jade); }
-.note { margin-top: 18px; font-size: 0.9rem; color: var(--muted); max-width: 70ch; }
+.command code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; font-size: 13px; line-height: 20px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; }
+.copy { flex: none; min-height: 40px; border: 1px solid var(--line-strong); background: var(--card); color: var(--text); border-radius: 8px; padding: 0 16px; font: 500 14px var(--font-ui); cursor: pointer; transition: background-color 150ms var(--ease); }
+.copy:hover { background: var(--raised); }
+.download { margin-top: 12px; }
+.note { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--text-3); }
 
-.keys-scroll { overflow-x: auto; }
-.keys { width: 100%; border-collapse: collapse; min-width: 520px; }
-.keys th, .keys td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
-.keys th { font: 600 0.78rem/1 var(--font-body); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
-.keys td:first-child { white-space: nowrap; }
+.keys-scroll { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+.keys { min-width: 560px; }
+.keys td { font-size: 15px; color: var(--text-2); }
+.keys td:first-child { white-space: nowrap; color: var(--text); width: 1%; padding-right: 32px; }
 
-.promises { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 28px; }
-.promise h3 { font-size: 1.1rem; margin-bottom: 6px; }
-.promise p { color: var(--muted); }
+.privacy .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 64px; align-items: start; }
+.privacy .section-head { margin-bottom: 0; }
+.promises { list-style: none; padding: 0; }
+.promise { padding-block: 20px; border-top: 1px solid var(--line); }
+.promise:first-child { border-top: 0; padding-top: 0; }
+.promise h3 { font-size: 17px; }
+.promise p { margin-top: 4px; font-size: 15px; color: var(--text-2); }
 
-.footer { padding-block: 40px 56px; border-top: 1px solid var(--line); font-size: 0.9rem; color: var(--muted); }
-.footer .wrap { display: grid; gap: 10px; }
+.footer { padding-block: 40px 56px; border-top: 1px solid var(--line); font-size: 14px; color: var(--text-3); }
+.footer .wrap { display: grid; gap: 8px; }
 
-@media (max-width: 820px) {
-  .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-  .topbar nav { gap: 14px; font-size: 0.92rem; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .candidate { transition: background-color 120ms ease; }
+@media (max-width: 880px) {
+  .hero { padding-block: 32px 64px; }
+  .hero .wrap, .platforms, .privacy .wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .pitch h1 { max-width: none; }
+  .section { padding-block: 64px; }
+  .section-head h2 { font-size: 28px; }
+  .example { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .platform { padding: 24px; }
+  .topbar nav { gap: 16px; font-size: 14px; }
+  .thread { min-height: 104px; }
 }
 </style>
 
@@ -169,33 +196,35 @@ kbd { font: 500 0.82rem/1 var(--font-mono); padding: 0.2em 0.45em; border: 1px s
   <section class="hero band">
     <div class="wrap">
       <div class="pitch">
-        <p class="eyebrow">Free keyboard for Mac · Windows beta</p>
-        <h1>Type Burmese the way you <span class="turn">text</span>.</h1>
+        <p class="label">Free keyboard for Mac, with a Windows beta</p>
+        <h1>Type Burmese the way you text</h1>
         <p class="lede">Write <code>ny kg lah</code> and get <span class="my">နေကောင်းလား</span>. Myanglish turns your everyday chat spelling into proper Burmese Unicode, in any app.</p>
         <div class="actions">
           <a class="button primary" href="#install">Install for Mac</a>
-          <a class="button" href="#windows">Windows (beta)</a>
-          <a class="button" href="#try">Try it here</a>
+          <a class="button" href="#windows">Windows beta</a>
         </div>
         <p class="facts"><span>Free</span><span>Works offline</span><span>Nothing you type leaves your computer</span></p>
       </div>
 
-      <div class="window" id="try" aria-label="Try Myanglish">
-        <div class="window-bar"><i></i><i></i><i></i><span>Try it: type Myanglish below</span></div>
-        <div class="window-body">
-          <div class="output-row">
-            <p class="output my" id="demo-output" data-empty="true" data-placeholder="Your Burmese appears here." aria-live="polite"></p>
-            <button class="clear" id="demo-clear" type="button">Clear</button>
-          </div>
-          <div class="compose">
-            <label for="demo-input">Myanglish</label>
-            <input id="demo-input" type="text" value="bite" autocomplete="off" autocapitalize="off" spellcheck="false" disabled>
+      <div class="demo" id="try" aria-label="Try Myanglish">
+        <div class="demo-bar">
+          <p>Try it: type a word, press Space</p>
+          <button class="clear" id="demo-clear" type="button">Clear</button>
+        </div>
+        <div class="demo-body">
+          <div class="thread">
+            <p class="incoming my"><small>How are you?</small>နေကောင်းလား</p>
+            <p class="output my" id="demo-output" data-empty="true" data-placeholder="Your reply appears here" aria-live="polite"></p>
           </div>
           <ol class="candidates" id="demo-candidates" aria-label="Suggestions">
             <li><button class="candidate is-highlighted" type="button" tabindex="-1"><span class="number">1</span><span class="text">ဗိုက်</span></button></li>
           </ol>
+          <div class="compose">
+            <label for="demo-input">Myanglish</label>
+            <input id="demo-input" type="text" value="bite" autocomplete="off" autocapitalize="off" spellcheck="false" disabled>
+          </div>
           <p class="status" id="demo-status">Loading the dictionary…</p>
-          <p class="hints"><span><kbd>Space</kbd>, <kbd>1</kbd>–<kbd>5</kbd> or click: choose</span><span><kbd>←</kbd><kbd>→</kbd> move</span><span><kbd>Enter</kbd>: keep the letters. English stays English.</span></p>
+          <p class="hints"><span><kbd>Space</kbd>, <kbd>1</kbd>–<kbd>5</kbd> or click: choose</span><span><kbd>←</kbd><kbd>→</kbd> move</span><span><kbd>Enter</kbd> keeps the letters. English stays English</span></p>
         </div>
       </div>
     </div>
@@ -204,93 +233,83 @@ kbd { font: 500 0.82rem/1 var(--font-mono); padding: 0.2em 0.45em; border: 1px s
   <section class="section band" aria-labelledby="examples-title">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">How it reads you</p>
-        <h2 id="examples-title">Shorthand and loose spelling are fine.</h2>
+        <p class="label">How it reads you</p>
+        <h2 id="examples-title">Shorthand and loose spelling are fine</h2>
         <p>Myanglish knows chat shortcuts like <code>kg</code>, <code>dl</code> and <code>ll</code>, and spelling variants like <code>lah</code> / <code>lar</code>. Words it has never seen are built from their sounds.</p>
       </div>
-      <div class="pairs">
-        <article class="pair">
-          <p class="latin">ny kg lah</p>
-          <p class="burmese my">နေကောင်းလား</p>
-          <div class="pieces"><span class="piece"><b>ny</b><span>နေ</span></span><span class="piece"><b>kg</b><span>ကောင်း</span></span><span class="piece"><b>lah</b><span>လား</span></span></div>
+      <ul class="examples">
+        <li class="example">
+          <div><p class="typed">ny kg lah</p><div class="words"><span class="word"><b>ny</b><span class="my">နေ</span></span><span class="word"><b>kg</b><span class="my">ကောင်း</span></span><span class="word"><b>lah</b><span class="my">လား</span></span></div></div>
+          <p class="result my">နေကောင်းလား</p>
           <p class="gloss">How are you?</p>
-        </article>
-        <article class="pair">
-          <p class="latin">bite sr dl</p>
-          <p class="burmese my">ဗိုက်ဆာတယ်</p>
-          <div class="pieces"><span class="piece"><b>bite</b><span>ဗိုက်</span></span><span class="piece"><b>sr</b><span>ဆာ</span></span><span class="piece"><b>dl</b><span>တယ်</span></span></div>
+        </li>
+        <li class="example">
+          <div><p class="typed">bite sr dl</p><div class="words"><span class="word"><b>bite</b><span class="my">ဗိုက်</span></span><span class="word"><b>sr</b><span class="my">ဆာ</span></span><span class="word"><b>dl</b><span class="my">တယ်</span></span></div></div>
+          <p class="result my">ဗိုက်ဆာတယ်</p>
           <p class="gloss">I'm hungry.</p>
-        </article>
-        <article class="pair">
-          <p class="latin">br srr ma ll</p>
-          <p class="burmese my">ဘာစားမလဲ</p>
-          <div class="pieces"><span class="piece"><b>br</b><span>ဘာ</span></span><span class="piece"><b>srr</b><span>စား</span></span><span class="piece"><b>ma</b><span>မ</span></span><span class="piece"><b>ll</b><span>လဲ</span></span></div>
+        </li>
+        <li class="example">
+          <div><p class="typed">br srr ma ll</p><div class="words"><span class="word"><b>br</b><span class="my">ဘာ</span></span><span class="word"><b>srr</b><span class="my">စား</span></span><span class="word"><b>ma</b><span class="my">မ</span></span><span class="word"><b>ll</b><span class="my">လဲ</span></span></div></div>
+          <p class="result my">ဘာစားမလဲ</p>
           <p class="gloss">What shall we eat?</p>
-        </article>
-      </div>
+        </li>
+      </ul>
     </div>
   </section>
 
   <section class="section band" id="spelling" aria-labelledby="spelling-title">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Spelling guide</p>
-        <h2 id="spelling-title">Type the sound you hear.</h2>
+        <p class="label">Spelling guide</p>
+        <h2 id="spelling-title">Type the sound you hear</h2>
         <p>Spell each syllable the way it sounds: a starting sound, then a vowel or ending. You don't type tones. Where a sound has several spellings, the suggestions offer each one, best guess first.</p>
       </div>
-      <div class="guide">
-        <div class="guide-block">
-          <h3>Starting sounds</h3>
-          <div class="guide-scroll"><table class="guide-table">
-            <thead><tr><th scope="col">Type</th><th scope="col">Burmese</th><th scope="col">Example</th></tr></thead>
-            <tbody>
-              <tr><td><code>k</code></td><td class="my">က</td><td><code>ko</code> <span class="my">ကို</span></td></tr>
-              <tr><td><code>kh</code></td><td class="my">ခ</td><td><code>khaw</code> <span class="my">ခေါ်</span></td></tr>
-              <tr><td><code>g</code></td><td class="my">ဂ · က</td><td><code>gita</code> <span class="my">ဂီတ</span></td></tr>
-              <tr><td><code>ng</code></td><td class="my">င</td><td><code>ngar</code> <span class="my">ငါ</span></td></tr>
-              <tr><td><code>s</code></td><td class="my">စ · ဆ</td><td><code>sate</code> <span class="my">စိတ်</span></td></tr>
-              <tr><td><code>hs</code></td><td class="my">ဆ</td><td><code>hsay</code> <span class="my">ဆေး</span></td></tr>
-              <tr><td><code>z</code></td><td class="my">ဇ · ဈ</td><td><code>zay</code> <span class="my">ဈေး</span></td></tr>
-              <tr><td><code>ny</code></td><td class="my">ည</td><td><code>nyi</code> <span class="my">ညီ</span></td></tr>
-              <tr><td><code>t</code></td><td class="my">တ</td><td><code>tit</code> <span class="my">တစ်</span></td></tr>
-              <tr><td><code>ht</code></td><td class="my">ထ</td><td><code>htaing</code> <span class="my">ထိုင်</span></td></tr>
-              <tr><td><code>d</code></td><td class="my">ဒ</td><td><code>dar</code> <span class="my">ဒါ</span></td></tr>
-              <tr><td><code>n</code></td><td class="my">န</td><td><code>nay</code> <span class="my">နေ</span></td></tr>
-              <tr><td><code>p</code></td><td class="my">ပ</td><td><code>pay</code> <span class="my">ပေး</span></td></tr>
-              <tr><td><code>ph</code> · <code>f</code></td><td class="my">ဖ</td><td><code>phoh</code> <span class="my">ဖို့</span></td></tr>
-              <tr><td><code>b</code></td><td class="my">ဗ · ဘ</td><td><code>bite</code> <span class="my">ဗိုက်</span>, <code>buu</code> <span class="my">ဘူး</span></td></tr>
-              <tr><td><code>m</code></td><td class="my">မ</td><td><code>ma</code> <span class="my">မ</span></td></tr>
-              <tr><td><code>y</code> · <code>r</code></td><td class="my">ယ · ရ</td><td><code>yin</code> <span class="my">ရင်</span></td></tr>
-              <tr><td><code>l</code></td><td class="my">လ</td><td><code>lar</code> <span class="my">လား</span></td></tr>
-              <tr><td><code>w</code></td><td class="my">ဝ</td><td><code>wann</code> <span class="my">ဝမ်း</span></td></tr>
-              <tr><td><code>th</code></td><td class="my">သ</td><td><code>thu</code> <span class="my">သူ</span></td></tr>
-              <tr><td><code>h</code></td><td class="my">ဟ</td><td><code>hote</code> <span class="my">ဟုတ်</span></td></tr>
-              <tr><td>vowel first</td><td class="my">အ</td><td><code>ain</code> <span class="my">အိမ်</span>, <code>a ko</code> <span class="my">အကို</span></td></tr>
-            </tbody>
-          </table></div>
-        </div>
-        <div class="guide-block">
-          <h3>Joined sounds</h3>
-          <div class="guide-scroll"><table class="guide-table">
-            <thead><tr><th scope="col">Type</th><th scope="col">Burmese</th><th scope="col">Example</th></tr></thead>
-            <tbody>
-              <tr><td><code>ky</code></td><td class="my">ကျ · ကြ</td><td><code>gyi</code> <span class="my">ကြီး</span></td></tr>
-              <tr><td><code>ch</code></td><td class="my">ချ · ခြ</td><td><code>chit</code> <span class="my">ချစ်</span></td></tr>
-              <tr><td><code>gy</code> · <code>j</code></td><td class="my">ဂျ · ကျ</td><td><code>gyi</code> <span class="my">ကြီး</span></td></tr>
-              <tr><td><code>sh</code></td><td class="my">ရှ · လျှ</td><td><code>shi</code> <span class="my">ရှိ</span></td></tr>
-              <tr><td><code>my</code> · <code>py</code></td><td class="my">မြ · ပြ</td><td><code>pyaw</code> <span class="my">ပြော</span></td></tr>
-              <tr><td><code>hm</code> · <code>mh</code></td><td class="my">မှ</td><td><code>hmar</code> <span class="my">မှာ</span></td></tr>
-              <tr><td><code>hn</code> · <code>nh</code></td><td class="my">နှ</td><td><code>hnit</code> <span class="my">နှစ်</span></td></tr>
-              <tr><td><code>hl</code> · <code>lh</code></td><td class="my">လှ</td><td><code>hla</code> <span class="my">လှ</span></td></tr>
-              <tr><td><code>w</code> after a sound</td><td class="my">◌ွ</td><td><code>thwar</code> <span class="my">သွား</span></td></tr>
-            </tbody>
-          </table></div>
-        </div>
-        <div class="guide-block guide-wide">
-          <h3>Vowels and endings</h3>
-          <div class="guide-scroll"><table class="guide-table">
-            <thead><tr><th scope="col">Type</th><th scope="col">Burmese</th><th scope="col">Example</th></tr></thead>
-            <tbody>
+      <div class="chart-group">
+        <h3>Starting sounds</h3>
+        <ul class="chart">
+            <li class="tile"><span class="glyph my">က</span><span class="key"><code>k</code></span><span class="sample"><code>ko</code> <span class="my">ကို</span></span></li>
+            <li class="tile"><span class="glyph my">ခ</span><span class="key"><code>kh</code></span><span class="sample"><code>khaw</code> <span class="my">ခေါ်</span></span></li>
+            <li class="tile"><span class="glyph my">ဂ · က</span><span class="key"><code>g</code></span><span class="sample"><code>gita</code> <span class="my">ဂီတ</span></span></li>
+            <li class="tile"><span class="glyph my">င</span><span class="key"><code>ng</code></span><span class="sample"><code>ngar</code> <span class="my">ငါ</span></span></li>
+            <li class="tile"><span class="glyph my">စ · ဆ</span><span class="key"><code>s</code></span><span class="sample"><code>sate</code> <span class="my">စိတ်</span></span></li>
+            <li class="tile"><span class="glyph my">ဆ</span><span class="key"><code>hs</code></span><span class="sample"><code>hsay</code> <span class="my">ဆေး</span></span></li>
+            <li class="tile"><span class="glyph my">ဇ · ဈ</span><span class="key"><code>z</code></span><span class="sample"><code>zay</code> <span class="my">ဈေး</span></span></li>
+            <li class="tile"><span class="glyph my">ည</span><span class="key"><code>ny</code></span><span class="sample"><code>nyi</code> <span class="my">ညီ</span></span></li>
+            <li class="tile"><span class="glyph my">တ</span><span class="key"><code>t</code></span><span class="sample"><code>tit</code> <span class="my">တစ်</span></span></li>
+            <li class="tile"><span class="glyph my">ထ</span><span class="key"><code>ht</code></span><span class="sample"><code>htaing</code> <span class="my">ထိုင်</span></span></li>
+            <li class="tile"><span class="glyph my">ဒ</span><span class="key"><code>d</code></span><span class="sample"><code>dar</code> <span class="my">ဒါ</span></span></li>
+            <li class="tile"><span class="glyph my">န</span><span class="key"><code>n</code></span><span class="sample"><code>nay</code> <span class="my">နေ</span></span></li>
+            <li class="tile"><span class="glyph my">ပ</span><span class="key"><code>p</code></span><span class="sample"><code>pay</code> <span class="my">ပေး</span></span></li>
+            <li class="tile"><span class="glyph my">ဖ</span><span class="key"><code>ph</code> · <code>f</code></span><span class="sample"><code>phoh</code> <span class="my">ဖို့</span></span></li>
+            <li class="tile"><span class="glyph my">ဗ · ဘ</span><span class="key"><code>b</code></span><span class="sample"><code>bite</code> <span class="my">ဗိုက်</span>, <code>buu</code> <span class="my">ဘူး</span></span></li>
+            <li class="tile"><span class="glyph my">မ</span><span class="key"><code>m</code></span><span class="sample"><code>ma</code> <span class="my">မ</span></span></li>
+            <li class="tile"><span class="glyph my">ယ · ရ</span><span class="key"><code>y</code> · <code>r</code></span><span class="sample"><code>yin</code> <span class="my">ရင်</span></span></li>
+            <li class="tile"><span class="glyph my">လ</span><span class="key"><code>l</code></span><span class="sample"><code>lar</code> <span class="my">လား</span></span></li>
+            <li class="tile"><span class="glyph my">ဝ</span><span class="key"><code>w</code></span><span class="sample"><code>wann</code> <span class="my">ဝမ်း</span></span></li>
+            <li class="tile"><span class="glyph my">သ</span><span class="key"><code>th</code></span><span class="sample"><code>thu</code> <span class="my">သူ</span></span></li>
+            <li class="tile"><span class="glyph my">ဟ</span><span class="key"><code>h</code></span><span class="sample"><code>hote</code> <span class="my">ဟုတ်</span></span></li>
+            <li class="tile"><span class="glyph my">အ</span><span class="key">vowel first</span><span class="sample"><code>ain</code> <span class="my">အိမ်</span>, <code>a ko</code> <span class="my">အကို</span></span></li>
+        </ul>
+      </div>
+      <div class="chart-group">
+        <h3>Joined sounds</h3>
+        <ul class="chart">
+            <li class="tile"><span class="glyph my">ကျ · ကြ</span><span class="key"><code>ky</code></span><span class="sample"><code>gyi</code> <span class="my">ကြီး</span></span></li>
+            <li class="tile"><span class="glyph my">ချ · ခြ</span><span class="key"><code>ch</code></span><span class="sample"><code>chit</code> <span class="my">ချစ်</span></span></li>
+            <li class="tile"><span class="glyph my">ဂျ · ကျ</span><span class="key"><code>gy</code> · <code>j</code></span><span class="sample"><code>gyi</code> <span class="my">ကြီး</span></span></li>
+            <li class="tile"><span class="glyph my">ရှ · လျှ</span><span class="key"><code>sh</code></span><span class="sample"><code>shi</code> <span class="my">ရှိ</span></span></li>
+            <li class="tile"><span class="glyph my">မြ · ပြ</span><span class="key"><code>my</code> · <code>py</code></span><span class="sample"><code>pyaw</code> <span class="my">ပြော</span></span></li>
+            <li class="tile"><span class="glyph my">မှ</span><span class="key"><code>hm</code> · <code>mh</code></span><span class="sample"><code>hmar</code> <span class="my">မှာ</span></span></li>
+            <li class="tile"><span class="glyph my">နှ</span><span class="key"><code>hn</code> · <code>nh</code></span><span class="sample"><code>hnit</code> <span class="my">နှစ်</span></span></li>
+            <li class="tile"><span class="glyph my">လှ</span><span class="key"><code>hl</code> · <code>lh</code></span><span class="sample"><code>hla</code> <span class="my">လှ</span></span></li>
+            <li class="tile"><span class="glyph my">◌ွ</span><span class="key"><code>w</code> after a sound</span><span class="sample"><code>thwar</code> <span class="my">သွား</span></span></li>
+        </ul>
+      </div>
+      <div class="chart-group">
+        <h3>Vowels and endings</h3>
+        <div class="table-scroll"><table class="guide-table">
+          <thead><tr><th scope="col">Type</th><th scope="col">Burmese</th><th scope="col">Example</th></tr></thead>
+          <tbody>
               <tr><td><code>a</code></td><td class="my">◌ · ◌ာ</td><td><code>ma</code> <span class="my">မ</span></td></tr>
               <tr><td><code>ar</code> · <code>ah</code> · <code>r</code></td><td class="my">◌ာ · ◌ား</td><td><code>lar</code> <span class="my">လား</span>, <code>br</code> <span class="my">ဘာ</span></td></tr>
               <tr><td><code>ay</code> · <code>ei</code></td><td class="my">◌ေ · ◌ေး · ◌ေ့</td><td><code>nay</code> <span class="my">နေ</span>, <code>lay</code> <span class="my">လေး</span></td></tr>
@@ -312,27 +331,28 @@ kbd { font: 500 0.82rem/1 var(--font-mono); padding: 0.2em 0.45em; border: 1px s
               <tr><td><code>out</code> · <code>auk</code></td><td class="my">◌ောက်</td><td><code>nout</code> <span class="my">နောက်</span></td></tr>
               <tr><td><code>ote</code> · <code>oke</code></td><td class="my">◌ုတ် · ◌ုပ်</td><td><code>lote</code> <span class="my">လုပ်</span>, <code>hote</code> <span class="my">ဟုတ်</span></td></tr>
               <tr><td><code>un</code> · <code>wan</code></td><td class="my">◌ွန် · ◌ွမ်း</td><td><code>lwan</code> <span class="my">လွမ်း</span></td></tr>
-            </tbody>
-          </table></div>
-        </div>
-        <div class="guide-block guide-wide">
-          <h3>Chat shortcuts</h3>
-          <p class="shortcuts">
-            <span class="piece"><b>ny</b><span>နေ</span></span>
-            <span class="piece"><b>kg</b><span>ကောင်း</span></span>
-            <span class="piece"><b>dl · tl</b><span>တယ်</span></span>
-            <span class="piece"><b>ll</b><span>လဲ</span></span>
-            <span class="piece"><b>ml</b><span>မယ်</span></span>
-            <span class="piece"><b>br</b><span>ဘာ</span></span>
-            <span class="piece"><b>pr</b><span>ပါ</span></span>
-            <span class="piece"><b>sr</b><span>စား · ဆာ</span></span>
-            <span class="piece"><b>lah · lr</b><span>လား</span></span>
-            <span class="piece"><b>bu</b><span>ဘူး</span></span>
-            <span class="piece"><b>b · p</b><span>ပြီ</span></span>
-            <span class="piece"><b>p b</b><span>ပြီးပြီ</span></span>
-            <span class="piece"><b>tok · tot</b><span>တော့</span></span>
-          </p>
-        </div>
+            
+          </tbody>
+        </table></div>
+      </div>
+      <div class="chart-group">
+        <h3>Chat shortcuts</h3>
+        <p class="shortcuts">
+            <span class="word"><b>ny</b><span class="my">နေ</span></span>
+            <span class="word"><b>kg</b><span class="my">ကောင်း</span></span>
+            <span class="word"><b>dl · tl</b><span class="my">တယ်</span></span>
+            <span class="word"><b>ll</b><span class="my">လဲ</span></span>
+            <span class="word"><b>ml</b><span class="my">မယ်</span></span>
+            <span class="word"><b>br</b><span class="my">ဘာ</span></span>
+            <span class="word"><b>pr</b><span class="my">ပါ</span></span>
+            <span class="word"><b>sr</b><span class="my">စား · ဆာ</span></span>
+            <span class="word"><b>lah · lr</b><span class="my">လား</span></span>
+            <span class="word"><b>bu</b><span class="my">ဘူး</span></span>
+            <span class="word"><b>b · p</b><span class="my">ပြီ</span></span>
+            <span class="word"><b>p b</b><span class="my">ပြီးပြီ</span></span>
+            <span class="word"><b>tok · tot</b><span class="my">တော့</span></span>
+          
+        </p>
       </div>
     </div>
   </section>
@@ -340,65 +360,81 @@ kbd { font: 500 0.82rem/1 var(--font-mono); padding: 0.2em 0.45em; border: 1px s
   <section class="section band" id="install" aria-labelledby="install-title">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Install</p>
-        <h2 id="install-title">Three steps, about a minute.</h2>
-        <p>For macOS 13 or newer, on Apple silicon or Intel Macs. Windows is below.</p>
+        <p class="label">Install</p>
+        <h2 id="install-title">About a minute on a Mac or PC</h2>
       </div>
-      <div class="steps">
-        <div class="step">
-          <div>
-            <h3>Run the installer</h3>
-            <p>Open Terminal and paste this line. It downloads Myanglish from GitHub and puts it in your keyboards folder.</p>
+      <div class="platforms">
+        <div class="platform" id="mac">
+          <h3>Mac</h3>
+          <p class="platform-meta">macOS 13 or newer, on Apple silicon or Intel</p>
+          <ol class="steps">
+            <li class="step">
+              <span class="step-number">1</span>
+              <div>
+                <h4>Run the installer</h4>
+                <p>Open Terminal and paste this line. It downloads Myanglish from GitHub and puts it in your keyboards folder.</p>
+                <div class="command">
+                  <code id="install-command">curl -fsSL https://github.com/Xuf313/myanglish-keyboard/releases/latest/download/install.sh | bash</code>
+                  <button class="copy" type="button" data-copy="install-command">Copy</button>
+                </div>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step-number">2</span>
+              <div>
+                <h4>Add the keyboard</h4>
+                <p>In <span class="path">System Settings → Keyboard → Input Sources → Edit</span>, click <span class="path">+</span>, search for Myanglish and click Add. Then pick it from the input menu in the menu bar.</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step-number">3</span>
+              <div>
+                <h4>Switch keyboards</h4>
+                <p>Press <kbd>Ctrl</kbd> + <kbd>Space</kbd> to flip between Myanglish and your last keyboard, or use the input menu. macOS's Caps Lock switching leaves third-party keyboards like Myanglish out.</p>
+              </div>
+            </li>
+          </ol>
+          <div class="note">
+            <p>Myanglish is free and not signed with a paid Apple certificate, which is why it installs from Terminal. To remove it, run:</p>
             <div class="command">
-              <code id="install-command">curl -fsSL https://github.com/Xuf313/myanglish-keyboard/releases/latest/download/install.sh | bash</code>
-              <button class="copy" type="button" data-copy="install-command">Copy</button>
+              <code id="uninstall-command">curl -fsSL https://github.com/Xuf313/myanglish-keyboard/releases/latest/download/uninstall.sh | bash</code>
+              <button class="copy" type="button" data-copy="uninstall-command">Copy</button>
             </div>
           </div>
         </div>
-        <div class="step">
-          <div>
-            <h3>Add the keyboard</h3>
-            <p>In <span class="path">System Settings → Keyboard → Input Sources → Edit</span>, click <span class="path">+</span>, search for Myanglish and click Add. Then pick it from the input menu in the menu bar.</p>
-          </div>
-        </div>
-        <div class="step">
-          <div>
-            <h3>Switch keyboards</h3>
-            <p>Press <kbd>Ctrl</kbd> + <kbd>Space</kbd> to flip between Myanglish and your last keyboard, or use the input menu. macOS's Caps Lock switching leaves third-party keyboards like Myanglish out.</p>
-          </div>
-        </div>
-      </div>
-      <p class="note">Myanglish is free and not signed with a paid Apple certificate, which is why it installs from Terminal. To remove it, run <code>curl -fsSL https://github.com/Xuf313/myanglish-keyboard/releases/latest/download/uninstall.sh | bash</code>.</p>
 
-      <div class="section-head" id="windows">
-        <p class="eyebrow">Windows · beta</p>
-        <h2>Windows 10 and 11.</h2>
-        <p>Same typing as on the Mac, in any Windows app. This is a beta: tell us what doesn't work.</p>
-      </div>
-      <div class="steps">
-        <div class="step">
-          <div>
-            <h3>Download and run</h3>
-            <p><a href="https://github.com/Xuf313/myanglish-keyboard/releases/latest/download/Myanglish-Setup.exe">Download Myanglish-Setup.exe</a> and open it. Windows says <span class="path">Windows protected your PC</span> because the installer isn't signed yet: click <span class="path">More info → Run anyway</span>, then allow the administrator prompt.</p>
-          </div>
+        <div class="platform" id="windows">
+          <h3>Windows <span class="tag">Beta</span></h3>
+          <p class="platform-meta">Windows 10 or 11. Same typing as on the Mac, in any Windows app. Tell us what doesn't work.</p>
+          <ol class="steps">
+            <li class="step">
+              <span class="step-number">1</span>
+              <div>
+                <h4>Download and run</h4>
+                <p>Open the installer. Windows says <span class="path">Windows protected your PC</span> because it isn't signed yet: click <span class="path">More info → Run anyway</span>, then allow the administrator prompt.</p>
+                <a class="button download" href="https://github.com/Xuf313/myanglish-keyboard/releases/latest/download/Myanglish-Setup.exe">Download Myanglish-Setup.exe</a>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step-number">2</span>
+              <div>
+                <h4>Switch keyboards</h4>
+                <p>Press <kbd>Win</kbd> + <kbd>Space</kbd> and pick Myanglish, listed under Burmese.</p>
+              </div>
+            </li>
+          </ol>
+          <p class="note">PCs with Smart App Control turned on can't install it until the installer is signed. <kbd>Alt</kbd> + digit isn't available on Windows. To remove it: Settings → Apps → Installed apps → Myanglish → Uninstall.</p>
         </div>
-        <div class="step">
-          <div>
-            <h3>Switch keyboards</h3>
-            <p>Press <kbd>Win</kbd> + <kbd>Space</kbd> and pick Myanglish, listed under Burmese.</p>
-          </div>
-        </div>
       </div>
-      <p class="note">PCs with Smart App Control turned on can't install it until the installer is signed. <kbd>Alt</kbd> + digit isn't available on Windows. To remove it: Settings → Apps → Installed apps → Myanglish → Uninstall.</p>
     </div>
   </section>
 
   <section class="section band" id="keys" aria-labelledby="keys-title">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Keys</p>
-        <h2 id="keys-title">Built for chat speed.</h2>
-        <p>One word at a time: type it, press Space, keep going.</p>
+        <p class="label">Keys</p>
+        <h2 id="keys-title">One word, then Space</h2>
+        <p>Type a word, press Space, keep going. Everything else is here.</p>
       </div>
       <div class="keys-scroll">
         <table class="keys">
@@ -409,29 +445,30 @@ kbd { font: 500 0.82rem/1 var(--font-mono); padding: 0.2em 0.45em; border: 1px s
             <tr><td><kbd>Enter</kbd></td><td>Keeps a Myanglish word in English letters (press again to send). After an English word it is a normal Enter.</td></tr>
             <tr><td><kbd>1</kbd>–<kbd>5</kbd> or a click</td><td>Right after a letter, chooses that suggestion. With no such suggestion (after English, say) or nothing typed, types the number (<code>hello1</code>, <code>nga 5 yauk</code>).</td></tr>
             <tr><td><kbd>Backspace</kbd></td><td>Back into a word you just finished, reopens it with its suggestions. After a wrong pick, it brings back what you typed.</td></tr>
-            <tr><td><kbd>⌥</kbd> + digit</td><td>Always types the digit (<code>m2</code>).</td></tr>
+            <tr><td><kbd>⌥</kbd> + digit</td><td>On a Mac, always types the digit (<code>m2</code>).</td></tr>
             <tr><td><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></td><td>Move the highlight along the suggestions.</td></tr>
             <tr><td>English words</td><td>English words stay English, with no suggestions shown. After an English word, words like <code>go</code> or <code>me</code> stay English too.</td></tr>
             <tr><td><kbd>.</kbd> <kbd>,</kbd></td><td>Right after a word you chose, become <span class="my">။</span> and <span class="my">၊</span>.</td></tr>
             <tr><td>Anything else</td><td>Tab, Esc and other punctuation keep the word in English letters.</td></tr>
             <tr><td><kbd>\</kbd>word</td><td>Keeps that word in English letters (<code>\Htet</code>).</td></tr>
+          
           </tbody>
         </table>
       </div>
     </div>
   </section>
 
-  <section class="section band" aria-labelledby="privacy-title">
+  <section class="section band privacy" aria-labelledby="privacy-title">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Privacy</p>
-        <h2 id="privacy-title">Your words stay on your Mac.</h2>
+        <p class="label">Privacy</p>
+        <h2 id="privacy-title">Your words stay on your computer</h2>
       </div>
-      <div class="promises">
-        <div class="promise"><h3>No internet needed</h3><p>The dictionary and the converter are inside the keyboard. It never connects to the network.</p></div>
-        <div class="promise"><h3>No account, no cost</h3><p>Nothing to sign up for and nothing to pay. The code is open on GitHub.</p></div>
-        <div class="promise"><h3>No permissions</h3><p>Myanglish asks for no special access. It only sees what you type while it is the selected keyboard.</p></div>
-      </div>
+      <ul class="promises">
+        <li class="promise"><h3>No internet needed</h3><p>The dictionary and the converter are inside the keyboard. It never connects to the network.</p></li>
+        <li class="promise"><h3>No account, no cost</h3><p>Nothing to sign up for and nothing to pay. The code is open on GitHub.</p></li>
+        <li class="promise"><h3>Only its own keys</h3><p>It sees what you type only while it is the selected keyboard, and asks for no special access on the Mac.</p></li>
+      </ul>
     </div>
   </section>
 </main>
