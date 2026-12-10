@@ -39,7 +39,7 @@ public:
 private:
     std::optional<std::wstring> keyName(WPARAM virtualKey) const;
     bool caretAtTypedEnd(ITfContext* context);
-    std::wstring textBeforeCaret(ITfContext* context);
+    std::optional<std::wstring> textBeforeCaret(ITfContext* context);
     bool applyAnswer(ITfContext* context, const nlohmann::json& answer, DWORD sessionFlags);
     HRESULT applyEdits(TfEditCookie cookie, ITfContext* context, const nlohmann::json& edits);
     HRESULT insertText(TfEditCookie cookie, ITfContext* context, const std::wstring& text);
@@ -60,6 +60,7 @@ private:
     Microsoft::WRL::ComPtr<ITfRange> typedRange;
     Microsoft::WRL::ComPtr<ITfComposition> composition;
     bool composing = false;
+    std::wstring typedText;
     EngineClient engine;
     std::unique_ptr<CandidateWindow> candidateWindow;
 };

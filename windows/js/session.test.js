@@ -109,3 +109,12 @@ test('windows bundle runs in a plain script context', () => {
   assert.deepEqual(answers.at(-1).edits, [{ type: 'replaceTyped', text: 'ဈေး' }]);
   assert.deepEqual(JSON.parse(vm.runInContext('MyanglishWindows.convert("bite")', context))[0], 'ဗိုက်');
 });
+
+test('cleared text before the caret means no stale space', () => {
+  const { type, ask } = client(createSessions(engine));
+  type('tl ');
+  ask({ op: 'key', key: 'h', before: '' });
+  const response = type('ello ');
+  assert.deepEqual(response.edits, []);
+  assert.equal(response.keyToApp, true);
+});

@@ -22,12 +22,12 @@ export function createSessions(engine) {
     };
   }
 
-  function handleKey(composer, key, before = '') {
+  function handleKey(composer, key, before) {
     const typedBefore = composer.typed();
     if (typedBefore === '') {
-      composer.noteTextBeforeCursor(before.slice(-1));
+      if (typeof before === 'string') composer.noteTextBeforeCursor(before.slice(-1));
       const reopenText = composer.reopenText();
-      if (key === 'Backspace' && reopenText !== null && !before.endsWith(reopenText)) composer.forgetFinishedWord();
+      if (key === 'Backspace' && reopenText !== null && !(typeof before === 'string' && before.endsWith(reopenText))) composer.forgetFinishedWord();
     }
     return respond(typedBefore, key, composer.handleKey(key));
   }
@@ -36,7 +36,7 @@ export function createSessions(engine) {
     const composer = composerFor(String(request.session));
     switch (request.op) {
       case 'key':
-        return handleKey(composer, String(request.key), String(request.before ?? ''));
+        return handleKey(composer, String(request.key), typeof request.before === 'string' ? request.before : undefined);
       case 'pick':
         return respond(composer.typed(), 'Pick', composer.pick(Number(request.index)));
       case 'end': {

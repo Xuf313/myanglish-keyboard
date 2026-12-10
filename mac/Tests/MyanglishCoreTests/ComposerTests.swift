@@ -143,3 +143,5 @@ func namedNonShortcutKeyKeepsComposition(key: String) {
 @Test func backspaceAfterCapsLockReopensWord() { let composer = makeComposer(); typeAll(composer, "zay"); _ = composer.handleKey("CapsLock"); #expect(composer.handleKey("Backspace").reopened == "zay") }
 @Test func capsLockWithNothingTypedChangesNothing() { let composer = makeComposer(); typeAll(composer, "zay "); #expect(composer.handleKey("CapsLock").committed == ""); #expect(composer.handleKey(".").committed == "။") }
 @Test func capsLockWithNothingTypedKeepsContext() { let composer = makeComposer(); typeAll(composer, "zay "); _ = composer.handleKey("CapsLock"); #expect(typeAll(composer, "kya").candidates.first == "ကျ") }
+@Test func knownLatinTextBeforeCaretOverridesStaleBurmeseChoice() { let composer = makeComposer(); typeAll(composer, "tl "); _ = composer.handleKey("ArrowLeft"); composer.noteTextBeforeCursor(""); #expect(typeAll(composer, "hello ").committed == "hello") }
+@Test func knownLatinTextBeforeCaretKeepsPeriod() { let composer = makeComposer(); typeAll(composer, "zay "); composer.noteTextBeforeCursor("a"); #expect(composer.handleKey(".").passThrough) }

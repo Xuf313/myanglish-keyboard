@@ -130,7 +130,9 @@ STDMETHODIMP TextService::OnKeyDown(ITfContext* context, WPARAM wParam, LPARAM, 
     if (!key || context == nullptr) return S_OK;
     if (composing && (typedContext.Get() != context || !caretAtTypedEnd(context))) endWord();
     nlohmann::json request = {{"op", "key"}, {"key", utf8FromWide(*key)}};
-    if (!composing) request["before"] = utf8FromWide(textBeforeCaret(context));
+    if (!composing) {
+        if (auto before = textBeforeCaret(context)) request["before"] = utf8FromWide(*before);
+    }
     auto answer = engine.ask(request);
     if (!answer) {
         forgetTyping();
@@ -164,14 +166,17 @@ bool TextService::caretAtTypedEnd(ITfContext* context) {
         BOOL empty = FALSE;
         caret->IsEmpty(cookie, &empty);
         caret->CompareStart(cookie, typedRange.Get(), TF_ANCHOR_END, &comparison);
-        atEnd = empty && comparison == 0;
+        wchar_t buffer[256] = {};
+        ULONG count = 0;
+        bool sameText = SUCCEEDED(typedRange->GetText(cookie, 0, buffer, 255, &count)) && std::wstring(buffer, count) == typedText;
+        atEnd = empty && comparison == 0 && sameText;
         return S_OK;
     });
     return atEnd;
 }
 
-std::wstring TextService::textBeforeCaret(ITfContext* context) {
-    std::wstring before;
+std::optional<std::wstring> TextService::textBeforeCaret(ITfContext* context) {
+    std::optional<std::wstring> before;
     runEditSession(context, clientId, TF_ES_SYNC | TF_ES_READ, [&](TfEditCookie cookie) {
         TF_SELECTION selection{};
         ULONG fetched = 0;
@@ -183,7 +188,7 @@ std::wstring TextService::textBeforeCaret(ITfContext* context) {
         range->ShiftStart(cookie, -beforeCaretLength, &shifted, nullptr);
         wchar_t buffer[beforeCaretLength + 1] = {};
         ULONG count = 0;
-        if (SUCCEEDED(range->GetText(cookie, 0, buffer, beforeCaretLength, &count))) before.assign(buffer, count);
+        if (SUCCEEDED(range->GetText(cookie, 0, buffer, beforeCaretLength, &count))) before = std::wstring(buffer, count);
         return S_OK;
     });
     return before;
@@ -193,9 +198,10 @@ bool TextService::applyAnswer(ITfContext* context, const nlohmann::json& answer,
     std::vector<std::wstring> candidates;
     for (const auto& candidate : answer.value("candidates", nlohmann::json::array())) candidates.push_back(wideFromUtf8(candidate.get<std::string>()));
     int highlight = answer.value("highlight", 0);
-    bool composingAfter = !answer.value("composition", std::string()).empty();
+    std::wstring compositionAfter = wideFromUtf8(answer.value("composition", std::string()));
+    bool composingAfter = !compositionAfter.empty();
     ComPtr<ITfContext> target = context;
-    HRESULT result = runEditSession(context, clientId, sessionFlags, [this, target, answer, composingAfter, candidates, highlight](TfEditCookie cookie) {
+    HRESULT result = runEditSession(context, clientId, sessionFlags, [this, target, answer, composingAfter, compositionAfter, candidates, highlight](TfEditCookie cookie) {
         HRESULT editResult = applyEdits(cookie, target.Get(), answer.value("edits", nlohmann::json::array()));
         std::optional<RECT> wordRect;
         if (composingAfter && typedRange) {
@@ -207,6 +213,7 @@ bool TextService::applyAnswer(ITfContext* context, const nlohmann::json& answer,
             finishTyping(cookie);
         }
         composing = composingAfter && typedRange != nullptr;
+        typedText = composing ? compositionAfter : std::wstring();
         if (candidateWindow) {
             if (composing && !candidates.empty() && wordRect) candidateWindow->show(candidates, highlight, *wordRect);
             else candidateWindow->hide();

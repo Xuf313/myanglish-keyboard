@@ -91,3 +91,5 @@ test('caps lock keeps an english word right after burmese with a space before it
 test('backspace after caps lock reopens the word', () => { typeAll(composer, 'zay'); composer.handleKey('CapsLock'); assert.equal(composer.handleKey('Backspace').reopened, 'zay'); });
 test('caps lock with nothing typed changes nothing', () => { typeAll(composer, 'zay '); const state = composer.handleKey('CapsLock'); assert.equal(state.committed, ''); assert.equal(composer.handleKey('.').committed, '။'); });
 test('caps lock with nothing typed keeps the context', () => { typeAll(composer, 'zay '); composer.handleKey('CapsLock'); assert.equal(typeAll(composer, 'kya').candidates[0], 'ကျ'); });
+test('known latin text before the caret overrides a stale burmese choice', () => { typeAll(composer, 'tl '); composer.handleKey('ArrowLeft'); composer.noteTextBeforeCursor(''); assert.equal(typeAll(composer, 'hello ').committed, 'hello'); });
+test('known latin text before the caret keeps a period a period', () => { typeAll(composer, 'zay '); composer.noteTextBeforeCursor('a'); assert.equal(composer.handleKey('.').passThrough, true); });

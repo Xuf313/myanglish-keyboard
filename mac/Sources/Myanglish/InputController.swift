@@ -40,7 +40,7 @@ final class InputController: IMKInputController {
             let selection = client.selectedRange()
             typedStart = selection.location == NSNotFound ? nil : selection.location
             backspacesLeftToApp = 0
-            composer.noteTextBeforeCursor(textBefore(selection: selection, length: 1, client: client) ?? "")
+            if let before = textBefore(selection: selection, length: 1, client: client) { composer.noteTextBeforeCursor(before) }
             if key == "Backspace", let reopenText = composer.reopenText, !textBeforeCursor(is: reopenText, selection: selection, client: client) {
                 composer.forgetFinishedWord()
             }

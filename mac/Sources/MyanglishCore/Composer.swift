@@ -51,7 +51,7 @@ public final class Composer {
     private var startedAfterBurmese = false
     private var finished: FinishedWord?
     private var finishedBeforeWord: FinishedWord?
-    private var burmeseBeforeCursor = false
+    private var burmeseBeforeCursor: Bool?
 
     public init(source: CandidateSource) {
         self.source = source
@@ -64,8 +64,9 @@ public final class Composer {
         if composition.isEmpty {
             let followsChoice = justChoseBurmese
             let followsBurmeseText = burmeseBeforeCursor
+            let afterBurmese = followsBurmeseText ?? followsChoice
             justChoseBurmese = false
-            burmeseBeforeCursor = false
+            burmeseBeforeCursor = nil
             if key == "Backspace", finished != nil { return backspaceIntoFinished() }
             if key == Self.keepWordKey {
                 justChoseBurmese = followsChoice
@@ -79,13 +80,13 @@ public final class Composer {
             if Self.isLiteral(key) && !Self.isDigit(key) {
                 finishedBeforeWord = finished
                 finished = nil
-                startedAfterBurmese = followsChoice || followsBurmeseText
+                startedAfterBurmese = afterBurmese
                 composition = key
                 refresh()
                 return state()
             }
             history = []
-            if let inserted = (followsChoice ? Self.burmeseMarks[key] : nil) ?? literalDigit {
+            if let inserted = (afterBurmese ? Self.burmeseMarks[key] : nil) ?? literalDigit {
                 addTrailing(inserted)
                 return state(committed: inserted)
             }
