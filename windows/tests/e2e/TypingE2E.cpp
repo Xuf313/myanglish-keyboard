@@ -19,6 +19,9 @@ struct TypingCase {
 };
 
 constexpr wchar_t backspace = L'\b';
+constexpr wchar_t enter = L'\r';
+constexpr wchar_t capsLock = L'\x14';
+constexpr wchar_t arrowRight = L'\x27';
 HWND editor = nullptr;
 
 void pumpFor(DWORD milliseconds) {
@@ -52,8 +55,9 @@ void pressKey(WORD virtualKey, bool shift) {
 
 void typeKeys(const std::wstring& keys) {
     for (wchar_t key : keys) {
-        if (key == backspace) {
-            pressKey(VK_BACK, false);
+        if (key == backspace || key == enter || key == capsLock || key == arrowRight) {
+            WORD virtualKey = key == backspace ? VK_BACK : key == enter ? VK_RETURN : key == capsLock ? VK_CAPITAL : VK_RIGHT;
+            pressKey(virtualKey, false);
             continue;
         }
         SHORT scan = VkKeyScanW(key);
