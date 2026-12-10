@@ -1,0 +1,28 @@
+#include "KeyMap.h"
+#include <cwctype>
+#include <unordered_map>
+
+namespace {
+constexpr unsigned capsLockKey = 0x14;
+constexpr unsigned digitZero = 0x30;
+constexpr unsigned digitNine = 0x39;
+
+const std::unordered_map<unsigned, std::wstring>& namedKeys() {
+    static const std::unordered_map<unsigned, std::wstring> names = {
+        {0x0D, L"Enter"}, {0x09, L"Tab"}, {0x1B, L"Escape"}, {0x08, L"Backspace"}, {0x2E, L"Delete"},
+        {0x25, L"ArrowLeft"}, {0x26, L"ArrowUp"}, {0x27, L"ArrowRight"}, {0x28, L"ArrowDown"},
+        {0x24, L"Home"}, {0x23, L"End"}, {0x21, L"PageUp"}, {0x22, L"PageDown"}};
+    return names;
+}
+}
+
+std::wstring composerKey(unsigned virtualKey, wchar_t character, bool control, bool alt, bool shift, bool capsLock) {
+    if (virtualKey == capsLockKey) return L"CapsLock";
+    if (control) return L"Shortcut";
+    if (alt && virtualKey >= digitZero && virtualKey <= digitNine) return L"Alt+" + std::wstring(1, static_cast<wchar_t>(L'0' + (virtualKey - digitZero)));
+    if (alt) return L"Shortcut";
+    if (auto named = namedKeys().find(virtualKey); named != namedKeys().end()) return named->second;
+    if (character == 0) return L"Unidentified";
+    if (capsLock && !shift) return std::wstring(1, static_cast<wchar_t>(std::towlower(character)));
+    return std::wstring(1, character);
+}

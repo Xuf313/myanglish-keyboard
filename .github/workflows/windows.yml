@@ -1,0 +1,48 @@
+name: Windows
+
+on:
+  push:
+    paths:
+      - windows/**
+      - engine/**
+      - data/**
+      - test-page/src/**
+      - scripts/**
+      - package.json
+      - package-lock.json
+      - .github/workflows/windows.yml
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-2022
+    env:
+      MYANGLISH_DIST: ${{ github.workspace }}\dist
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - run: cmake -S windows -B build/x64 -A x64
+      - run: cmake --build build/x64 --config Release
+      - run: ctest --test-dir build/x64 -C Release --output-on-failure
+      - run: cmake -S windows -B build/x86 -A Win32
+      - run: cmake --build build/x86 --config Release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: myanglish-windows
+          path: |
+            build/x64/Release/*.exe
+            build/x64/Release/*.dll
+            build/x86/Release/*.dll
+            dist/myanglish-windows.js
+            dist/data.json
