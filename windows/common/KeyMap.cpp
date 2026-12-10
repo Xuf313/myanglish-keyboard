@@ -26,3 +26,17 @@ std::wstring composerKey(unsigned virtualKey, wchar_t character, bool control, b
     if (capsLock && !shift) return std::wstring(1, static_cast<wchar_t>(std::towlower(character)));
     return std::wstring(1, character);
 }
+
+wchar_t usCharacter(unsigned virtualKey, bool shift) {
+    static const std::unordered_map<unsigned, std::pair<wchar_t, wchar_t>> symbols = {
+        {0x20, {L' ', L' '}}, {0xBA, {L';', L':'}}, {0xBB, {L'=', L'+'}}, {0xBC, {L',', L'<'}}, {0xBD, {L'-', L'_'}},
+        {0xBE, {L'.', L'>'}}, {0xBF, {L'/', L'?'}}, {0xC0, {L'`', L'~'}}, {0xDB, {L'[', L'{'}}, {0xDC, {L'\\', L'|'}},
+        {0xDD, {L']', L'}'}}, {0xDE, {L'\'', L'"'}}, {0x6A, {L'*', L'*'}}, {0x6B, {L'+', L'+'}}, {0x6D, {L'-', L'-'}},
+        {0x6E, {L'.', L'.'}}, {0x6F, {L'/', L'/'}}};
+    static const std::wstring shiftedDigits = L")!@#$%^&*(";
+    if (virtualKey >= 'A' && virtualKey <= 'Z') return static_cast<wchar_t>(shift ? virtualKey : virtualKey + 32);
+    if (virtualKey >= digitZero && virtualKey <= digitNine) return shift ? shiftedDigits[virtualKey - digitZero] : static_cast<wchar_t>(virtualKey);
+    if (virtualKey >= 0x60 && virtualKey <= 0x69) return static_cast<wchar_t>(L'0' + (virtualKey - 0x60));
+    if (auto symbol = symbols.find(virtualKey); symbol != symbols.end()) return shift ? symbol->second.second : symbol->second.first;
+    return 0;
+}

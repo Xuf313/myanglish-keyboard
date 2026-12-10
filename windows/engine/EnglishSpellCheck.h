@@ -1,8 +1,8 @@
 #pragma once
+#include <windows.h>
+#include <spellcheck.h>
 #include <string>
 #include <wrl/client.h>
-
-struct ISpellChecker;
 
 class SpellCheck {
 public:
