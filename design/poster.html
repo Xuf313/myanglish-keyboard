@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Myanmar:wght@400;500&display=block">
+<style>
+:root {
+  --page: #f7f4ee;
+  --card: #fdfbf7;
+  --raised: #efe9df;
+  --text: #1f1b16;
+  --text-2: #5e554a;
+  --text-3: #7b7266;
+  --line: rgba(31, 27, 22, 0.09);
+  --line-strong: rgba(31, 27, 22, 0.16);
+  --accent: #1d6b58;
+  --accent-text: #175a4a;
+  --accent-soft: rgba(29, 107, 88, 0.1);
+  --burmese: "Noto Sans Myanmar", "Myanmar Sangam MN", sans-serif;
+  --mono: "JetBrains Mono", Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 1080px; height: 1350px; background: var(--page); color: var(--text); font-family: "Instrument Sans", sans-serif; -webkit-font-smoothing: antialiased; }
+p, h1 { margin: 0; }
+.poster { width: 1080px; height: 1350px; padding: 80px; display: grid; grid-template-rows: auto auto 1fr auto; }
+.brand { display: flex; align-items: center; gap: 16px; font-size: 32px; font-weight: 600; }
+.seal { width: 56px; height: 56px; border-radius: 50%; background: var(--accent); color: var(--page); display: grid; place-items: center; font: 500 44px/1 var(--burmese); padding-top: 4px; }
+h1 { margin-top: 56px; font-size: 96px; line-height: 1.02; font-weight: 500; letter-spacing: -0.035em; }
+.lede { margin-top: 28px; font-size: 32px; line-height: 1.45; color: var(--text-2); max-width: 26ch; }
+.lede code { font: 400 0.92em var(--mono); background: var(--raised); color: var(--text); padding: 2px 10px; border-radius: 6px; }
+.lede .my { font-family: var(--burmese); color: var(--text); }
+.chat { align-self: center; margin-top: 40px; background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: 32px; box-shadow: 0 2px 4px rgba(31, 27, 22, 0.05), 0 32px 64px rgba(31, 27, 22, 0.1); display: grid; gap: 16px; }
+.incoming { justify-self: start; background: var(--raised); border-radius: 32px 32px 32px 8px; padding: 14px 28px 18px; }
+.incoming small { display: block; font-size: 20px; color: var(--text-3); }
+.incoming span { font: 400 34px/1.7 var(--burmese); }
+.outgoing { justify-self: end; text-align: right; }
+.bubble { display: inline-block; background: var(--accent); color: #ffffff; border-radius: 32px 32px 8px 32px; padding: 10px 30px 14px; font: 400 42px/1.7 var(--burmese); }
+.typed { margin-top: 10px; font: 400 22px/1 var(--mono); color: var(--text-3); }
+.row { display: flex; gap: 6px; padding: 6px; border: 1px solid var(--line-strong); border-radius: 16px; background: var(--card); }
+.candidate { display: inline-flex; align-items: baseline; gap: 10px; padding: 2px 18px; border-radius: 10px; }
+.candidate b { font: 400 18px/1 var(--mono); color: var(--text-3); }
+.candidate span { font: 400 30px/1.9 var(--burmese); }
+.candidate.on { background: var(--accent-soft); }
+.candidate.on span { color: var(--accent-text); }
+.field { height: 68px; display: flex; align-items: center; padding: 0 24px; background: var(--raised); border-radius: 16px; font: 400 30px/1 var(--mono); }
+.caret { width: 3px; height: 36px; background: var(--accent); margin-left: 4px; }
+.footer { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; padding-top: 40px; border-top: 1px solid var(--line-strong); }
+.facts { display: grid; gap: 8px; font-size: 26px; color: var(--text-2); }
+.facts strong { color: var(--text); font-weight: 500; }
+.address { text-align: right; font: 400 24px/1.4 var(--mono); color: var(--accent-text); }
+.address small { display: block; font: 400 20px/1.4 "Instrument Sans", sans-serif; color: var(--text-3); }
+</style>
+<div class="poster">
+  <div class="brand"><span class="seal">မ</span>Myanglish</div>
+  <div>
+    <h1>Type Burmese<br>the way you text</h1>
+    <p class="lede">Write <code>bite sr dl</code>, get <span class="my">ဗိုက်ဆာတယ်</span>. In any app, one word at a time.</p>
+  </div>
+  <div class="chat">
+    <p class="incoming"><small>What shall we eat?</small><span>ဘာစားမလဲ</span></p>
+    <div class="outgoing">
+      <span class="bubble">ဗိုက်ဆာတယ်</span>
+      <p class="typed">typed: bite sr dl</p>
+    </div>
+    <div class="row">
+      <span class="candidate on"><b>1</b><span>နေ</span></span>
+      <span class="candidate"><b>2</b><span>နေ့</span></span>
+      <span class="candidate"><b>3</b><span>နေး</span></span>
+    </div>
+    <div class="field">ny<span class="caret"></span></div>
+  </div>
+  <div class="footer">
+    <div class="facts">
+      <p><strong>Free</strong> and works offline</p>
+      <p>Mac, and Windows beta</p>
+    </div>
+    <p class="address"><small>Download and try it</small>xuf313.github.io/myanglish-keyboard</p>
+  </div>
+</div>
+</html>
