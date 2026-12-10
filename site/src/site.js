@@ -80,6 +80,7 @@ field.addEventListener('keydown', event => {
   if (field.value.trim() === '') return;
   const actions = {
     Enter: () => demo.keepTyped(),
+    CapsLock: () => demo.keepTyped(),
     ArrowRight: () => demo.move(1),
     ArrowDown: () => demo.move(1),
     ArrowLeft: () => demo.move(-1),

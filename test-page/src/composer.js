@@ -7,6 +7,7 @@ const SWALLOWED_KEYS = ['Home', 'End', 'Delete', 'PageUp', 'PageDown'];
 const BURMESE_LETTER = /[က-႟]/;
 const ENDS_TYPING_KEYS = ['Shortcut', 'Tab', 'Escape'];
 const HISTORY_WORDS = 3;
+const KEEP_WORD_KEY = 'CapsLock';
 
 export function createComposer(engine) {
   let composition = '';
@@ -118,6 +119,11 @@ export function createComposer(engine) {
       justChoseBurmese = false;
       burmeseBeforeCursor = false;
       if (key === 'Backspace' && finished) return backspaceIntoFinished();
+      if (key === KEEP_WORD_KEY) {
+        justChoseBurmese = followsChoice;
+        burmeseBeforeCursor = followsBurmeseText;
+        return state('', true);
+      }
       if (key === ' ') {
         addTrailing(' ');
         return state('', true);
@@ -155,6 +161,7 @@ export function createComposer(engine) {
       return state();
     }
     if (SWALLOWED_KEYS.includes(key)) return state();
+    if (key === KEEP_WORD_KEY) return keepTyped();
     switch (key) {
       case 'Enter':
         if (candidates.length > 0) return keepTyped();

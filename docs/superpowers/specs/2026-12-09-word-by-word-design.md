@@ -19,6 +19,7 @@ Typing a whole phrase before choosing is slow and the suggestion row changes und
   - no suggestions (English) or the highlighted one is Latin → keep the letters and type the space.
 - **Space** with nothing being typed types a space, so a second Space after a Burmese word spaces words apart.
 - **Enter** keeps the letters. With no suggestions it also reaches the app (new line / send); with suggestions it only keeps the letters.
+- **Caps Lock** while typing a word keeps the letters and never reaches the app (added 2026-12-11 at the user's request). With nothing typed it changes nothing. Capitals don't affect Myanglish letters, and macOS's own Caps Lock switching (if turned on) still happens.
 - 1–5 after a letter, click, ←→↑↓, Backspace, Alt+digit, swallowed keys, Tab/Esc/punctuation/shortcuts: unchanged.
 - **Context:** the composer remembers the last three words it finished (what was typed and what was chosen) and passes them as `convert(word, { history: [{ typed, chosen }] })`. It survives Space; any other key that reaches the app, a cursor move, or focus loss forgets it.
   - Last word Burmese → its word-pair (bigram) bonus applies, and the engine also converts the last 1–3 typed words plus the new one as a phrase; when that phrase starts with what was already chosen, the rest is offered first (`a` → အ, then `yan` → ရမ်း; `thu ngal chin` → ချင်း).

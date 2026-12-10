@@ -38,7 +38,7 @@ mac/release/uninstall.sh
 | anything else | keep what was typed, then the key | the key |
 | `.` `,` | keep what was typed, then the key | `။` / `၊` right after a chosen word, else `.` `,` |
 | other punctuation, ⌘/⌃ shortcuts | insert highlighted, then the key | the key |
-| Caps Lock | handled by macOS; switching keyboards inserts the highlighted suggestion first | handled by macOS |
+| Caps Lock | keep the letters (capitals stay off for Myanglish letters) | handled by macOS |
 | Backspace | edit composition | right after a finished word: reopen it with suggestions; else Backspace |
 | ← → Home End Delete PageUp PageDown | ignored | the key |
 

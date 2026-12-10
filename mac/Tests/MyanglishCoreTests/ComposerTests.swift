@@ -67,7 +67,7 @@ func caretKeySwallowedWhileComposing(key: String) {
 }
 @Test func digitAfterEnglishWordIsTyped() { let composer = makeComposer(); typeAll(composer, "hello"); let state = composer.handleKey("1"); #expect(state.composition == "hello1"); #expect(state.committed == "") }
 
-@Test(arguments: ["Shift", "CapsLock", "Dead", "Process", "Unidentified"])
+@Test(arguments: ["Shift", "Dead", "Process", "Unidentified"])
 func namedNonShortcutKeyKeepsComposition(key: String) {
     let composer = makeComposer()
     typeAll(composer, "\\")
@@ -138,3 +138,8 @@ func namedNonShortcutKeyKeepsComposition(key: String) {
 @Test func reopenedWordDeletedToNothingLetsBackspaceReopenWordBefore() { let composer = makeComposer(); typeAll(composer, "akhu "); typeAll(composer, "kyanor "); _ = composer.handleKey("Backspace"); for _ in 0..<6 { _ = composer.handleKey("Backspace") }; #expect(composer.handleKey("Backspace").reopened == "အခု") }
 @Test func englishWordRightAfterBurmeseTextGetsLeadingSpace() { let composer = makeComposer(); composer.noteTextBeforeCursor("ကျွန်တော်"); #expect(typeAll(composer, "typing ").committed == " typing") }
 @Test func englishWordAfterLatinTextGetsNoExtraSpace() { let composer = makeComposer(); composer.noteTextBeforeCursor("a"); #expect(typeAll(composer, "typing ").committed == "typing") }
+@Test func capsLockKeepsMyanglishWordAsTyped() { let composer = makeComposer(); typeAll(composer, "zay"); let state = composer.handleKey("CapsLock"); #expect(state.committed == "zay"); #expect(state.composition == ""); #expect(!state.passThrough) }
+@Test func capsLockKeepsEnglishWordAfterBurmeseWithLeadingSpace() { let composer = makeComposer(); typeAll(composer, "tl "); typeAll(composer, "ok"); #expect(composer.handleKey("CapsLock").committed == " ok") }
+@Test func backspaceAfterCapsLockReopensWord() { let composer = makeComposer(); typeAll(composer, "zay"); _ = composer.handleKey("CapsLock"); #expect(composer.handleKey("Backspace").reopened == "zay") }
+@Test func capsLockWithNothingTypedChangesNothing() { let composer = makeComposer(); typeAll(composer, "zay "); #expect(composer.handleKey("CapsLock").committed == ""); #expect(composer.handleKey(".").committed == "။") }
+@Test func capsLockWithNothingTypedKeepsContext() { let composer = makeComposer(); typeAll(composer, "zay "); _ = composer.handleKey("CapsLock"); #expect(typeAll(composer, "kya").candidates.first == "ကျ") }

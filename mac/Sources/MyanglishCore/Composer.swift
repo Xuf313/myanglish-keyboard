@@ -39,6 +39,7 @@ public final class Composer {
     private static let burmeseMarks = [".": "။", ",": "၊"]
     private static let endsTypingKeys: Set<String> = ["Shortcut", "Tab", "Escape"]
     private static let historyWords = 3
+    private static let keepWordKey = "CapsLock"
     private static let swallowedKeys: Set<String> = ["Home", "End", "Delete", "PageUp", "PageDown"]
 
     private let source: CandidateSource
@@ -66,6 +67,11 @@ public final class Composer {
             justChoseBurmese = false
             burmeseBeforeCursor = false
             if key == "Backspace", finished != nil { return backspaceIntoFinished() }
+            if key == Self.keepWordKey {
+                justChoseBurmese = followsChoice
+                burmeseBeforeCursor = followsBurmeseText
+                return state(passThrough: true)
+            }
             if key == " " {
                 addTrailing(" ")
                 return state(passThrough: true)
@@ -101,6 +107,7 @@ public final class Composer {
             return state()
         }
         if Self.swallowedKeys.contains(key) { return state() }
+        if key == Self.keepWordKey { return keepTyped() }
         switch key {
         case "Enter":
             if !candidates.isEmpty { return keepTyped() }

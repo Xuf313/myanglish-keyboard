@@ -38,7 +38,7 @@ Type one Myanglish word at a time; suggestions appear under the cursor.
 | English words | stay English with no suggestions; after an English word, words like `go` or `me` stay English too |
 | Tab, Esc, other punctuation | keep the word in English letters |
 | `.` `,` | right after a word you chose, become `။` / `၊` |
-| Caps Lock | handled by macOS (see step 2 above) |
+| Caps Lock | while typing a word, keeps it in English letters (like Enter, never sends); otherwise handled by macOS (see step 2 above) |
 | Ctrl + Space | switches between your last two keyboards, Myanglish included |
 | `\word` | keeps that word in English letters |
 

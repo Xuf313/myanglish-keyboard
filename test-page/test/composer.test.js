@@ -27,7 +27,7 @@ for (const key of ['Home', 'End', 'Delete', 'PageUp', 'PageDown']) {
 }
 test('shortcut with empty composition passes through', () => assert.equal(composer.handleKey('Shortcut').passThrough, true));
 test('arrow left with empty composition passes through', () => assert.equal(composer.handleKey('ArrowLeft').passThrough, true));
-for (const key of ['Shift', 'CapsLock', 'Dead', 'Process', 'Unidentified']) {
+for (const key of ['Shift', 'Dead', 'Process', 'Unidentified']) {
   test(`${key} keeps composition`, () => { typeAll(composer, '\\'); const state = composer.handleKey(key); assert.equal(state.composition, '\\'); assert.equal(state.committed, ''); });
 }
 test('tab leaves typing as typed and passes through', () => { typeAll(composer, 'bite'); const state = composer.handleKey('Tab'); assert.equal(state.committed, 'bite'); assert.equal(state.passThrough, true); });
@@ -86,3 +86,8 @@ test('english word typed right after burmese text gets a space before it', () =>
 test('english word typed after latin text gets no extra space', () => { composer.noteTextBeforeCursor('a'); assert.equal(typeAll(composer, 'typing ').committed, 'typing'); });
 test('digit after an english word is typed', () => { typeAll(composer, 'hello'); const state = composer.handleKey('1'); assert.equal(state.composition, 'hello1'); assert.equal(state.committed, ''); });
 test('digit beyond the suggestions is typed', () => { typeAll(composer, 'k'); const count = engine.convert('k').length; assert.ok(count < 5); assert.equal(composer.handleKey(String(count + 1)).composition, `k${count + 1}`); });
+test('caps lock keeps a myanglish word as typed', () => { typeAll(composer, 'zay'); const state = composer.handleKey('CapsLock'); assert.equal(state.committed, 'zay'); assert.equal(state.composition, ''); assert.equal(state.passThrough, false); });
+test('caps lock keeps an english word right after burmese with a space before it', () => { typeAll(composer, 'tl '); typeAll(composer, 'ok'); assert.equal(composer.handleKey('CapsLock').committed, ' ok'); });
+test('backspace after caps lock reopens the word', () => { typeAll(composer, 'zay'); composer.handleKey('CapsLock'); assert.equal(composer.handleKey('Backspace').reopened, 'zay'); });
+test('caps lock with nothing typed changes nothing', () => { typeAll(composer, 'zay '); const state = composer.handleKey('CapsLock'); assert.equal(state.committed, ''); assert.equal(composer.handleKey('.').committed, '။'); });
+test('caps lock with nothing typed keeps the context', () => { typeAll(composer, 'zay '); composer.handleKey('CapsLock'); assert.equal(typeAll(composer, 'kya').candidates[0], 'ကျ'); });

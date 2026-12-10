@@ -15,12 +15,21 @@ final class InputController: IMKInputController {
     }
 
     override func recognizedEvents(_ sender: Any!) -> Int {
-        Int(NSEvent.EventTypeMask.keyDown.rawValue)
+        Int(NSEvent.EventTypeMask.keyDown.union(.flagsChanged).rawValue)
     }
 
     override func handle(_ event: NSEvent!, client sender: Any!) -> Bool {
-        guard let event, event.type == .keyDown, let composer, let client = sender as? IMKTextInput else { return false }
-        let key = KeyMap.composerKey(keyCode: event.keyCode, characters: event.characters, modifiers: event.modifierFlags)
+        guard let event, let composer, let client = sender as? IMKTextInput else { return false }
+        let key: String
+        switch event.type {
+        case .keyDown:
+            key = KeyMap.composerKey(keyCode: event.keyCode, characters: event.characters, modifiers: event.modifierFlags)
+        case .flagsChanged where event.keyCode == KeyMap.capsLockKeyCode:
+            guard composer.isComposing else { return false }
+            key = KeyMap.capsLockKey
+        default:
+            return false
+        }
         if composer.isComposing && typedStart == nil && client.markedRange().length == 0 {
             endComposition()
         }

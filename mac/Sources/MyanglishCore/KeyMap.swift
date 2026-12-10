@@ -1,6 +1,8 @@
 import AppKit
 
 public enum KeyMap {
+    public static let capsLockKeyCode: UInt16 = 57
+    public static let capsLockKey = "CapsLock"
     private static let namedKeys: [UInt16: String] = [
         36: "Enter", 76: "Enter", 48: "Tab", 53: "Escape", 51: "Backspace", 117: "Delete",
         123: "ArrowLeft", 124: "ArrowRight", 125: "ArrowDown", 126: "ArrowUp",
