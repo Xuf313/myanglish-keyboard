@@ -27,7 +27,7 @@ The app is free and not signed with a paid Apple certificate, which is why it in
 2. Windows shows **"Windows protected your PC"** because the installer isn't signed yet: click **More info → Run anyway**, then allow the administrator prompt.
 3. Press **Win + Space** and pick **Myanglish** (under Burmese).
 
-PCs with **Smart App Control** turned on can't install unsigned apps; free code signing has been applied for. To remove Myanglish: Settings → Apps → Installed apps → Myanglish → Uninstall. Typing works the same as on the Mac; Alt + digit isn't available on Windows.
+PCs with **Smart App Control** turned on can't install unsigned apps, so they can't install Myanglish until it is signed. To remove Myanglish: Settings → Apps → Installed apps → Myanglish → Uninstall. Typing works the same as on the Mac; Alt + digit isn't available on Windows.
 
 ## Use
 

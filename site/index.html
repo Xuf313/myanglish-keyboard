@@ -169,14 +169,15 @@ kbd { font: 500 0.82rem/1 var(--font-mono); padding: 0.2em 0.45em; border: 1px s
   <section class="hero band">
     <div class="wrap">
       <div class="pitch">
-        <p class="eyebrow">Free keyboard for Mac</p>
+        <p class="eyebrow">Free keyboard for Mac · Windows beta</p>
         <h1>Type Burmese the way you <span class="turn">text</span>.</h1>
         <p class="lede">Write <code>ny kg lah</code> and get <span class="my">နေကောင်းလား</span>. Myanglish turns your everyday chat spelling into proper Burmese Unicode, in any app.</p>
         <div class="actions">
           <a class="button primary" href="#install">Install for Mac</a>
+          <a class="button" href="#windows">Windows (beta)</a>
           <a class="button" href="#try">Try it here</a>
         </div>
-        <p class="facts"><span>Free</span><span>Works offline</span><span>Nothing you type leaves your Mac</span></p>
+        <p class="facts"><span>Free</span><span>Works offline</span><span>Nothing you type leaves your computer</span></p>
       </div>
 
       <div class="window" id="try" aria-label="Try Myanglish">
@@ -341,7 +342,7 @@ kbd { font: 500 0.82rem/1 var(--font-mono); padding: 0.2em 0.45em; border: 1px s
       <div class="section-head">
         <p class="eyebrow">Install</p>
         <h2 id="install-title">Three steps, about a minute.</h2>
-        <p>For macOS 13 or newer, on Apple silicon or Intel Macs. Windows is not supported yet.</p>
+        <p>For macOS 13 or newer, on Apple silicon or Intel Macs. Windows is below.</p>
       </div>
       <div class="steps">
         <div class="step">
@@ -368,6 +369,27 @@ kbd { font: 500 0.82rem/1 var(--font-mono); padding: 0.2em 0.45em; border: 1px s
         </div>
       </div>
       <p class="note">Myanglish is free and not signed with a paid Apple certificate, which is why it installs from Terminal. To remove it, run <code>curl -fsSL https://github.com/Xuf313/myanglish-keyboard/releases/latest/download/uninstall.sh | bash</code>.</p>
+
+      <div class="section-head" id="windows">
+        <p class="eyebrow">Windows · beta</p>
+        <h2>Windows 10 and 11.</h2>
+        <p>Same typing as on the Mac, in any Windows app. This is a beta: tell us what doesn't work.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div>
+            <h3>Download and run</h3>
+            <p><a href="https://github.com/Xuf313/myanglish-keyboard/releases/latest/download/Myanglish-Setup.exe">Download Myanglish-Setup.exe</a> and open it. Windows says <span class="path">Windows protected your PC</span> because the installer isn't signed yet: click <span class="path">More info → Run anyway</span>, then allow the administrator prompt.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <h3>Switch keyboards</h3>
+            <p>Press <kbd>Win</kbd> + <kbd>Space</kbd> and pick Myanglish, listed under Burmese.</p>
+          </div>
+        </div>
+      </div>
+      <p class="note">PCs with Smart App Control turned on can't install it until the installer is signed. <kbd>Alt</kbd> + digit isn't available on Windows. To remove it: Settings → Apps → Installed apps → Myanglish → Uninstall.</p>
     </div>
   </section>
 
