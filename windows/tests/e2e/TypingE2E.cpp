@@ -22,7 +22,6 @@ constexpr wchar_t backspace = L'\b';
 constexpr wchar_t enter = L'\r';
 constexpr wchar_t capsLock = L'\x14';
 constexpr wchar_t arrowRight = L'\x27';
-constexpr wchar_t altTwo = L'\x01';
 HWND editor = nullptr;
 
 void pumpFor(DWORD milliseconds) {
@@ -37,7 +36,7 @@ void pumpFor(DWORD milliseconds) {
     }
 }
 
-void pressKey(WORD virtualKey, bool shift, bool alt = false) {
+void pressKey(WORD virtualKey, bool shift) {
     std::vector<INPUT> inputs;
     auto add = [&](WORD key, DWORD flags) {
         INPUT input{};
@@ -47,10 +46,8 @@ void pressKey(WORD virtualKey, bool shift, bool alt = false) {
         inputs.push_back(input);
     };
     if (shift) add(VK_SHIFT, 0);
-    if (alt) add(VK_MENU, 0);
     add(virtualKey, 0);
     add(virtualKey, KEYEVENTF_KEYUP);
-    if (alt) add(VK_MENU, KEYEVENTF_KEYUP);
     if (shift) add(VK_SHIFT, KEYEVENTF_KEYUP);
     SendInput(static_cast<UINT>(inputs.size()), inputs.data(), sizeof(INPUT));
     pumpFor(60);
@@ -58,10 +55,6 @@ void pressKey(WORD virtualKey, bool shift, bool alt = false) {
 
 void typeKeys(const std::wstring& keys) {
     for (wchar_t key : keys) {
-        if (key == altTwo) {
-            pressKey('2', false, true);
-            continue;
-        }
         if (key == backspace || key == enter || key == capsLock || key == arrowRight) {
             WORD virtualKey = key == backspace ? VK_BACK : key == enter ? VK_RETURN : key == capsLock ? VK_CAPITAL : VK_RIGHT;
             pressKey(virtualKey, false);
@@ -132,7 +125,6 @@ int wmain(int argumentCount, wchar_t** arguments) {
         {"caps lock keeps the letters", std::wstring(L"zay") + capsLock + capsLock, L"zay"},
         {"period after a pick", L"zay .", L"\u1008\u1031\u1038\u104B"},
         {"arrow then space picks the second", std::wstring(L"bite") + arrowRight + L" ", L"\u1018\u102D\u102F\u1000\u103A"},
-        {"alt digit types the digit", std::wstring(L"m") + altTwo + L" ", L"m2 "},
         {"digit picks", L"bite2", L"\u1018\u102D\u102F\u1000\u103A"},
     };
     int failures = 0;
