@@ -120,6 +120,12 @@ int wmain(int argumentCount, wchar_t** arguments) {
         {"backspace after kyanor= reopens it", std::wstring(L"kyanor=") + backspace, L"kyanor"},
         {"digit after english is typed", L"hello1", L"hello1"},
         {"english after burmese gets a space", L"tl hello ", L"တယ် hello "},
+        {"typo fixed with backspace", std::wstring(L"zayy") + backspace + L" ", L"\u1008\u1031\u1038"},
+        {"enter keeps the letters", std::wstring(L"zay") + enter, L"zay"},
+        {"caps lock keeps the letters", std::wstring(L"zay") + capsLock + capsLock, L"zay"},
+        {"period after a pick", L"zay .", L"\u1008\u1031\u1038\u104B"},
+        {"arrow then space picks the second", std::wstring(L"bite") + arrowRight + L" ", L"\u1018\u102D\u102F\u1000\u103A"},
+        {"digit picks", L"bite2", L"\u1018\u102D\u102F\u1000\u103A"},
     };
     int failures = 0;
     for (const TypingCase& typingCase : cases) {
