@@ -1,17 +1,17 @@
 # Myanglish Keyboard for Windows — Design
 
-Date: 2026-12-09
+Date: 2026-12-09 (approved 2026-12-11; typing rules updated to Mac 1.7)
 
 ## Intent
 
-Bring the Myanglish keyboard (type Burmese the way people text: `bite sr dl` → ဗိုက်ဆာတယ်) to Windows, so Windows users get the same keyboard Mac users have in version 1.5, in any Windows app. Windows users are a large share of Burmese chat users, and the user wants them served without asking anyone to pay.
+Bring the Myanglish keyboard (type Burmese the way people text: `bite sr dl` → ဗိုက်ဆာတယ်) to Windows, so Windows users get the same keyboard Mac users have in version 1.7, in any Windows app. Windows users are a large share of Burmese chat users, and the user wants them served without asking anyone to pay.
 
 The project's existing spec (`docs/superpowers/specs/2026-11-30-myanglish-keyboard-design.md`) defines the conversion engine and the typing rules; this document covers only what is new for Windows.
 
 ## Goals
 
 - A real Windows keyboard: listed in Settings → Time & Language → Language & region, switched with Win + Space like any other keyboard, working in any app that accepts typed text.
-- Identical behaviour to Mac 1.5: same engine, same dictionary and data, same typing rules (below), same suggestion row, same English detection.
+- Identical behaviour to Mac 1.7: same engine, same dictionary and data, same typing rules (below), same suggestion row, same English detection.
 - Completely free to build, install and use: built by GitHub Actions on GitHub's Windows machines (free for this public repository), installed from a GitHub release.
 - One engine for every platform: dictionary and rule fixes made once reach Mac, Windows and the website together.
 
@@ -52,17 +52,17 @@ The user chose A.
 - The Windows keyboard runs `dist/myanglish-engine.js` and `dist/data.json` unchanged, in **QuickJS** (MIT licence; pin an exact release).
 - **One shared conversion helper** (builder's call, 2026-12-09): the engine and dictionary load once, in a small 64-bit helper program (`MyanglishEngine.exe`) that the keyboard DLL starts on first use and talks to over a local named pipe, instead of loading the 2.4 MB dictionary into every app. The helper only converts text and answers the composer: it never sees keys except the ones the keyboard DLL forwards while Myanglish is the selected keyboard, it has no window, no network access, and it exits when no keyboard instance has used it for a while. Both the 64-bit and 32-bit DLLs use the same helper. If the helper can't be reached, the keyboard passes every key through so typing never breaks. The engine is created with the same `createEngine(data, { isEnglishWord })` call the Mac uses.
 - The key-handling rules are the reference `test-page/src/composer.js`, run inside QuickJS as well, so Windows cannot drift from the test page. The Mac keeps its Swift port.
-- The "what to change in the document" rules (Mac `InlinePlanner`: insert a letter, let Backspace through, replace the typed text with the chosen Burmese, change nothing when the typing is kept) get a JavaScript twin next to `composer.js`, tested in Node with the same cases as the Swift tests, and run in QuickJS on Windows.
+- The "what to change in the document" rules get a JavaScript planner next to `composer.js` (`test-page/src/planner.js`), tested in Node and run in QuickJS on Windows: insert typed letters, replace the typed word with the chosen text, rewrite the typed word on Backspace, replace the finished word before the caret when Backspace reopens it, change nothing when the typing is kept. Unlike the Mac (where Chromium apps receive keys an input method already handled), a TSF keyboard that eats a key keeps it from the app, so on Windows Myanglish makes every edit itself in its edit session and eats the key.
 - `isEnglishWord` on Windows uses the **Windows Spell Checking API** (`ISpellCheckerFactory` / `ISpellChecker`, language `en-US`); if that language isn't available, it returns false and the built-in word list still applies.
 
-### Typing rules (identical to Mac 1.5)
+### Typing rules (identical to Mac 1.7)
 
 - Letters, `\` and `'` start or extend the typed word. Typing is word by word (`2026-12-09-word-by-word-design.md`): Space chooses the highlighted Burmese word with no space, or keeps an English word and types the space; the last three words guide the next.
 - Typed letters go **straight into the document as plain text, with no underline**. Choosing a suggestion replaces exactly those letters with the Burmese. If the user doesn't choose, the letters stay.
-- Choose with **Space** (the highlighted suggestion), **1–5** typed right after a letter, or a **click**. **Enter** keeps the letters; on English (no suggestions) it acts as a normal Enter.
+- Choose with **Space** (the highlighted suggestion), **1–5** typed right after a letter when that suggestion exists (otherwise the digit is typed, `hello1`), or a **click**. **Enter** and **Caps Lock** keep the letters; Enter on English (no suggestions) also acts as a normal Enter. An English word finished right after Burmese text gets a space in front. Letters typed with Caps Lock on stay lowercase; Shift makes capitals.
 - Digits with nothing typed are typed; **Alt + digit** always types the digit.
 - **← → ↑ ↓** move the highlight. Home, End, Delete, Page Up and Page Down are ignored while a word is being typed.
-- **Backspace** deletes the last typed letter (the app deletes it; Myanglish updates its own copy).
+- **Backspace** deletes the last typed letter. Right after a finished word (a pick, or a kept word plus one space or mark) it reopens that word with its suggestions, only if the text before the caret still matches.
 - Tab, Esc, punctuation, Ctrl/Win shortcuts and clicking elsewhere keep the typed text and then reach the app as usual. `.` and `,` typed right after a chosen Burmese word become ။ and ၊.
 - English words get no suggestion window at all; after an English word, words valid in both languages stay English too.
 - If the caret moves away mid-word (mouse click, another program changing the text), Myanglish stops composing and leaves the text alone; it must never replace text it didn't type.
