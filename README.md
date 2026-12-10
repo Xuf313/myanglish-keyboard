@@ -21,6 +21,14 @@ Myanglish needs no special permissions. From 1.2 on it no longer uses Input Moni
 
 The app is free and not signed with a paid Apple certificate, which is why it installs from Terminal instead of a download page.
 
+## Windows (beta, Windows 10 1809+ and Windows 11)
+
+1. Download **Myanglish-Setup.exe** from the [releases page](https://github.com/Xuf313/myanglish-keyboard/releases) and open it.
+2. Windows shows **"Windows protected your PC"** because the installer isn't signed yet: click **More info → Run anyway**, then allow the administrator prompt.
+3. Press **Win + Space** and pick **Myanglish** (under Burmese).
+
+PCs with **Smart App Control** turned on can't install unsigned apps; free code signing has been applied for. To remove Myanglish: Settings → Apps → Installed apps → Myanglish → Uninstall. Typing works the same as on the Mac; Alt + digit isn't available on Windows.
+
 ## Use
 
 Type one Myanglish word at a time; suggestions appear under the cursor.

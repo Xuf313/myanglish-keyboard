@@ -45,7 +45,6 @@ jobs:
           $version = if ($env:GITHUB_EVENT_NAME -eq 'release') { $env:GITHUB_REF_NAME.TrimStart('v') } else { '0.0.0' }
           & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$version" "/DRepoRoot=$env:GITHUB_WORKSPACE" windows\installer\Myanglish.iss
       - name: Install, check and uninstall
-        continue-on-error: true
         shell: powershell
         run: |
           Start-Process build\installer\Myanglish-Setup.exe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/LOG=install.log' -Wait
@@ -60,7 +59,7 @@ jobs:
           if ($selfTest.ExitCode -ne 0) { throw "engine self test failed: $($selfTest.ExitCode)" }
           chcp 65001 | Out-Null
           & build\x64\Release\myanglish_e2e.exe "$env:ProgramFiles\Myanglish\MyanglishEngine.exe"
-          Write-Host "typing test exit code: $LASTEXITCODE"
+          if ($LASTEXITCODE -ne 0) { throw "typing test failed: $LASTEXITCODE" }
           Start-Process "$env:ProgramFiles\Myanglish\unins000.exe" -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait
           Start-Sleep -Seconds 3
           if (Test-Path "Registry::HKEY_CLASSES_ROOT\CLSID\$clsid") { throw 'still registered after uninstall' }
