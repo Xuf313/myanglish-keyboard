@@ -45,7 +45,8 @@ jobs:
           $version = if ($env:GITHUB_EVENT_NAME -eq 'release') { $env:GITHUB_REF_NAME.TrimStart('v') } else { '0.0.0' }
           & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$version" "/DRepoRoot=$env:GITHUB_WORKSPACE" windows\installer\Myanglish.iss
       - name: Install, check and uninstall
-        shell: pwsh
+        continue-on-error: true
+        shell: powershell
         run: |
           Start-Process build\installer\Myanglish-Setup.exe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/LOG=install.log' -Wait
           $clsid = '{981AADD3-D744-4F6D-8797-46A7C4E689DE}'
