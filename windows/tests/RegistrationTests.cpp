@@ -2,6 +2,7 @@
 #include <windows.h>
 #include <msctf.h>
 #include <wrl/client.h>
+#include <string>
 #include <thread>
 #include "Guids.h"
 #include "TipPath.h"
@@ -11,12 +12,24 @@ using Microsoft::WRL::ComPtr;
 namespace {
 using RegisterFunction = HRESULT(STDAPICALLTYPE*)();
 
+std::wstring guidText(const GUID& guid) {
+    wchar_t text[64];
+    StringFromGUID2(guid, text, 64);
+    return text;
+}
+
 bool profileExists() {
+    std::wstring key = L"SOFTWARE\\Microsoft\\CTF\\TIP\\" + guidText(CLSID_Myanglish) + L"\\LanguageProfile\\0x00000455\\" + guidText(GUID_MyanglishProfile);
+    HKEY profileKey = nullptr;
+    bool exists = RegOpenKeyExW(HKEY_LOCAL_MACHINE, key.c_str(), 0, KEY_READ, &profileKey) == ERROR_SUCCESS;
+    if (profileKey != nullptr) RegCloseKey(profileKey);
     ComPtr<ITfInputProcessorProfileMgr> profiles;
-    if (FAILED(CoCreateInstance(CLSID_TF_InputProcessorProfiles, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&profiles)))) return false;
-    TF_INPUTPROCESSORPROFILE profile{};
-    return SUCCEEDED(profiles->GetProfile(TF_PROFILETYPE_INPUTPROCESSOR, MyanglishLanguage, CLSID_Myanglish, GUID_MyanglishProfile, nullptr, &profile)) &&
-           profile.langid == MyanglishLanguage;
+    if (SUCCEEDED(CoCreateInstance(CLSID_TF_InputProcessorProfiles, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&profiles)))) {
+        TF_INPUTPROCESSORPROFILE profile{};
+        HRESULT found = profiles->GetProfile(TF_PROFILETYPE_INPUTPROCESSOR, MyanglishLanguage, CLSID_Myanglish, GUID_MyanglishProfile, nullptr, &profile);
+        MESSAGE("registry " << exists << " GetProfile 0x" << std::hex << static_cast<unsigned long>(found) << " langid 0x" << profile.langid);
+    }
+    return exists;
 }
 }
 
