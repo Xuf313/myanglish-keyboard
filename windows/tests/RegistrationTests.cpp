@@ -2,6 +2,7 @@
 #include <windows.h>
 #include <msctf.h>
 #include <wrl/client.h>
+#include <cstdio>
 #include <string>
 #include <thread>
 #include "Guids.h"
@@ -18,7 +19,7 @@ std::wstring guidText(const GUID& guid) {
     return text;
 }
 
-bool profileExists() {
+bool profileExists(std::string& details) {
     std::wstring key = L"SOFTWARE\\Microsoft\\CTF\\TIP\\" + guidText(CLSID_Myanglish) + L"\\LanguageProfile\\0x00000455\\" + guidText(GUID_MyanglishProfile);
     HKEY profileKey = nullptr;
     bool exists = RegOpenKeyExW(HKEY_LOCAL_MACHINE, key.c_str(), 0, KEY_READ, &profileKey) == ERROR_SUCCESS;
@@ -27,7 +28,9 @@ bool profileExists() {
     if (SUCCEEDED(CoCreateInstance(CLSID_TF_InputProcessorProfiles, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&profiles)))) {
         TF_INPUTPROCESSORPROFILE profile{};
         HRESULT found = profiles->GetProfile(TF_PROFILETYPE_INPUTPROCESSOR, MyanglishLanguage, CLSID_Myanglish, GUID_MyanglishProfile, nullptr, &profile);
-        MESSAGE("registry " << exists << " GetProfile 0x" << std::hex << static_cast<unsigned long>(found) << " langid 0x" << profile.langid);
+        char text[96];
+        snprintf(text, sizeof(text), "registry %d GetProfile 0x%08lx langid 0x%04x; ", exists ? 1 : 0, static_cast<unsigned long>(found), profile.langid);
+        details += text;
     }
     return exists;
 }
@@ -38,6 +41,7 @@ TEST_CASE("register adds the burmese profile and unregister removes it") {
     HRESULT unregistered = E_FAIL;
     bool existedAfterRegister = false;
     bool existedAfterUnregister = true;
+    std::string details;
     std::thread([&] {
         CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
         HMODULE tip = LoadLibraryW(MYANGLISH_TIP_DLL);
@@ -46,13 +50,14 @@ TEST_CASE("register adds the burmese profile and unregister removes it") {
             auto unregisterServer = reinterpret_cast<RegisterFunction>(GetProcAddress(tip, "DllUnregisterServer"));
             if (registerServer != nullptr && unregisterServer != nullptr) {
                 registered = registerServer();
-                existedAfterRegister = profileExists();
+                existedAfterRegister = profileExists(details);
                 unregistered = unregisterServer();
-                existedAfterUnregister = profileExists();
+                existedAfterUnregister = profileExists(details);
             }
         }
         CoUninitialize();
     }).join();
+    MESSAGE(details);
     CHECK(registered == S_OK);
     CHECK(existedAfterRegister);
     CHECK(unregistered == S_OK);
