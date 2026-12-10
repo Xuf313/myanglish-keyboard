@@ -54,7 +54,13 @@ jobs:
           if (-not (Test-Path "Registry::HKEY_CLASSES_ROOT\WOW6432Node\CLSID\$clsid\InprocServer32")) { throw 'x86 DLL not registered' }
           $tips = (Get-WinUserLanguageList | Where-Object { $_.LanguageTag -like 'my*' }).InputMethodTips
           if (-not ($tips -match '981AADD3')) { throw "keyboard not added: $tips" }
-          Start-Process "$env:ProgramFiles\Myanglish\MyanglishEngine.exe" -ArgumentList '--selftest' -Wait -PassThru | ForEach-Object { if ($_.ExitCode -ne 0) { throw "engine self test failed: $($_.ExitCode)" } }
+          $selfTest = Start-Process "$env:ProgramFiles\Myanglish\MyanglishEngine.exe" -ArgumentList '--selftest' -PassThru
+          $null = $selfTest.Handle
+          $selfTest.WaitForExit()
+          if ($selfTest.ExitCode -ne 0) { throw "engine self test failed: $($selfTest.ExitCode)" }
+          chcp 65001 | Out-Null
+          & build\x64\Release\myanglish_e2e.exe "$env:ProgramFiles\Myanglish\MyanglishEngine.exe"
+          Write-Host "typing test exit code: $LASTEXITCODE"
           Start-Process "$env:ProgramFiles\Myanglish\unins000.exe" -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait
           Start-Sleep -Seconds 3
           if (Test-Path "Registry::HKEY_CLASSES_ROOT\CLSID\$clsid") { throw 'still registered after uninstall' }

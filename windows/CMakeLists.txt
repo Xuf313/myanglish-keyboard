@@ -46,3 +46,7 @@ target_link_libraries(myanglish_tests PRIVATE myanglish_common myanglish_engine_
 target_include_directories(myanglish_tests PRIVATE "${CMAKE_BINARY_DIR}/generated/$<CONFIG>" tip)
 add_dependencies(myanglish_tests MyanglishEngine MyanglishTip)
 add_test(NAME myanglish_tests COMMAND myanglish_tests)
+
+add_executable(myanglish_e2e tests/e2e/TypingE2E.cpp)
+target_include_directories(myanglish_e2e PRIVATE tip)
+target_link_libraries(myanglish_e2e PRIVATE myanglish_common)

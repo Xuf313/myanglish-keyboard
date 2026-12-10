@@ -1,0 +1,134 @@
+#include <windows.h>
+#include <msctf.h>
+#include <richedit.h>
+#include <wrl/client.h>
+#include <cstdio>
+#include <string>
+#include <vector>
+#include "Guids.h"
+#include "Pipe.h"
+#include "Text.h"
+
+using Microsoft::WRL::ComPtr;
+
+namespace {
+struct TypingCase {
+    const char* name;
+    std::wstring keys;
+    std::wstring expected;
+};
+
+constexpr wchar_t backspace = L'\b';
+HWND editor = nullptr;
+
+void pumpFor(DWORD milliseconds) {
+    ULONGLONG until = GetTickCount64() + milliseconds;
+    MSG message;
+    while (GetTickCount64() < until) {
+        while (PeekMessageW(&message, nullptr, 0, 0, PM_REMOVE)) {
+            TranslateMessage(&message);
+            DispatchMessageW(&message);
+        }
+        Sleep(5);
+    }
+}
+
+void pressKey(WORD virtualKey, bool shift) {
+    std::vector<INPUT> inputs;
+    auto add = [&](WORD key, DWORD flags) {
+        INPUT input{};
+        input.type = INPUT_KEYBOARD;
+        input.ki.wVk = key;
+        input.ki.dwFlags = flags;
+        inputs.push_back(input);
+    };
+    if (shift) add(VK_SHIFT, 0);
+    add(virtualKey, 0);
+    add(virtualKey, KEYEVENTF_KEYUP);
+    if (shift) add(VK_SHIFT, KEYEVENTF_KEYUP);
+    SendInput(static_cast<UINT>(inputs.size()), inputs.data(), sizeof(INPUT));
+    pumpFor(60);
+}
+
+void typeKeys(const std::wstring& keys) {
+    for (wchar_t key : keys) {
+        if (key == backspace) {
+            pressKey(VK_BACK, false);
+            continue;
+        }
+        SHORT scan = VkKeyScanW(key);
+        pressKey(static_cast<WORD>(LOBYTE(scan)), (HIBYTE(scan) & 1) != 0);
+    }
+}
+
+std::wstring editorText() {
+    int length = GetWindowTextLengthW(editor);
+    std::wstring text(static_cast<size_t>(length) + 1, L'\0');
+    GetWindowTextW(editor, text.data(), length + 1);
+    text.resize(static_cast<size_t>(length));
+    return text;
+}
+
+bool activateMyanglish() {
+    ComPtr<ITfInputProcessorProfileMgr> profiles;
+    if (FAILED(CoCreateInstance(CLSID_TF_InputProcessorProfiles, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&profiles)))) return false;
+    HRESULT result = profiles->ActivateProfile(TF_PROFILETYPE_INPUTPROCESSOR, MyanglishLanguage, CLSID_Myanglish, GUID_MyanglishProfile, nullptr,
+                                               TF_IPPMF_FORPROCESS | TF_IPPMF_DONTCARECURRENTINPUTLANGUAGE);
+    std::printf("ActivateProfile 0x%08lx\n", static_cast<unsigned long>(result));
+    return SUCCEEDED(result);
+}
+
+bool engineReady(const wchar_t* enginePath) {
+    std::wstring commandLine = L"\"" + std::wstring(enginePath) + L"\"";
+    STARTUPINFOW startup{sizeof(startup)};
+    PROCESS_INFORMATION process{};
+    if (CreateProcessW(nullptr, commandLine.data(), nullptr, nullptr, FALSE, 0, nullptr, nullptr, &startup, &process)) {
+        CloseHandle(process.hThread);
+        CloseHandle(process.hProcess);
+    }
+    PipeClient client(enginePipeName());
+    return client.connect(60000);
+}
+}
+
+int wmain(int argumentCount, wchar_t** arguments) {
+    if (argumentCount < 2) return 2;
+    CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
+    if (!engineReady(arguments[1])) {
+        std::printf("engine not reachable\n");
+        return 3;
+    }
+    LoadLibraryW(L"msftedit.dll");
+    HWND frame = CreateWindowExW(0, L"STATIC", L"Myanglish typing test", WS_OVERLAPPEDWINDOW | WS_VISIBLE, 100, 100, 800, 300, nullptr, nullptr, nullptr, nullptr);
+    editor = CreateWindowExW(0, MSFTEDIT_CLASS, L"", WS_CHILD | WS_VISIBLE | ES_MULTILINE, 10, 10, 760, 240, frame, nullptr, nullptr, nullptr);
+    SendMessageW(editor, EM_SETEDITSTYLE, SES_USECTF | SES_CTFALLOWEMBED | SES_CTFALLOWSMARTTAG | SES_CTFALLOWPROOFING, SES_USECTF | SES_CTFALLOWEMBED | SES_CTFALLOWSMARTTAG | SES_CTFALLOWPROOFING);
+    SetForegroundWindow(frame);
+    SetFocus(editor);
+    pumpFor(500);
+    if (!activateMyanglish()) return 4;
+    pumpFor(500);
+    std::printf("foreground is test window: %d\n", GetForegroundWindow() == frame ? 1 : 0);
+
+    std::vector<TypingCase> cases = {
+        {"zay kya tl", L"zay kya tl ", L"ဈေးကျတယ်"},
+        {"english keeps its space", L"hello ", L"hello "},
+        {"backspace after a pick brings back letters", std::wstring(L"zay ") + backspace, L"zay"},
+        {"backspace after kyanor= reopens it", std::wstring(L"kyanor=") + backspace, L"kyanor"},
+        {"digit after english is typed", L"hello1", L"hello1"},
+        {"english after burmese gets a space", L"tl hello ", L"တယ် hello "},
+    };
+    int failures = 0;
+    for (const TypingCase& typingCase : cases) {
+        SetWindowTextW(editor, L"");
+        SetFocus(editor);
+        pumpFor(200);
+        typeKeys(typingCase.keys);
+        pumpFor(300);
+        std::wstring actual = editorText();
+        bool passed = actual == typingCase.expected;
+        failures += passed ? 0 : 1;
+        std::printf("%s: %s (got \"%s\")\n", passed ? "PASS" : "FAIL", typingCase.name, utf8FromWide(actual).c_str());
+    }
+    DestroyWindow(frame);
+    return failures == 0 ? 0 : 1;
+}
