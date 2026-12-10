@@ -8,8 +8,8 @@
 using Microsoft::WRL::ComPtr;
 
 namespace {
-constexpr GUID categories[] = {GUID_TFCAT_TIP_KEYBOARD, GUID_TFCAT_TIPCAP_IMMERSIVESUPPORT, GUID_TFCAT_TIPCAP_SYSTRAYSUPPORT};
-constexpr HKL usSubstitute = reinterpret_cast<HKL>(static_cast<ULONG_PTR>(0x04090409));
+const GUID* const categories[] = {&GUID_TFCAT_TIP_KEYBOARD, &GUID_TFCAT_TIPCAP_IMMERSIVESUPPORT, &GUID_TFCAT_TIPCAP_SYSTRAYSUPPORT};
+constexpr ULONG_PTR usSubstituteLayout = 0x04090409;
 
 std::wstring clsidText() {
     wchar_t text[64];
@@ -42,15 +42,15 @@ HRESULT registerProfile() {
     std::wstring path = modulePath();
     return profiles->RegisterProfile(CLSID_Myanglish, MyanglishLanguage, GUID_MyanglishProfile, MyanglishDisplayName,
                                      static_cast<ULONG>(wcslen(MyanglishDisplayName)), path.c_str(), static_cast<ULONG>(path.size()), 0,
-                                     usSubstitute, 0, TRUE, 0);
+                                     reinterpret_cast<HKL>(usSubstituteLayout), 0, TRUE, 0);
 }
 
 HRESULT registerCategories() {
     ComPtr<ITfCategoryMgr> categoryManager;
     HRESULT result = CoCreateInstance(CLSID_TF_CategoryMgr, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&categoryManager));
     if (FAILED(result)) return result;
-    for (const GUID& category : categories) {
-        result = categoryManager->RegisterCategory(CLSID_Myanglish, category, CLSID_Myanglish);
+    for (const GUID* category : categories) {
+        result = categoryManager->RegisterCategory(CLSID_Myanglish, *category, CLSID_Myanglish);
         if (FAILED(result)) return result;
     }
     return S_OK;
@@ -68,7 +68,7 @@ HRESULT registerServer() {
 HRESULT unregisterServer() {
     ComPtr<ITfCategoryMgr> categoryManager;
     if (SUCCEEDED(CoCreateInstance(CLSID_TF_CategoryMgr, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&categoryManager)))) {
-        for (const GUID& category : categories) categoryManager->UnregisterCategory(CLSID_Myanglish, category, CLSID_Myanglish);
+        for (const GUID* category : categories) categoryManager->UnregisterCategory(CLSID_Myanglish, *category, CLSID_Myanglish);
     }
     ComPtr<ITfInputProcessorProfileMgr> profiles;
     if (SUCCEEDED(CoCreateInstance(CLSID_TF_InputProcessorProfiles, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&profiles)))) {

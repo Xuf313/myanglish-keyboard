@@ -37,12 +37,36 @@ jobs:
       - run: ctest --test-dir build/x64 -C Release --output-on-failure
       - run: cmake -S windows -B build/x86 -A Win32 -DMYANGLISH_TIP_ONLY=ON
       - run: cmake --build build/x86 --config Release
+      - name: Sign
+        run: echo "Unsigned until SignPath Foundation signing is approved"
+      - name: Build installer
+        shell: pwsh
+        run: |
+          $version = if ($env:GITHUB_EVENT_NAME -eq 'release') { $env:GITHUB_REF_NAME.TrimStart('v') } else { '0.0.0' }
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$version" "/DRepoRoot=$env:GITHUB_WORKSPACE" windows\installer\Myanglish.iss
+      - name: Install, check and uninstall
+        shell: pwsh
+        run: |
+          Start-Process build\installer\Myanglish-Setup.exe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/LOG=install.log' -Wait
+          $clsid = '{981AADD3-D744-4F6D-8797-46A7C4E689DE}'
+          if (-not (Test-Path "Registry::HKEY_CLASSES_ROOT\CLSID\$clsid\InprocServer32")) { throw 'x64 DLL not registered' }
+          if (-not (Test-Path "Registry::HKEY_CLASSES_ROOT\WOW6432Node\CLSID\$clsid\InprocServer32")) { throw 'x86 DLL not registered' }
+          $tips = (Get-WinUserLanguageList | Where-Object { $_.LanguageTag -like 'my*' }).InputMethodTips
+          if (-not ($tips -match '981AADD3')) { throw "keyboard not added: $tips" }
+          Start-Process "$env:ProgramFiles\Myanglish\MyanglishEngine.exe" -ArgumentList '--selftest' -Wait -PassThru | ForEach-Object { if ($_.ExitCode -ne 0) { throw "engine self test failed: $($_.ExitCode)" } }
+          Start-Process "$env:ProgramFiles\Myanglish\unins000.exe" -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait
+          Start-Sleep -Seconds 3
+          if (Test-Path "Registry::HKEY_CLASSES_ROOT\CLSID\$clsid") { throw 'still registered after uninstall' }
+          if ((Get-WinUserLanguageList | Where-Object { $_.LanguageTag -like 'my*' })) { throw 'Burmese left behind' }
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: myanglish-windows
           path: |
-            build/x64/Release/*.exe
-            build/x64/Release/*.dll
-            build/x86/Release/*.dll
-            dist/myanglish-windows.js
-            dist/data.json
+            build/installer/Myanglish-Setup.exe
+            install.log
+      - name: Attach to release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload ${{ github.event.release.tag_name }} build/installer/Myanglish-Setup.exe --clobber
