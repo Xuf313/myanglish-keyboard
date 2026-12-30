@@ -73,6 +73,22 @@ std::wstring editorText() {
     return text;
 }
 
+int runCases(const char* editorName, const std::vector<TypingCase>& cases) {
+    int failures = 0;
+    for (const TypingCase& typingCase : cases) {
+        SetWindowTextW(editor, L"");
+        SetFocus(editor);
+        pumpFor(200);
+        typeKeys(typingCase.keys);
+        pumpFor(300);
+        std::wstring actual = editorText();
+        bool passed = actual == typingCase.expected;
+        failures += passed ? 0 : 1;
+        std::printf("%s: %s: %s (got \"%s\")\n", passed ? "PASS" : "FAIL", editorName, typingCase.name, utf8FromWide(actual).c_str());
+    }
+    return failures;
+}
+
 bool activateMyanglish() {
     ComPtr<ITfInputProcessorProfileMgr> profiles;
     if (FAILED(CoCreateInstance(CLSID_TF_InputProcessorProfiles, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&profiles)))) return false;
@@ -127,18 +143,25 @@ int wmain(int argumentCount, wchar_t** arguments) {
         {"arrow then space picks the second", std::wstring(L"bite") + arrowRight + L" ", L"\u1018\u102D\u102F\u1000\u103A"},
         {"digit picks", L"bite2", L"\u1018\u102D\u102F\u1000\u103A"},
     };
-    int failures = 0;
-    for (const TypingCase& typingCase : cases) {
-        SetWindowTextW(editor, L"");
-        SetFocus(editor);
-        pumpFor(200);
-        typeKeys(typingCase.keys);
-        pumpFor(300);
-        std::wstring actual = editorText();
-        bool passed = actual == typingCase.expected;
-        failures += passed ? 0 : 1;
-        std::printf("%s: %s (got \"%s\")\n", passed ? "PASS" : "FAIL", typingCase.name, utf8FromWide(actual).c_str());
-    }
+    int failures = runCases("rich edit", cases);
+
+    HWND richEditor = editor;
+    editor = CreateWindowExW(0, L"EDIT", L"", WS_CHILD | WS_VISIBLE | ES_MULTILINE | ES_AUTOVSCROLL, 10, 10, 760, 240, frame, nullptr, nullptr, nullptr);
+    ShowWindow(richEditor, SW_HIDE);
+    SetFocus(editor);
+    pumpFor(500);
+    std::vector<TypingCase> plainEditorCases = {
+        {"dar stays one word", L"dar ", L"\u1012\u102B"},
+        {"zay kya tl", L"zay kya tl ", L"\u1008\u1031\u1038\u1000\u103B\u1010\u101A\u103A"},
+        {"english keeps its space", L"hello ", L"hello "},
+        {"english after burmese gets a space", L"tl hello ", L"\u1010\u101A\u103A hello "},
+        {"typo fixed with backspace", std::wstring(L"zayy") + backspace + L" ", L"\u1008\u1031\u1038"},
+        {"enter keeps the letters", std::wstring(L"zay") + enter, L"zay"},
+        {"period after a pick", L"zay .", L"\u1008\u1031\u1038\u104B"},
+        {"arrow then space picks the second", std::wstring(L"bite") + arrowRight + L" ", L"\u1018\u102D\u102F\u1000\u103A"},
+        {"digit picks", L"bite2", L"\u1018\u102D\u102F\u1000\u103A"},
+    };
+    failures += runCases("plain edit", plainEditorCases);
     DestroyWindow(frame);
     return failures == 0 ? 0 : 1;
 }
