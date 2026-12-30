@@ -38,11 +38,13 @@ public:
 
 private:
     std::optional<std::wstring> keyName(WPARAM virtualKey) const;
+    bool keepsTextBetweenKeys(ITfContext* context) const;
     bool caretAtTypedEnd(ITfContext* context);
     std::optional<std::wstring> textBeforeCaret(ITfContext* context);
     bool applyAnswer(ITfContext* context, const nlohmann::json& answer, DWORD sessionFlags);
     HRESULT applyEdits(TfEditCookie cookie, ITfContext* context, const nlohmann::json& edits);
     HRESULT insertText(TfEditCookie cookie, ITfContext* context, const std::wstring& text);
+    HRESULT insertInComposition(TfEditCookie cookie, ITfContext* context, const std::wstring& text);
     HRESULT replaceBeforeCaret(TfEditCookie cookie, ITfContext* context, LONG count, const std::wstring& text);
     void adoptTypedRange(TfEditCookie cookie, ITfContext* context, ITfRange* range);
     void moveCaretToTypedEnd(TfEditCookie cookie, ITfContext* context);

@@ -128,9 +128,10 @@ STDMETHODIMP TextService::OnKeyDown(ITfContext* context, WPARAM wParam, LPARAM, 
     *eaten = FALSE;
     auto key = keyName(wParam);
     if (!key || context == nullptr) return S_OK;
+    bool keepsText = keepsTextBetweenKeys(context);
     if (composing && (typedContext.Get() != context || !caretAtTypedEnd(context))) endWord();
     nlohmann::json request = {{"op", "key"}, {"key", utf8FromWide(*key)}};
-    if (!composing) {
+    if (!composing && keepsText) {
         if (auto before = textBeforeCaret(context)) request["before"] = utf8FromWide(*before);
     }
     auto answer = engine.ask(request);
@@ -151,6 +152,11 @@ STDMETHODIMP TextService::OnCompositionTerminated(TfEditCookie, ITfComposition*)
     if (composing) engine.ask({{"op", "end"}});
     forgetTyping();
     return S_OK;
+}
+
+bool TextService::keepsTextBetweenKeys(ITfContext* context) const {
+    TF_STATUS status{};
+    return FAILED(context->GetStatus(&status)) || (status.dwStaticFlags & TF_SS_TRANSITORY) == 0;
 }
 
 bool TextService::caretAtTypedEnd(ITfContext* context) {
@@ -250,6 +256,7 @@ void TextService::adoptTypedRange(TfEditCookie cookie, ITfContext* context, ITfR
 }
 
 HRESULT TextService::insertText(TfEditCookie cookie, ITfContext* context, const std::wstring& text) {
+    if (composition || (!typedRange && !keepsTextBetweenKeys(context))) return insertInComposition(cookie, context, text);
     if (typedRange) {
         ComPtr<ITfRange> insertion;
         HRESULT result = typedRange->Clone(&insertion);
@@ -269,17 +276,31 @@ HRESULT TextService::insertText(TfEditCookie cookie, ITfContext* context, const 
         moveCaretToTypedEnd(cookie, context);
         return S_OK;
     }
-    ComPtr<ITfContextComposition> compositions;
-    HRESULT result = context->QueryInterface(IID_PPV_ARGS(&compositions));
-    if (FAILED(result) || !insertAtSelection) return FAILED(result) ? result : E_FAIL;
-    ComPtr<ITfRange> point;
-    result = insertAtSelection->InsertTextAtSelection(cookie, TF_IAS_QUERYONLY, nullptr, 0, &point);
-    if (FAILED(result)) return result;
-    result = compositions->StartComposition(cookie, point.Get(), static_cast<ITfCompositionSink*>(this), &composition);
-    if (FAILED(result)) return result;
+    return insertInComposition(cookie, context, text);
+}
+
+HRESULT TextService::insertInComposition(TfEditCookie cookie, ITfContext* context, const std::wstring& text) {
+    std::wstring wholeText = text;
+    if (composition) {
+        wholeText = typedText + text;
+    } else {
+        ComPtr<ITfInsertAtSelection> insertAtSelection;
+        HRESULT result = context->QueryInterface(IID_PPV_ARGS(&insertAtSelection));
+        if (FAILED(result)) return result;
+        ComPtr<ITfContextComposition> compositions;
+        result = context->QueryInterface(IID_PPV_ARGS(&compositions));
+        if (FAILED(result)) return result;
+        ComPtr<ITfRange> point;
+        result = insertAtSelection->InsertTextAtSelection(cookie, TF_IAS_QUERYONLY, nullptr, 0, &point);
+        if (FAILED(result)) return result;
+        result = compositions->StartComposition(cookie, point.Get(), static_cast<ITfCompositionSink*>(this), &composition);
+        if (FAILED(result)) return result;
+        if (!composition) return E_FAIL;
+    }
     ComPtr<ITfRange> compositionRange;
-    composition->GetRange(&compositionRange);
-    result = compositionRange->SetText(cookie, 0, text.c_str(), static_cast<LONG>(text.size()));
+    HRESULT result = composition->GetRange(&compositionRange);
+    if (FAILED(result)) return result;
+    result = compositionRange->SetText(cookie, 0, wholeText.c_str(), static_cast<LONG>(wholeText.size()));
     if (FAILED(result)) return result;
     adoptTypedRange(cookie, context, compositionRange.Get());
     moveCaretToTypedEnd(cookie, context);
