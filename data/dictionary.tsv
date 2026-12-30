@@ -69,7 +69,7 @@ ate|eik|eit|ait	အိပ်	600
 hta|htar	ထ	450
 thout|thauk|thaut|thoke	သောက်	600
 kyi|kyee|kyy	ကြည့်	600
-kyi|kyee|gyi	ကြီး	600
+kyi|kyee|gyi|g	ကြီး	600
 kyar|kya	ကြား	500
 yay|ye|yae	ရေ	600
 pyan|pyn|pyann	ပြန်	700
@@ -391,7 +391,8 @@ nout mha|nauk mha|nout ma	နောက်မှ	800
 taw|tor|daw	တော်	600
 pyay|pyae|pye	ပြည့်	550
 bite pyay|baik pyay	ဗိုက်ပြည့်	850
-aung|aug|g	အောင်	600
+aung|aug|ag	အောင်	600
+g	အောင်	250
 nay kaung aung|ny kg aung	နေကောင်းအောင်	800
 ya aung|ya aug	ရအောင်	800
 say|sae|sei|zay	စေ	550
