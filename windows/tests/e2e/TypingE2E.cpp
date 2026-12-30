@@ -178,6 +178,8 @@ int wmain(int argumentCount, wchar_t** arguments) {
         {"english after burmese gets a space", L"tl hello ", L"\u1010\u101A\u103A hello "},
         {"typo fixed with backspace", std::wstring(L"zayy") + backspace + L" ", L"\u1008\u1031\u1038"},
         {"enter keeps the letters", std::wstring(L"zay") + enter, L"zay"},
+        {"enter after english comes after the word", std::wstring(L"hello") + enter, L"hello\r\n"},
+        {"comma comes after the letters", L"zay,", L"zay,"},
         {"period after a pick", L"zay .", L"\u1008\u1031\u1038\u104B"},
         {"arrow then space picks the second", std::wstring(L"bite") + arrowRight + L" ", L"\u1018\u102D\u102F\u1000\u103A"},
         {"digit picks", L"bite2", L"\u1018\u102D\u102F\u1000\u103A"},

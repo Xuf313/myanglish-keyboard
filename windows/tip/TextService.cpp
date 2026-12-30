@@ -14,6 +14,18 @@ constexpr unsigned capsLockKey = 0x14;
 bool keyIsDown(int virtualKey) {
     return GetKeyState(virtualKey) < 0;
 }
+
+bool isModifierKey(WPARAM virtualKey) {
+    return virtualKey == VK_SHIFT || virtualKey == VK_CONTROL || virtualKey == VK_MENU || virtualKey == VK_LWIN || virtualKey == VK_RWIN;
+}
+
+void sendKeyAgain(WPARAM virtualKey) {
+    INPUT input{};
+    input.type = INPUT_KEYBOARD;
+    input.ki.wVk = static_cast<WORD>(virtualKey);
+    input.ki.wScan = static_cast<WORD>(MapVirtualKeyW(static_cast<UINT>(virtualKey), MAPVK_VK_TO_VSC));
+    SendInput(1, &input, sizeof(INPUT));
+}
 }
 
 TextService::TextService() {
@@ -139,8 +151,16 @@ STDMETHODIMP TextService::OnKeyDown(ITfContext* context, WPARAM wParam, LPARAM, 
         forgetTyping();
         return S_OK;
     }
+    bool keyFollowsComposition = composition && answer->value("keyToApp", true) && answer->value("composition", std::string()).empty() && !isModifierKey(wParam);
+    bool typeKeyInComposition = keyFollowsComposition && key->size() == 1;
+    if (typeKeyInComposition) (*answer)["edits"].push_back({{"type", "insert"}, {"text", utf8FromWide(*key)}});
     if (!applyAnswer(context, *answer, TF_ES_SYNC | TF_ES_READWRITE)) {
         endWord();
+        return S_OK;
+    }
+    if (keyFollowsComposition) {
+        *eaten = TRUE;
+        if (!typeKeyInComposition) sendKeyAgain(wParam);
         return S_OK;
     }
     *eaten = answer->value("keyToApp", true) ? FALSE : TRUE;
@@ -239,7 +259,10 @@ HRESULT TextService::applyEdits(TfEditCookie cookie, ITfContext* context, const 
         } else if (type == "replaceTyped") {
             if (!typedRange) continue;
             result = typedRange->SetText(cookie, 0, text.c_str(), static_cast<LONG>(text.size()));
-            if (SUCCEEDED(result)) moveCaretToTypedEnd(cookie, context);
+            if (SUCCEEDED(result)) {
+                typedText = text;
+                moveCaretToTypedEnd(cookie, context);
+            }
         } else if (type == "replaceBeforeCaret") {
             result = replaceBeforeCaret(cookie, context, edit.value("count", 0), text);
         }
