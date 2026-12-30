@@ -98,6 +98,22 @@ bool activateMyanglish() {
     return SUCCEEDED(result);
 }
 
+void printFocusedContext(const char* editorName) {
+    ComPtr<ITfInputProcessorProfileMgr> profiles;
+    TF_INPUTPROCESSORPROFILE active{};
+    bool myanglishActive = SUCCEEDED(CoCreateInstance(CLSID_TF_InputProcessorProfiles, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&profiles))) &&
+                           profiles->GetActiveProfile(GUID_TFCAT_TIP_KEYBOARD, &active) == S_OK && IsEqualCLSID(active.clsid, CLSID_Myanglish);
+    ComPtr<ITfThreadMgr> threadManager;
+    ComPtr<ITfDocumentMgr> document;
+    ComPtr<ITfContext> context;
+    TF_STATUS status{};
+    bool hasContext = SUCCEEDED(CoCreateInstance(CLSID_TF_ThreadMgr, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&threadManager))) &&
+                      threadManager->GetFocus(&document) == S_OK && document && SUCCEEDED(document->GetTop(&context)) && context &&
+                      SUCCEEDED(context->GetStatus(&status));
+    std::printf("%s: myanglish active %d, text context %d, forgets text %d\n", editorName, myanglishActive ? 1 : 0, hasContext ? 1 : 0,
+                (status.dwStaticFlags & TF_SS_TRANSITORY) != 0 ? 1 : 0);
+}
+
 bool engineReady(const wchar_t* enginePath) {
     std::wstring commandLine = L"\"" + std::wstring(enginePath) + L"\"";
     STARTUPINFOW startup{sizeof(startup)};
@@ -143,6 +159,7 @@ int wmain(int argumentCount, wchar_t** arguments) {
         {"arrow then space picks the second", std::wstring(L"bite") + arrowRight + L" ", L"\u1018\u102D\u102F\u1000\u103A"},
         {"digit picks", L"bite2", L"\u1018\u102D\u102F\u1000\u103A"},
     };
+    printFocusedContext("rich edit");
     int failures = runCases("rich edit", cases);
 
     HWND richEditor = editor;
@@ -150,6 +167,10 @@ int wmain(int argumentCount, wchar_t** arguments) {
     ShowWindow(richEditor, SW_HIDE);
     SetFocus(editor);
     pumpFor(500);
+    printFocusedContext("plain edit before switching");
+    if (!activateMyanglish()) return 5;
+    pumpFor(500);
+    printFocusedContext("plain edit");
     std::vector<TypingCase> plainEditorCases = {
         {"dar stays one word", L"dar ", L"\u1012\u102B"},
         {"zay kya tl", L"zay kya tl ", L"\u1008\u1031\u1038\u1000\u103B\u1010\u101A\u103A"},
