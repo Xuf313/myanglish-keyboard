@@ -38,6 +38,7 @@ public:
 
 private:
     std::optional<std::wstring> keyName(WPARAM virtualKey) const;
+    nlohmann::json keyRequest(ITfContext* context, const std::wstring& key);
     bool keepsTextBetweenKeys(ITfContext* context) const;
     bool caretAtTypedEnd(ITfContext* context);
     std::optional<std::wstring> textBeforeCaret(ITfContext* context);

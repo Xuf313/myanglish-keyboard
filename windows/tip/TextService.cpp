@@ -19,6 +19,21 @@ bool isModifierKey(WPARAM virtualKey) {
     return virtualKey == VK_SHIFT || virtualKey == VK_CONTROL || virtualKey == VK_MENU || virtualKey == VK_LWIN || virtualKey == VK_RWIN;
 }
 
+bool canStartTyping(const std::wstring& key) {
+    if (key.size() > 1) return key.rfind(L"Alt+", 0) == 0;
+    wchar_t character = key.front();
+    bool letter = (character >= L'a' && character <= L'z') || (character >= L'A' && character <= L'Z');
+    return letter || std::wstring(L"\\'.,").find(character) != std::wstring::npos;
+}
+
+bool focusedEditorIsEmpty() {
+    HWND focused = GetFocus();
+    wchar_t className[64] = {};
+    if (focused == nullptr || GetClassNameW(focused, className, 64) == 0) return false;
+    CharLowerW(className);
+    return std::wstring(className).find(L"edit") != std::wstring::npos && SendMessageW(focused, WM_GETTEXTLENGTH, 0, 0) == 0;
+}
+
 void sendKeyAgain(WPARAM virtualKey) {
     INPUT input{};
     input.type = INPUT_KEYBOARD;
@@ -114,9 +129,13 @@ std::optional<std::wstring> TextService::keyName(WPARAM virtualKey) const {
     return name;
 }
 
-STDMETHODIMP TextService::OnTestKeyDown(ITfContext*, WPARAM wParam, LPARAM, BOOL* eaten) {
+STDMETHODIMP TextService::OnTestKeyDown(ITfContext* context, WPARAM wParam, LPARAM, BOOL* eaten) {
     if (eaten == nullptr) return E_INVALIDARG;
-    *eaten = keyName(wParam).has_value() ? TRUE : FALSE;
+    auto key = keyName(wParam);
+    *eaten = key.has_value() ? TRUE : FALSE;
+    if (!key || context == nullptr || composing || keepsTextBetweenKeys(context) || canStartTyping(*key)) return S_OK;
+    engine.ask(keyRequest(context, *key));
+    *eaten = FALSE;
     return S_OK;
 }
 
@@ -140,31 +159,37 @@ STDMETHODIMP TextService::OnKeyDown(ITfContext* context, WPARAM wParam, LPARAM, 
     *eaten = FALSE;
     auto key = keyName(wParam);
     if (!key || context == nullptr) return S_OK;
-    bool keepsText = keepsTextBetweenKeys(context);
+    bool wasComposing = composing;
     if (composing && (typedContext.Get() != context || !caretAtTypedEnd(context))) endWord();
-    nlohmann::json request = {{"op", "key"}, {"key", utf8FromWide(*key)}};
-    if (!composing && keepsText) {
-        if (auto before = textBeforeCaret(context)) request["before"] = utf8FromWide(*before);
-    }
-    auto answer = engine.ask(request);
-    if (!answer) {
+    bool appDropsPassedKeys = composition || !keepsTextBetweenKeys(context);
+    auto answer = engine.ask(keyRequest(context, *key));
+    if (!answer && !appDropsPassedKeys) {
         forgetTyping();
         return S_OK;
     }
-    bool keyFollowsComposition = composition && answer->value("keyToApp", true) && answer->value("composition", std::string()).empty() && !isModifierKey(wParam);
-    bool typeKeyInComposition = keyFollowsComposition && key->size() == 1;
-    if (typeKeyInComposition) (*answer)["edits"].push_back({{"type", "insert"}, {"text", utf8FromWide(*key)}});
-    if (!applyAnswer(context, *answer, TF_ES_SYNC | TF_ES_READWRITE)) {
+    nlohmann::json reply = answer ? *answer : nlohmann::json{{"edits", nlohmann::json::array()}, {"keyToApp", true}, {"composition", ""}};
+    bool passKey = reply.value("keyToApp", true);
+    bool typeKey = passKey && appDropsPassedKeys && key->size() == 1 && reply.value("composition", std::string()).empty();
+    if (typeKey) reply["edits"].push_back({{"type", "insert"}, {"text", utf8FromWide(*key)}});
+    if (!applyAnswer(context, reply, TF_ES_SYNC | TF_ES_READWRITE)) {
         endWord();
         return S_OK;
     }
-    if (keyFollowsComposition) {
-        *eaten = TRUE;
-        if (!typeKeyInComposition) sendKeyAgain(wParam);
-        return S_OK;
-    }
-    *eaten = answer->value("keyToApp", true) ? FALSE : TRUE;
+    bool sendAgain = passKey && !typeKey && appDropsPassedKeys && wasComposing && !composing && !isModifierKey(wParam);
+    if (sendAgain) sendKeyAgain(wParam);
+    *eaten = !passKey || typeKey || sendAgain ? TRUE : FALSE;
     return S_OK;
+}
+
+nlohmann::json TextService::keyRequest(ITfContext* context, const std::wstring& key) {
+    nlohmann::json request = {{"op", "key"}, {"key", utf8FromWide(key)}};
+    if (composing) return request;
+    if (!keepsTextBetweenKeys(context)) {
+        if (focusedEditorIsEmpty()) request["before"] = "";
+    } else if (auto before = textBeforeCaret(context)) {
+        request["before"] = utf8FromWide(*before);
+    }
+    return request;
 }
 
 STDMETHODIMP TextService::OnCompositionTerminated(TfEditCookie, ITfComposition*) {
